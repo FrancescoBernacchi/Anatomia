@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modulo 3 – L'apparato scheletrico</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .bone .o { stroke: #9a8664; stroke-width: 12; stroke-linecap: round; fill: none; }
+    .bone .f { stroke: #f6eedc; stroke-width: 8; stroke-linecap: round; fill: none; }
+    .bone .solid { fill: #f6eedc; stroke: #9a8664; stroke-width: 2.5; }
+    .bone .thin { stroke: #9a8664; stroke-width: 3; fill: none; stroke-linecap: round; }
+    #scheletro-svg.mode-assile .assile .f { stroke: #fde3a7; }
+    #scheletro-svg.mode-assile .assile .solid { fill: #fde3a7; stroke: #b9770e; }
+    #scheletro-svg.mode-assile .assile .thin { stroke: #b9770e; }
+    #scheletro-svg.mode-appendicolare .appendicolare .f { stroke: #84b9f3; }
+    #scheletro-svg.mode-appendicolare .appendicolare .solid { fill: #cce3fd; stroke: #257de0; }
+    #scheletro-svg.mode-assile .appendicolare, #scheletro-svg.mode-appendicolare .assile { opacity: .35; }
+    .fn-card { text-align: center; }
+    .fn-card .ico { font-size: 2rem; }
+    .joint-type svg { width: 100%; height: 110px; }
+    #cranio-svg [data-key] { stroke: #7a6748; stroke-width: 2; }
+    #colonna-svg rect, #colonna-svg path { transition: all .6s; }
+    .frac svg { width: 100%; height: 110px; }
+    #heal-svg { width: 100%; max-width: 360px; display: block; margin: 0 auto; }
+  </style>
+</head>
+<body class="mod-2" data-module="scheletro">
+  <header class="topbar">
+    <a class="brand" href="../index.html">Anatomia <span>3ª</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="01-organizzazione.html">1 · Organizzazione</a>
+      <a href="03-scheletro.html" aria-current="page">3 · Scheletro</a>
+      <a href="05-cuore.html">5 · Cuore</a>
+      <a href="../docente.html">Docente</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">Modulo 3 · compito di circa 3 ore</div>
+    <h1>L'apparato scheletrico</h1>
+    <p>206 ossa che ci sostengono, proteggono gli organi, permettono il movimento e producono le cellule del sangue.
+      Scopri come è fatto un osso, come si chiamano le ossa principali, come funzionano le articolazioni e come si proteggono le ossa.</p>
+  </div>
+
+  <main>
+    <div id="percorso-nav">
+      <h2>Il tuo percorso</h2>
+      <div class="progress"><span></span></div>
+      <div class="pn-steps"></div>
+      <div class="pn-info"></div>
+    </div>
+
+    <!-- ========== AVVIO ========== -->
+    <section class="lesson" id="avvio" data-step="avvio" data-gate data-title="Avvio" data-min="10">
+      <h2><span class="num">▶</span>Avvio del compito<span class="step-time">≈ 10 min</span></h2>
+      <div class="box-key"><strong>Come lavorare.</strong> Segui le tappe nell'ordine: ogni lezione termina con un breve <b>controllo</b>
+        che sblocca la successiva. Puoi interrompere e riprendere: tutto viene salvato <b>su questo dispositivo e in questo browser</b>.
+        Alla fine troverai il <b>riepilogo da consegnare</b>.</div>
+      <h3>Obiettivi del modulo</h3>
+      <ul>
+        <li>elencare le <strong>funzioni</strong> dello scheletro e descrivere il <strong>tessuto osseo</strong> e la struttura di un <strong>osso lungo</strong>;</li>
+        <li>riconoscere le ossa dello <strong>scheletro assile</strong> (cranio, colonna, gabbia toracica) e le <strong>curve della colonna</strong>;</li>
+        <li>riconoscere le ossa dello <strong>scheletro appendicolare</strong> e distinguere i tipi di <strong>articolazione</strong> e di movimento;</li>
+        <li>conoscere <strong>osteoporosi, fratture, paramorfismi</strong> e le regole per una corretta <strong>movimentazione dei carichi</strong>.</li>
+      </ul>
+      <h3>Chi sei?</h3>
+      <div id="studente"></div>
+      <h3>Test d'ingresso</h3>
+      <p>Cinque domande per capire da dove parti. Non conta per il voto.</p>
+      <div id="entry-test"></div>
+    </section>
+
+    <!-- ========== LEZIONE 1 ========== -->
+    <section class="lesson" id="lezione-1" data-step="l1" data-lesson="1" data-gate data-title="Lezione 1 · L'osso" data-min="30">
+      <h2><span class="num">1</span>Funzioni dello scheletro e tessuto osseo<span class="step-time">≈ 30 min</span></h2>
+      <p>Lo scheletro non è un'impalcatura "morta": le ossa sono organi vivi, attraversati da vasi sanguigni e nervi,
+        che si rinnovano continuamente per tutta la vita. Le loro funzioni sono cinque.</p>
+      <div class="grid-5">
+        <div class="card tinted fn-card"><div class="ico">🏛️</div><h4>Sostegno</h4>Dà forma al corpo e sostiene i tessuti molli.</div>
+        <div class="card tinted fn-card"><div class="ico">🛡️</div><h4>Protezione</h4>Cranio → encefalo; gabbia toracica → cuore e polmoni; vertebre → midollo spinale.</div>
+        <div class="card tinted fn-card"><div class="ico">🦾</div><h4>Movimento</h4>Le ossa fanno da leve su cui agiscono i muscoli.</div>
+        <div class="card tinted fn-card"><div class="ico">🧂</div><h4>Riserva di minerali</h4>Contiene il 99% del calcio del corpo e molto fosforo.</div>
+        <div class="card tinted fn-card"><div class="ico">🩸</div><h4>Emopoiesi</h4>Il midollo osseo rosso produce globuli rossi, bianchi e piastrine.</div>
+      </div>
+
+      <h3>Il tessuto osseo</h3>
+      <p>Il <strong>tessuto osseo</strong> è un connettivo con una matrice molto dura: circa due terzi sono <strong>sali di calcio e fosforo</strong>
+        (idrossiapatite, che dà durezza) e un terzo sono fibre di <strong>collagene</strong> (che danno elasticità e impediscono che l'osso si spezzi come il vetro).
+        Le cellule ossee sono gli <strong>osteoblasti</strong> (costruiscono l'osso), gli <strong>osteociti</strong> (osteoblasti "intrappolati" nella matrice, che la mantengono)
+        e gli <strong>osteoclasti</strong> (riassorbono l'osso). Esistono due tipi di tessuto osseo: <strong>compatto</strong>, denso e resistente, organizzato in
+        cilindri chiamati <strong>osteoni</strong>, e <strong>spugnoso</strong>, formato da sottili trabecole che lasciano spazi pieni di midollo.</p>
+      <div class="grid-2">
+        <figure>
+          <svg id="osso-svg" viewBox="0 0 320 520" role="group" aria-label="Sezione longitudinale di un osso lungo: clicca sulle parti">
+            <defs>
+              <pattern id="spongy" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#f8c8c0"/><path d="M0,7 Q3.5,0 7,7 T14,7 M7,0 Q14,3.5 7,7 T7,14" fill="none" stroke="#d8b98a" stroke-width="2.5"/></pattern>
+            </defs>
+            <path data-key="periostio" d="M95,40 C95,5 225,5 225,40 C225,85 190,100 188,130 L188,390 C190,420 225,435 225,480 C225,515 95,515 95,480 C95,435 130,420 132,390 L132,130 C130,100 95,85 95,40Z" fill="none" stroke="#c0392b" stroke-width="5"/>
+            <path data-key="compatto" d="M100,40 C100,12 220,12 220,40 C220,82 184,98 182,130 L182,390 C184,422 220,438 220,480 C220,508 100,508 100,480 C100,438 136,422 138,390 L138,130 C136,98 100,82 100,40Z" fill="#efe3c7" stroke="#9a8664" stroke-width="1.5"/>
+            <path data-key="spugnoso" d="M110,42 C110,22 210,22 210,42 C210,78 178,92 174,125 L146,125 C142,92 110,78 110,42Z" fill="url(#spongy)"/>
+            <path data-key="spugnoso" d="M110,478 C110,498 210,498 210,478 C210,442 178,428 174,395 L146,395 C142,428 110,442 110,478Z" fill="url(#spongy)"/>
+            <rect data-key="midollo" x="148" y="128" width="24" height="264" rx="8" fill="#f9e08a" stroke="#d9b13b" stroke-width="1.5"/>
+            <path data-key="cartilagine" d="M98,36 C102,4 218,4 222,36 C212,22 108,22 98,36Z" fill="#9dc8f7" stroke="#257de0" stroke-width="2"/>
+            <path data-key="cartilagine" d="M98,484 C102,516 218,516 222,484 C212,498 108,498 98,484Z" fill="#9dc8f7" stroke="#257de0" stroke-width="2"/>
+            <path data-key="linea" d="M120,75 Q160,88 200,75" fill="none" stroke="#6a4ce2" stroke-width="4" stroke-dasharray="6 3"/>
+            <path data-key="linea" d="M120,445 Q160,432 200,445" fill="none" stroke="#6a4ce2" stroke-width="4" stroke-dasharray="6 3"/>
+            <path data-key="vasi" d="M60,250 L134,262 L156,268" fill="none" stroke="#c0392b" stroke-width="3.5"/>
+            <g font-size="13" font-weight="700" fill="#5b6478">
+              <text x="238" y="55">Epifisi</text><text x="238" y="70" font-weight="400" font-size="11">prossimale</text>
+              <text x="238" y="262">Diafisi</text>
+              <text x="238" y="470">Epifisi</text><text x="238" y="485" font-weight="400" font-size="11">distale</text>
+            </g>
+            <g stroke="#aab3c2" stroke-width="1.5"><path d="M232,20v80M232,130v260M232,420v80"/></g>
+          </svg>
+          <figcaption>Osso lungo in sezione (schema). Clicca le parti colorate.</figcaption>
+        </figure>
+        <div>
+          <div class="info-panel" id="osso-info"><p class="hint">👆 Seleziona una parte dell'osso.</p></div>
+          <div class="box-key"><strong>Da ricordare:</strong> nell'adulto il <b>midollo rosso</b> (che produce il sangue) si trova nell'osso spugnoso
+            delle epifisi e delle ossa piatte (sterno, bacino, coste, vertebre); il canale della diafisi contiene <b>midollo giallo</b>, ricco di grasso.</div>
+        </div>
+      </div>
+      <h3>Come cresce e si rinnova l'osso</h3>
+      <p>Nell'embrione lo scheletro è fatto quasi tutto di <b>cartilagine</b>, che poi viene sostituita da osso (<strong>ossificazione</strong>).
+        Le ossa lunghe crescono in <b>lunghezza</b> grazie alle <b>cartilagini di accrescimento</b> tra epifisi e diafisi, che si ossificano tra i 18 e i 25 anni:
+        da quel momento non si cresce più in altezza. Crescono in <b>spessore</b> grazie al periostio. Per tutta la vita l'osso viene demolito dagli osteoclasti
+        e ricostruito dagli osteoblasti: è il <strong>rimodellamento osseo</strong>, che rinnova circa il 10% dello scheletro ogni anno, ripara le microfratture
+        e adatta l'osso ai carichi (l'osso si rinforza se viene usato, si indebolisce con l'immobilità).</p>
+      <div class="checkpoint" data-lesson="1"></div>
+    </section>
+
+    <!-- ========== LEZIONE 2 ========== -->
+    <section class="lesson" id="lezione-2" data-step="l2" data-lesson="2" data-gate data-title="Lezione 2 · Scheletro assile" data-min="35">
+      <h2><span class="num">2</span>Forma delle ossa e scheletro assile<span class="step-time">≈ 35 min</span></h2>
+      <h3>Classificazione delle ossa in base alla forma</h3>
+      <div class="grid-4">
+        <div class="card"><svg viewBox="0 0 120 70" aria-hidden="true"><g class="bone"><line class="o" x1="20" y1="35" x2="100" y2="35"/><line class="f" x1="20" y1="35" x2="100" y2="35"/></g><circle cx="16" cy="30" r="9" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/><circle cx="16" cy="42" r="9" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/><circle cx="104" cy="30" r="9" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/><circle cx="104" cy="42" r="9" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/></svg>
+          <h4>Lunghe</h4>La lunghezza prevale; hanno diafisi ed epifisi. <em>Femore, omero, tibia, falangi.</em></div>
+        <div class="card"><svg viewBox="0 0 120 70" aria-hidden="true"><g fill="#f6eedc" stroke="#9a8664" stroke-width="2"><rect x="30" y="15" width="22" height="20" rx="5"/><rect x="55" y="12" width="20" height="22" rx="5"/><rect x="78" y="16" width="18" height="19" rx="5"/><rect x="34" y="38" width="20" height="20" rx="5"/><rect x="57" y="37" width="22" height="20" rx="5"/></g></svg>
+          <h4>Corte</h4>Dimensioni simili, "a cubetto". <em>Ossa del carpo e del tarso.</em></div>
+        <div class="card"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M20,50 Q60,0 100,50 Q60,40 20,50Z" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/></svg>
+          <h4>Piatte</h4>Sottili e larghe, spesso proteggono. <em>Ossa della volta cranica, sterno, coste, scapola.</em></div>
+        <div class="card"><svg viewBox="0 0 120 70" aria-hidden="true"><g fill="#f6eedc" stroke="#9a8664" stroke-width="2"><ellipse cx="60" cy="45" rx="22" ry="13"/><path d="M52,34 L48,10 L60,6 L72,10 L68,34Z"/><path d="M40,40 L10,32 L12,44 L40,48Z"/><path d="M80,40 L110,32 L108,44 L80,48Z"/></g></svg>
+          <h4>Irregolari</h4>Forma complessa. <em>Vertebre, sfenoide, etmoide, ossa dell'anca.</em></div>
+      </div>
+      <p style="margin-top:1rem">Esistono anche le <strong>ossa sesamoidi</strong>, piccole ossa che si sviluppano dentro un tendine: la più grande è la <strong>rotula</strong>.</p>
+
+      <h3>Lo scheletro: assile e appendicolare</h3>
+      <p>Lo scheletro dell'adulto è formato da circa <strong>206 ossa</strong> e si divide in <strong>scheletro assile</strong> (80 ossa: cranio, ossicini dell'udito,
+        ioide, colonna vertebrale, gabbia toracica) e <strong>scheletro appendicolare</strong> (126 ossa: cingolo scapolare, arti superiori, cingolo pelvico, arti inferiori).</p>
+      <div class="grid-2">
+        <figure>
+          <div class="btn-row" style="justify-content:center">
+            <div class="seg" role="group" aria-label="Evidenzia">
+              <button type="button" class="on" data-mode="">Tutto</button>
+              <button type="button" data-mode="assile">Assile</button>
+              <button type="button" data-mode="appendicolare">Appendicolare</button>
+            </div>
+          </div>
+          <svg id="scheletro-svg" viewBox="0 0 260 580" role="group" aria-label="Scheletro umano in visione anteriore: clicca sulle ossa"></svg>
+          <figcaption>Scheletro in visione anteriore (schema). Clicca sulle ossa.</figcaption>
+        </figure>
+        <div>
+          <div class="info-panel" id="sk-info"><p class="hint">👆 Clicca su un osso per scoprire nome, tipo e funzione.</p></div>
+          <h3>Quante ossa in ogni distretto?</h3>
+          <div id="chart-ossa"></div>
+          <p class="progress-label">Totale: 206 ossa nell'adulto. Il neonato ne ha circa 300: molte si fondono durante la crescita.</p>
+        </div>
+      </div>
+
+      <h3>Il cranio</h3>
+      <p>Il cranio ha 22 ossa (più i 6 ossicini dell'udito). Il <strong>neurocranio</strong> (8 ossa) racchiude l'encefalo: frontale, 2 parietali, 2 temporali,
+        occipitale, sfenoide, etmoide. Lo <strong>splancnocranio</strong> (14 ossa) forma la faccia: tra le principali mascelle, zigomatici, nasali e
+        <b>mandibola</b>, l'unico osso mobile. Le ossa del cranio sono unite da <b>suture</b> fisse. Nel neonato le suture non sono ancora chiuse e restano
+        zone membranose morbide, le <strong>fontanelle</strong>: permettono alla testa di adattarsi durante il parto e al cervello di crescere; la più grande
+        (anteriore) si chiude verso i 12-18 mesi.</p>
+      <div class="grid-2">
+        <figure>
+          <svg id="cranio-svg" viewBox="0 0 360 300" role="group" aria-label="Cranio visto di lato: clicca sulle ossa">
+            <path data-key="frontale" d="M90,152 C78,92 112,30 178,22 L192,24 L176,130 L120,150Z" fill="#fde3a7"/>
+            <path data-key="parietale" d="M192,24 C252,22 302,52 320,96 L252,132 L176,130Z" fill="#cce3fd"/>
+            <path data-key="occipitale" d="M320,96 C342,132 336,182 306,206 L266,190 L252,132Z" fill="#c8f0e4"/>
+            <path data-key="temporale" d="M176,130 L252,132 L266,190 L236,206 L186,196 L170,160Z" fill="#f6bcbc"/>
+            <path data-key="sfenoide" d="M120,150 L176,130 L170,160 L152,186 L126,176Z" fill="#d9d0fb"/>
+            <path data-key="zigomatico" d="M100,186 L152,186 L168,200 L122,212 L96,200Z" fill="#fbd5c6"/>
+            <path data-key="nasale" d="M78,150 L94,150 L88,182 L72,180Z" fill="#e6defc"/>
+            <path data-key="mascella" d="M72,182 L100,186 L122,212 L162,214 L152,242 L86,242 L70,216Z" fill="#fff0c2"/>
+            <path data-key="mandibola" d="M86,250 L152,250 L186,226 L200,206 L214,212 L196,262 L160,286 L96,286 L80,266Z" fill="#f6eedc"/>
+            <ellipse cx="116" cy="162" rx="22" ry="20" fill="#4a3b2a" pointer-events="none"/>
+            <ellipse cx="232" cy="182" rx="7" ry="9" fill="#4a3b2a" pointer-events="none"/>
+            <g stroke="#7a6748" stroke-width="2" pointer-events="none"><path d="M98,242 v8 M110,242 v8 M122,242 v8 M134,242 v8 M146,242 v8"/></g>
+          </svg>
+          <figcaption>Cranio in visione laterale (schema). La faccia è rivolta a sinistra.</figcaption>
+        </figure>
+        <div class="info-panel" id="cranio-info"><p class="hint">👆 Clicca sulle ossa del cranio.</p></div>
+      </div>
+
+      <h3>La colonna vertebrale</h3>
+      <p>La colonna è formata da <b>33-34 vertebre</b>: 7 <b>cervicali</b>, 12 <b>toraciche</b> (dorsali, si articolano con le coste), 5 <b>lombari</b> (le più grosse,
+        sostengono più peso), il <b>sacro</b> (5 vertebre fuse) e il <b>coccige</b> (4-5 fuse). Ogni vertebra ha un <em>corpo</em> anteriore che sostiene il peso e un
+        <em>arco</em> posteriore; i fori delle vertebre impilate formano il <b>canale vertebrale</b>, che contiene il midollo spinale. Tra i corpi vertebrali ci sono i
+        <b>dischi intervertebrali</b> di cartilagine, che fanno da ammortizzatori (se un disco si sposta e comprime un nervo si ha l'<em>ernia del disco</em>).</p>
+      <p>Vista di lato, la colonna non è dritta ma ha <strong>4 curve fisiologiche</strong>: <b>lordosi cervicale</b> e <b>lordosi lombare</b> (convesse in avanti),
+        <b>cifosi toracica</b> e <b>cifosi sacrale</b> (convesse all'indietro). Le curve rendono la colonna elastica e più resistente al carico. Quando una curva è
+        eccessiva o compare una curva laterale si parla di <strong>paramorfismi</strong> (correggibili con postura ed esercizio) o, se le ossa sono deformate, di <strong>dismorfismi</strong>.</p>
+      <div class="grid-2">
+        <figure>
+          <svg id="colonna-svg" viewBox="0 0 300 430" role="group" aria-label="Colonna vertebrale vista di lato: clicca sui tratti"></svg>
+          <figcaption id="colonna-cap">Visione laterale: anteriore (pancia) a sinistra, posteriore (schiena) a destra.</figcaption>
+        </figure>
+        <div>
+          <div class="seg" role="group" aria-label="Postura della colonna" style="flex-wrap:wrap">
+            <button type="button" class="on" data-col="normale">Normale</button>
+            <button type="button" data-col="iperlordosi">Iperlordosi</button>
+            <button type="button" data-col="ipercifosi">Ipercifosi</button>
+            <button type="button" data-col="scoliosi">Scoliosi</button>
+          </div>
+          <div class="info-panel" id="colonna-info" style="margin-top:.8rem"></div>
+        </div>
+      </div>
+      <h3>La gabbia toracica</h3>
+      <p>È formata da <b>sterno</b>, <b>12 paia di coste</b> e 12 vertebre toraciche. Le coste si distinguono in <b>vere</b> (1ª-7ª, unite direttamente allo sterno
+        con una cartilagine), <b>false</b> (8ª-10ª, unite allo sterno attraverso la cartilagine della 7ª) e <b>fluttuanti</b> (11ª-12ª, libere davanti).
+        La gabbia protegge cuore e polmoni ed è elastica: si solleva e si abbassa con la respirazione.</p>
+      <div class="checkpoint" data-lesson="2"></div>
+    </section>
+
+    <!-- ========== LEZIONE 3 ========== -->
+    <section class="lesson" id="lezione-3" data-step="l3" data-lesson="3" data-gate data-title="Lezione 3 · Arti e articolazioni" data-min="30">
+      <h2><span class="num">3</span>Scheletro appendicolare e articolazioni<span class="step-time">≈ 30 min</span></h2>
+      <p>Gli arti sono collegati al tronco dai <strong>cingoli</strong>: il <b>cingolo scapolare</b> (clavicola e scapola) per l'arto superiore, molto mobile;
+        il <b>cingolo pelvico</b> (le due ossa dell'anca o coxali, che con il sacro formano il <b>bacino</b>) per l'arto inferiore, robusto perché sostiene il peso.</p>
+      <table class="plan">
+        <tr><th>Segmento</th><th>Arto superiore</th><th>Arto inferiore</th></tr>
+        <tr><td>Cingolo</td><td>Clavicola, scapola</td><td>Osso dell'anca (ileo + ischio + pube)</td></tr>
+        <tr><td>Braccio / coscia</td><td>Omero</td><td>Femore (+ rotula davanti al ginocchio)</td></tr>
+        <tr><td>Avambraccio / gamba</td><td>Radio (lato pollice) e ulna (lato mignolo)</td><td>Tibia (mediale) e fibula o perone (laterale)</td></tr>
+        <tr><td>Mano / piede</td><td>8 ossa del carpo, 5 metacarpi, 14 falangi</td><td>7 ossa del tarso (tra cui astragalo e calcagno), 5 metatarsi, 14 falangi</td></tr>
+        <tr><td>Articolazione con il tronco</td><td>Spalla (scapolo-omerale): la più mobile del corpo</td><td>Anca (coxo-femorale): stabile e profonda</td></tr>
+      </table>
+
+      <h3>Le articolazioni</h3>
+      <p>Un'<strong>articolazione</strong> è il punto di contatto tra due o più ossa. In base al movimento che permettono si distinguono in tre gruppi:</p>
+      <div class="grid-3">
+        <div class="card joint-type">
+          <svg viewBox="0 0 200 110" aria-hidden="true"><path d="M10,20 H190 V55 L170,48 L150,58 L130,46 L110,58 L90,46 L70,58 L50,46 L30,58 L10,50Z" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/><path d="M10,96 H190 V60 L170,53 L150,63 L130,51 L110,63 L90,51 L70,63 L50,51 L30,63 L10,55Z" fill="#efe3c7" stroke="#9a8664" stroke-width="2"/></svg>
+          <h4>Fisse – sinartrosi</h4>Nessun movimento. <em>Suture del cranio.</em></div>
+        <div class="card joint-type">
+          <svg viewBox="0 0 200 110" aria-hidden="true"><rect x="60" y="5" width="80" height="35" rx="8" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/><rect x="58" y="42" width="84" height="22" rx="10" fill="#9dc8f7" stroke="#257de0" stroke-width="2"/><rect x="60" y="66" width="80" height="35" rx="8" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/></svg>
+          <h4>Semimobili – anfiartrosi</h4>Movimenti limitati, ossa unite da cartilagine. <em>Tra i corpi vertebrali, sinfisi pubica.</em></div>
+        <div class="card joint-type">
+          <svg viewBox="0 0 200 110" aria-hidden="true"><path d="M70,5 H130 V40 Q130,62 100,62 Q70,62 70,40Z" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/><path d="M62,105 V75 Q100,58 138,75 V105Z" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/><path d="M58,40 Q55,68 62,78 M142,40 Q145,68 138,78" fill="none" stroke="#6a4ce2" stroke-width="3"/><path d="M70,60 Q100,72 130,60 L134,70 Q100,62 66,70Z" fill="#cce3fd"/></svg>
+          <h4>Mobili – diartrosi</h4>Ampi movimenti: cartilagine articolare, <b>capsula</b>, <b>membrana sinoviale</b> e <b>liquido sinoviale</b>, legamenti. <em>Spalla, gomito, anca, ginocchio.</em></div>
+      </div>
+      <h3>I tipi di diartrosi</h3>
+      <table class="plan">
+        <tr><th>Tipo</th><th>Forma delle superfici</th><th>Movimenti</th><th>Esempio</th></tr>
+        <tr><td>Sferica (enartrosi)</td><td>Una sfera in una cavità</td><td>In tutte le direzioni, anche rotazione</td><td>Spalla, anca</td></tr>
+        <tr><td>A cerniera (ginglimo)</td><td>Un cilindro in una scanalatura</td><td>Solo flessione ed estensione</td><td>Gomito, ginocchio, dita</td></tr>
+        <tr><td>A perno (trocoide)</td><td>Un cilindro che ruota in un anello</td><td>Rotazione</td><td>Tra 1ª e 2ª vertebra cervicale ("no" con la testa); tra radio e ulna</td></tr>
+        <tr><td>A sella</td><td>Due superfici a forma di sella</td><td>Avanti-indietro e lato-lato</td><td>Base del pollice</td></tr>
+        <tr><td>Piana (artrodia)</td><td>Superfici piatte</td><td>Piccoli scivolamenti</td><td>Tra le ossa del carpo e del tarso</td></tr>
+      </table>
+
+      <h3>Animazione: la flessione del gomito</h3>
+      <div class="grid-2">
+        <figure>
+          <svg id="arm" viewBox="0 0 320 330" role="img" aria-label="Animazione del gomito: omero, radio e ulna e muscolo bicipite">
+            <g class="bone"><line class="o" x1="150" y1="30" x2="150" y2="190"/><line class="f" x1="150" y1="30" x2="150" y2="190"/></g>
+            <circle cx="150" cy="26" r="16" fill="#f6eedc" stroke="#9a8664" stroke-width="2.5"/>
+            <g id="forearm">
+              <g class="bone"><line class="o" x1="146" y1="202" x2="146" y2="318"/><line class="f" x1="146" y1="202" x2="146" y2="318"/></g>
+              <g class="bone"><line class="o" x1="158" y1="206" x2="158" y2="316"/><line class="f" x1="158" y1="206" x2="158" y2="316"/></g>
+            </g>
+            <circle cx="150" cy="200" r="13" fill="#9dc8f7" stroke="#257de0" stroke-width="2.5"/>
+            <path id="biceps" d="" fill="none" stroke="#e57373" stroke-linecap="round" opacity=".85"/>
+            <text id="angle-lab" x="190" y="210" font-size="15" font-weight="700" fill="#b9770e">0°</text>
+          </svg>
+          <figcaption>Gomito visto di lato: l'omero è fisso, radio e ulna ruotano. Il <b>bicipite</b> si accorcia e si ingrossa.</figcaption>
+        </figure>
+        <div>
+          <label for="flex">Angolo di flessione del gomito</label>
+          <div class="range-row"><input type="range" id="flex" min="0" max="145" value="0"><output id="flex-out">0°</output></div>
+          <div class="btn-row"><button class="btn" type="button" id="flex-play">▶ Anima flessione ed estensione</button></div>
+          <div class="box-key">Il gomito è un'articolazione mobile <b>a cerniera</b>: permette <b>flessione</b> ed <b>estensione</b>. L'ampiezza normale della
+            flessione è di circa <b>140-150°</b>. Il muscolo che flette è il <b>bicipite brachiale</b>; quello che estende è il <b>tricipite</b>.</div>
+          <p><strong>Altri movimenti:</strong> <b>abduzione</b> (allontanare un arto dalla linea mediana) e <b>adduzione</b> (avvicinarlo), <b>rotazione</b> interna ed esterna,
+            <b>circonduzione</b> (movimento "a cono", es. spalla), <b>pronazione</b> (palmo in giù) e <b>supinazione</b> (palmo in su).</p>
+        </div>
+      </div>
+      <div class="checkpoint" data-lesson="3"></div>
+    </section>
+
+    <!-- ========== LEZIONE 4 ========== -->
+    <section class="lesson" id="lezione-4" data-step="l4" data-lesson="4" data-gate data-title="Lezione 4 · Salute delle ossa" data-min="30">
+      <h2><span class="num">4</span>Salute delle ossa: osteoporosi, fratture, postura<span class="step-time">≈ 30 min</span></h2>
+      <h3>La massa ossea nel corso della vita</h3>
+      <p>Fino a circa 30 anni prevale la costruzione e si raggiunge il <strong>picco di massa ossea</strong>; poi la massa ossea cala lentamente,
+        e nelle donne più rapidamente dopo la menopausa (calano gli estrogeni, che proteggono l'osso). Se il calo è eccessivo si sviluppa l'<strong>osteoporosi</strong>:
+        le ossa diventano porose e fragili e si fratturano anche per traumi minimi. Le fratture tipiche sono quelle del <b>polso</b>, delle <b>vertebre</b>
+        (con perdita di altezza e schiena curva) e del <b>collo del femore</b>.</p>
+      <div class="grid-2">
+        <figure>
+          <div id="chart-massa"></div>
+          <figcaption>Andamento schematico della massa ossea (picco = 100). Curva didattica, non dati di misura.</figcaption>
+        </figure>
+        <div>
+          <h4>Come proteggere le ossa</h4>
+          <ul>
+            <li>🥛 <b>Calcio</b> nella dieta: latte, yogurt, formaggi, verdure a foglia verde, acqua ricca di calcio.</li>
+            <li>☀️ <b>Vitamina D</b>: si forma nella pelle esposta al sole; serve ad assorbire il calcio.</li>
+            <li>🏃 <b>Attività fisica</b> con carico (camminare, correre, saltare): stimola gli osteoblasti.</li>
+            <li>🚭 Evitare <b>fumo</b> ed eccesso di <b>alcol</b>.</li>
+          </ul>
+          <div class="box-key box-curious"><strong>Perché a 16-17 anni è importante?</strong> Gran parte del picco di massa ossea si costruisce
+            entro i 18-20 anni: sport e alimentazione di oggi sono un "salvadanaio" per le tue ossa da adulto.</div>
+        </div>
+      </div>
+
+      <h3>Le fratture</h3>
+      <p>Una <strong>frattura</strong> è l'interruzione della continuità di un osso. Segni tipici: dolore intenso, gonfiore, impossibilità di muovere la parte,
+        deformità, a volte un accorciamento dell'arto. Con una sospetta frattura <b>non si deve muovere la persona né la parte</b>: si immobilizza e si chiama aiuto (112).</p>
+      <div class="grid-4">
+        <div class="card frac"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="20" y="45" width="160" height="22" rx="10" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/><path d="M98,45 l6,8 l-6,6 l6,8" fill="none" stroke="#c0392b" stroke-width="3"/></svg><h4>Composta</h4>I monconi restano allineati.</div>
+        <div class="card frac"><svg viewBox="0 0 200 110" aria-hidden="true"><rect x="15" y="40" width="90" height="22" rx="10" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/><rect x="95" y="54" width="90" height="22" rx="10" fill="#f6eedc" stroke="#9a8664" stroke-width="2" transform="rotate(8 95 54)"/></svg><h4>Scomposta</h4>I monconi si spostano: va "ridotta" (riallineata).</div>
+        <div class="card frac"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M0,30 H200" stroke="#e8b8a0" stroke-width="10"/><rect x="15" y="55" width="90" height="22" rx="10" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/><rect x="100" y="40" width="90" height="22" rx="10" fill="#f6eedc" stroke="#9a8664" stroke-width="2" transform="rotate(-25 100 62)"/><circle cx="118" cy="30" r="6" fill="#c0392b"/></svg><h4>Esposta</h4>Un moncone lacera la pelle: rischio di <b>infezione</b> ed emorragia.</div>
+        <div class="card frac"><svg viewBox="0 0 200 110" aria-hidden="true"><path d="M20,70 Q100,40 180,70" fill="none" stroke="#9a8664" stroke-width="26" stroke-linecap="round"/><path d="M20,70 Q100,40 180,70" fill="none" stroke="#f6eedc" stroke-width="21" stroke-linecap="round"/><path d="M96,46 l4,10 l-4,6" fill="none" stroke="#c0392b" stroke-width="3"/></svg><h4>A legno verde</h4>Rottura incompleta, tipica dei bambini (ossa più elastiche).</div>
+      </div>
+      <h4 style="margin-top:1.2rem">Come guarisce una frattura</h4>
+      <div class="grid-2">
+        <svg id="heal-svg" viewBox="0 0 360 150" role="img" aria-label="Fase della guarigione di una frattura"></svg>
+        <div>
+          <div class="box-key" id="heal-text" aria-live="polite"></div>
+          <div class="btn-row"><button class="btn ghost" type="button" id="heal-prev">◀</button><button class="btn ghost" type="button" id="heal-next">▶</button></div>
+        </div>
+      </div>
+
+      <h3>Postura e movimentazione dei carichi</h3>
+      <p>Chi lavora nei servizi socio-sanitari solleva spesso pesi e persone: il mal di schiena è uno dei disturbi professionali più frequenti.
+        Le regole fondamentali: <b>avvicinarsi</b> al carico e tenerlo <b>vicino al corpo</b>; <b>piegare le ginocchia</b>, non la schiena, mantenendo le curve naturali;
+        allargare i piedi per avere una base stabile; <b>non ruotare il busto</b> con il peso in mano (girarsi con i piedi); usare gli ausili (sollevatori, teli ad alto scorrimento)
+        e chiedere aiuto a un collega per i carichi pesanti.</p>
+      <div class="activity">
+        <div class="act-title">Quale postura è corretta?</div>
+        <div id="act-postura"></div>
+      </div>
+      <div class="checkpoint" data-lesson="4"></div>
+    </section>
+
+    <!-- ========== LABORATORIO ========== -->
+    <section class="lesson" id="laboratorio" data-step="laboratorio" data-title="Laboratorio" data-min="35">
+      <h2><span class="num">✎</span>Laboratorio: esercitati<span class="step-time">≈ 35 min</span></h2>
+      <p>Svolgi tutte le attività: i punteggi entrano nel riepilogo. Puoi ripeterle (conta il risultato migliore).</p>
+      <div class="activity"><div class="act-title">A. Schema muto: l'osso lungo</div><div id="act-muto-osso"></div></div>
+      <div class="activity"><div class="act-title">B. Schema muto: lo scheletro</div><div id="act-muto-sk"></div></div>
+      <div class="activity"><div class="act-title">C. Abbina: cellule e componenti dell'osso</div><div id="act-match"></div></div>
+      <div class="activity"><div class="act-title">D. Classifica le ossa per forma</div><div id="act-sort"></div></div>
+      <div class="activity"><div class="act-title">E. Scheletro assile o appendicolare?</div><div id="act-sort2"></div></div>
+      <div class="activity"><div class="act-title">F. Le fasi di guarigione di una frattura</div><div id="act-order"></div></div>
+      <div class="activity"><div class="act-title">G. Flashcard del glossario (facoltativo)</div><div id="act-flash"></div></div>
+    </section>
+
+    <!-- ========== CASO ========== -->
+    <section class="lesson" id="caso" data-step="caso" data-title="Caso professionale" data-min="20">
+      <h2><span class="num">★</span>Caso professionale<span class="step-time">≈ 20 min</span></h2>
+      <div class="case-card">
+        <h4>La caduta della signora Rosa</h4>
+        <p>La signora Rosa, 82 anni, vive in una RSA. Ha l'<b>osteoporosi</b> e cammina con il deambulatore. Di notte si alza per andare in bagno senza chiamare,
+          scivola e cade sul fianco destro. La trovi a terra: si lamenta di un forte dolore all'<b>anca destra</b>, non riesce ad alzarsi e noti che la
+          gamba destra sembra <b>più corta</b> e con il piede <b>ruotato verso l'esterno</b>.</p>
+      </div>
+      <p>Rispondi con frasi complete (almeno 2-3 righe per risposta). Le risposte vengono salvate automaticamente.</p>
+      <div class="open-q" data-id="c1"><span class="oq-text">1. Quale osso si è probabilmente fratturato, e in quale punto? È un osso dello scheletro assile o appendicolare? Che tipo di osso è per forma?</span></div>
+      <div class="open-q" data-id="c2"><span class="oq-text">2. Che cos'è l'osteoporosi e perché aumenta il rischio di fratture? Perché colpisce di più le donne anziane?</span></div>
+      <div class="open-q" data-id="c3"><span class="oq-text">3. Che cosa devi fare e che cosa NON devi fare in questa situazione? Motiva la risposta.</span></div>
+      <div class="open-q" data-id="c4"><span class="oq-text">4. Descrivi le fasi di guarigione dell'osso. Proponi poi almeno tre accorgimenti per prevenire nuove cadute e proteggere le ossa della signora Rosa.</span></div>
+    </section>
+
+    <section class="lesson" id="verifica" data-step="verifica" data-title="Verifica finale" data-min="20">
+      <h2><span class="num">✓</span>Verifica finale<span class="step-time">≈ 20 min</span></h2>
+      <div id="final-test"></div>
+    </section>
+
+    <section class="lesson" id="consegna" data-step="consegna" data-title="Consegna" data-min="5">
+      <h2><span class="num">✉</span>Consegna all'insegnante<span class="step-time">≈ 5 min</span></h2>
+      <p>Controlla il riepilogo, poi <b>copialo</b> e incollalo nella consegna del compito, oppure salvalo in PDF.</p>
+      <div id="consegna-box"></div>
+    </section>
+
+    <section class="lesson" id="glossario">
+      <h2>Glossario</h2>
+      <dl class="glossary">
+        <dt>Diafisi</dt><dd>Corpo centrale, allungato, di un osso lungo.</dd>
+        <dt>Epifisi</dt><dd>Ciascuna delle due estremità di un osso lungo.</dd>
+        <dt>Cifosi</dt><dd>Curva della colonna convessa all'indietro (toracica e sacrale sono fisiologiche).</dd>
+        <dt>Lordosi</dt><dd>Curva della colonna convessa in avanti (cervicale e lombare sono fisiologiche).</dd>
+        <dt>Scoliosi</dt><dd>Curvatura laterale della colonna, visibile guardando la schiena.</dd>
+        <dt>Emopoiesi</dt><dd>Produzione delle cellule del sangue, nel midollo osseo rosso.</dd>
+        <dt>Fontanelle</dt><dd>Zone membranose tra le ossa del cranio del neonato, non ancora ossificate.</dd>
+        <dt>Liquido sinoviale</dt><dd>Liquido lubrificante contenuto nelle articolazioni mobili.</dd>
+        <dt>Osteoblasti</dt><dd>Cellule che costruiscono nuovo tessuto osseo.</dd>
+        <dt>Osteoclasti</dt><dd>Cellule che riassorbono (demoliscono) il tessuto osseo.</dd>
+        <dt>Osteoporosi</dt><dd>Malattia in cui la massa ossea si riduce e l'osso diventa fragile.</dd>
+        <dt>Periostio</dt><dd>Membrana connettivale che riveste esternamente l'osso; contiene vasi e nervi.</dd>
+        <dt>Sutura</dt><dd>Articolazione fissa tra le ossa del cranio.</dd>
+        <dt>Frattura esposta</dt><dd>Frattura in cui un frammento d'osso lacera la pelle.</dd>
+        <dt>Callo osseo</dt><dd>Tessuto osseo nuovo che salda i monconi di una frattura.</dd>
+      </dl>
+      <div class="pager"><a href="01-organizzazione.html">◀ Modulo 1</a><a href="05-cuore.html">Modulo 5: Cuore ▶</a></div>
+    </section>
+  </main>
+
+  <footer>Corso di Anatomia · classe 3ª · Modulo 3</footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/percorso.js"></script>
+  <script>
+  (function () {
+    const A = Anatomia;
+    const NS = "http://www.w3.org/2000/svg";
+    const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+
+    /* ---------- Osso lungo ---------- */
+    A.infoMap("#osso-svg", "#osso-info", {
+      periostio: { title: "Periostio", text: "Membrana fibrosa che avvolge l'osso (tranne dove c'è cartilagine). È ricca di <b>vasi e nervi</b> – per questo una frattura fa male – e contiene cellule che permettono all'osso di crescere in spessore e di ripararsi." },
+      compatto: { title: "Osso compatto", text: "Tessuto osseo denso, organizzato in unità cilindriche chiamate <b>osteoni</b>. Forma la parete della diafisi e lo strato esterno delle epifisi: dà <b>resistenza</b>." },
+      spugnoso: { title: "Osso spugnoso", text: "Formato da sottili lamine (<b>trabecole</b>) disposte lungo le linee di carico. È leggero ma resistente. I suoi spazi contengono il <b>midollo osseo rosso</b>." },
+      midollo: { title: "Canale midollare e midollo giallo", text: "Cavità al centro della diafisi. Nell'adulto contiene <b>midollo giallo</b>, formato soprattutto da grasso. Nel bambino contiene midollo rosso." },
+      cartilagine: { title: "Cartilagine articolare", text: "Strato liscio di cartilagine che riveste le superfici dell'osso a contatto con un altro osso: riduce l'attrito e <b>assorbe gli urti</b>. Non ha vasi sanguigni." },
+      linea: { title: "Cartilagine di accrescimento", text: "Nei ragazzi è un disco di cartilagine tra epifisi e diafisi che permette all'osso di <b>crescere in lunghezza</b>. Verso i 18-25 anni si ossifica e resta solo una linea (linea epifisaria)." },
+      vasi: { title: "Arteria nutritizia", text: "Vaso sanguigno che entra nell'osso attraverso un piccolo foro e porta ossigeno e nutrienti: l'osso è un organo <b>vivo</b>." },
+    });
+
+    /* ---------- Scheletro ---------- */
+    const sk = document.getElementById("scheletro-svg");
+    const M = (x) => 260 - x;
+    const groups = {};
+    const grp = (key, cls) => (groups[key] = groups[key] || mk("g", { "data-key": key, class: "bone " + cls }));
+    const line = (g, x1, y1, x2, y2) => [[x1, y1, x2, y2], [M(x1), y1, M(x2), y2]].forEach(([a, b, c, d]) =>
+      g.append(mk("line", { class: "o", x1: a, y1: b, x2: c, y2: d }), mk("line", { class: "f", x1: a, y1: b, x2: c, y2: d })));
+    const scap = grp("scapola", "appendicolare");
+    scap.append(mk("path", { class: "solid", d: "M84,118 L112,122 L102,178Z", opacity: ".7" }), mk("path", { class: "solid", d: `M${M(84)},118 L${M(112)},122 L${M(102)},178Z`, opacity: ".7" }));
+    const col = grp("colonna", "assile");
+    for (let y = 92; y < 300; y += 9) col.append(mk("rect", { class: "solid", x: 124, y, width: 12, height: 7, rx: 2 }));
+    col.append(mk("path", { class: "solid", d: "M120,300 L140,300 L134,336 L126,336Z" }));
+    const cos = grp("coste", "assile");
+    for (let i = 0; i < 8; i++) {
+      const y = 126 + i * 10, w = 30 + Math.min(i, 4) * 4;
+      cos.append(mk("path", { class: "thin", d: `M124,${y} C${124 - w},${y - 8} ${124 - w - 14},${y + 14} ${124 - w + 2},${y + 30 + i * 2}` }));
+      cos.append(mk("path", { class: "thin", d: `M136,${y} C${136 + w},${y - 8} ${136 + w + 14},${y + 14} ${136 + w - 2},${y + 30 + i * 2}` }));
+    }
+    grp("sterno", "assile").append(mk("path", { class: "solid", d: "M122,116 H138 L136,184 L130,196 L124,184Z" }));
+    const cra = grp("cranio", "assile");
+    cra.append(mk("ellipse", { class: "solid", cx: 130, cy: 44, rx: 33, ry: 38 }), mk("ellipse", { cx: 117, cy: 46, rx: 8, ry: 7, fill: "#5b4a33" }), mk("ellipse", { cx: 143, cy: 46, rx: 8, ry: 7, fill: "#5b4a33" }), mk("path", { d: "M130,54 l-4,10 h8Z", fill: "#5b4a33" }));
+    grp("mandibola", "assile").append(mk("path", { class: "solid", d: "M104,64 Q106,92 130,96 Q154,92 156,64 L150,66 Q148,84 130,86 Q112,84 110,66Z" }));
+    line(grp("clavicola", "appendicolare"), 123, 114, 86, 110);
+    const ome = grp("omero", "appendicolare"); line(ome, 84, 120, 72, 212);
+    ome.append(mk("circle", { class: "solid", cx: 84, cy: 120, r: 8 }), mk("circle", { class: "solid", cx: M(84), cy: 120, r: 8 }));
+    line(grp("radio", "appendicolare"), 68, 218, 54, 292);
+    line(grp("ulna", "appendicolare"), 76, 216, 68, 294);
+    const mano = grp("mano", "appendicolare");
+    [[52, 300, 44, 330], [58, 302, 54, 336], [64, 302, 64, 338], [70, 300, 72, 332], [50, 296, 38, 312]].forEach((s) => line(mano, ...s));
+    const bac = grp("bacino", "appendicolare");
+    bac.append(mk("path", { class: "solid", d: "M96,296 Q78,326 100,350 Q114,354 126,340 L122,304 Q108,302 96,296Z" }));
+    bac.append(mk("path", { class: "solid", d: `M${M(96)},296 Q${M(78)},326 ${M(100)},350 Q${M(114)},354 ${M(126)},340 L${M(122)},304 Q${M(108)},302 ${M(96)},296Z` }));
+    const fem = grp("femore", "appendicolare"); line(fem, 106, 340, 112, 444);
+    fem.append(mk("circle", { class: "solid", cx: 106, cy: 338, r: 7 }), mk("circle", { class: "solid", cx: M(106), cy: 338, r: 7 }));
+    grp("rotula", "appendicolare").append(mk("circle", { class: "solid", cx: 113, cy: 452, r: 7 }), mk("circle", { class: "solid", cx: M(113), cy: 452, r: 7 }));
+    line(grp("fibula", "appendicolare"), 103, 466, 105, 544);
+    line(grp("tibia", "appendicolare"), 116, 462, 115, 546);
+    const pie = grp("piede", "appendicolare");
+    [[112, 552, 98, 566], [114, 554, 106, 572], [116, 554, 116, 574], [118, 552, 124, 570]].forEach((s) => line(pie, ...s));
+    Object.values(groups).forEach((g) => sk.append(g));
+    A.infoMap(sk, "#sk-info", {
+      cranio: { title: "Cranio · scheletro assile", text: "22 ossa (8 del neurocranio e 14 della faccia), quasi tutte <b>piatte</b> e unite da suture fisse. Protegge l'<b>encefalo</b> e gli organi di senso." },
+      mandibola: { title: "Mandibola · scheletro assile", text: "Unico osso mobile del cranio: si articola con il temporale (articolazione temporo-mandibolare) e permette la masticazione." },
+      colonna: { title: "Colonna vertebrale · scheletro assile", text: "33-34 vertebre: 7 cervicali, 12 toraciche, 5 lombari, sacro e coccige. Sostiene il tronco e protegge il <b>midollo spinale</b>." },
+      coste: { title: "Coste · scheletro assile", text: "12 paia di ossa piatte e arcuate: 7 vere, 3 false, 2 fluttuanti. Con sterno e vertebre toraciche formano la <b>gabbia toracica</b>." },
+      sterno: { title: "Sterno · scheletro assile", text: "Osso piatto al centro del torace (manubrio, corpo, processo xifoideo). Contiene midollo rosso. Qui si effettuano le <b>compressioni toraciche</b> nella rianimazione." },
+      clavicola: { title: "Clavicola · cingolo scapolare", text: "Osso lungo a forma di S che collega lo sterno alla scapola. È uno degli <b>ossi che si fratturano più spesso</b> nelle cadute." },
+      scapola: { title: "Scapola · cingolo scapolare", text: "Osso piatto triangolare sul dorso. Accoglie la testa dell'omero formando la <b>spalla</b>, l'articolazione più mobile del corpo." },
+      omero: { title: "Omero · arto superiore", text: "Osso lungo del braccio. In alto si articola con la scapola (spalla), in basso con radio e ulna (gomito)." },
+      radio: { title: "Radio · arto superiore", text: "Osso dell'avambraccio sul lato del <b>pollice</b> (laterale). Ruotando attorno all'ulna permette pronazione e supinazione. La sua estremità distale si frattura spesso cadendo sulla mano." },
+      ulna: { title: "Ulna · arto superiore", text: "Osso dell'avambraccio sul lato del <b>mignolo</b> (mediale). La sua sporgenza posteriore, l'olecrano, è la \"punta\" del gomito." },
+      mano: { title: "Mano · arto superiore", text: "27 ossa: 8 del <b>carpo</b> (corte), 5 <b>metacarpi</b> e 14 <b>falangi</b> (lunghe)." },
+      bacino: { title: "Ossa dell'anca · cingolo pelvico", text: "Ciascun osso dell'anca deriva dalla fusione di ileo, ischio e pube. Con il sacro formano il <b>bacino</b>, che sostiene il peso del tronco e protegge gli organi pelvici." },
+      femore: { title: "Femore · arto inferiore", text: "L'osso <b>più lungo e robusto</b> del corpo. La sua testa si articola con il bacino (anca), in basso con la tibia (ginocchio). La frattura del <b>collo del femore</b> è tipica degli anziani con osteoporosi." },
+      rotula: { title: "Rotula (patella) · arto inferiore", text: "Osso <b>sesamoide</b> contenuto nel tendine del quadricipite, davanti al ginocchio." },
+      tibia: { title: "Tibia · arto inferiore", text: "Osso lungo della gamba sul lato mediale; è quello che porta il peso. Il suo margine anteriore si sente sotto la pelle (lo \"stinco\")." },
+      fibula: { title: "Fibula (perone) · arto inferiore", text: "Osso sottile della gamba sul lato laterale. Forma il malleolo laterale della caviglia." },
+      piede: { title: "Piede · arto inferiore", text: "26 ossa: 7 del <b>tarso</b> (tra cui il calcagno), 5 metatarsi e 14 falangi. Formano archi plantari che distribuiscono il peso." },
+    });
+    document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-mode]").forEach((x) => x.classList.toggle("on", x === b));
+      sk.classList.remove("mode-assile", "mode-appendicolare");
+      if (b.dataset.mode) sk.classList.add("mode-" + b.dataset.mode);
+    }));
+    A.barChart("#chart-ossa", [
+      { label: "Cranio", value: 22 }, { label: "Ossicini", sub: "udito", value: 6 }, { label: "Ioide", value: 1 },
+      { label: "Colonna", value: 26 }, { label: "Torace", sub: "coste+sterno", value: 25 },
+      { label: "Arti sup.", sub: "con cingolo", value: 64 }, { label: "Arti inf.", sub: "con cingolo", value: 62 },
+    ], { unit: "ossa", yLabel: "n. ossa", xName: "Distretto", title: "Numero di ossa per distretto", height: 260 });
+
+    /* ---------- Cranio ---------- */
+    A.infoMap("#cranio-svg", "#cranio-info", {
+      frontale: { title: "Osso frontale · neurocranio", text: "Forma la fronte e la parte superiore delle orbite. È un osso piatto, singolo." },
+      parietale: { title: "Ossa parietali · neurocranio", text: "Due ossa piatte che formano la volta e i lati del cranio. Tra di loro e con il frontale si trova la fontanella anteriore del neonato." },
+      occipitale: { title: "Osso occipitale · neurocranio", text: "Forma la parte posteriore e la base del cranio. Ha un grande foro (forame magno) da cui passa il midollo spinale per collegarsi all'encefalo." },
+      temporale: { title: "Ossa temporali · neurocranio", text: "Sui lati del cranio, all'altezza delle orecchie: contengono l'<b>orecchio medio e interno</b> con gli ossicini dell'udito e si articolano con la mandibola." },
+      sfenoide: { title: "Sfenoide · neurocranio", text: "Osso irregolare a forma di farfalla, al centro della base cranica: si articola con quasi tutte le altre ossa del cranio e contiene la sella turcica, dove si trova l'ipofisi." },
+      zigomatico: { title: "Ossa zigomatiche · faccia", text: "Formano gli zigomi (le \"guance\") e la parete laterale delle orbite." },
+      nasale: { title: "Ossa nasali · faccia", text: "Due piccole ossa che formano il dorso del naso; il resto del naso è cartilagine." },
+      mascella: { title: "Mascelle (mascellari) · faccia", text: "Due ossa unite che formano la parte centrale della faccia, il pavimento delle orbite, il palato e contengono i <b>denti dell'arcata superiore</b>. Contengono il seno mascellare." },
+      mandibola: { title: "Mandibola · faccia", text: "L'unico osso mobile del cranio e il più robusto della faccia: porta i <b>denti dell'arcata inferiore</b> e permette la masticazione e la parola." },
+    });
+
+    /* ---------- Colonna ---------- */
+    const colSvg = document.getElementById("colonna-svg");
+    const regions = [
+      { key: "cervicale", n: 7, y0: 20, y1: 100, w: 22, fill: "#cce3fd", stroke: "#257de0" },
+      { key: "toracica", n: 12, y0: 104, y1: 262, w: 28, fill: "#fde3a7", stroke: "#b9770e" },
+      { key: "lombare", n: 5, y0: 266, y1: 342, w: 38, fill: "#c8f0e4", stroke: "#00a888" },
+    ];
+    const profiles = {
+      normale: { c: -16, t: 24, l: -20, s: 18, lat: false },
+      iperlordosi: { c: -16, t: 26, l: -42, s: 24, lat: false },
+      ipercifosi: { c: -24, t: 50, l: -22, s: 18, lat: false },
+      scoliosi: { c: 8, t: 30, l: -22, s: 0, lat: true },
+    };
+    let prof = profiles.normale;
+    const xAt = (y) => {
+      const p = prof;
+      if (y <= 102) return 150 + p.c * Math.sin(Math.PI * (y - 20) / 82);
+      if (y <= 264) return 150 + p.t * Math.sin(Math.PI * (y - 102) / 162);
+      if (y <= 344) return 150 + p.l * Math.sin(Math.PI * (y - 264) / 80);
+      return 150 + p.s * Math.sin(Math.PI * (y - 344) / 140);
+    };
+    const vNodes = [];
+    regions.forEach((r) => {
+      const g = mk("g", { "data-key": r.key }); colSvg.append(g);
+      const h = (r.y1 - r.y0) / r.n;
+      for (let i = 0; i < r.n; i++) { const y = r.y0 + i * h + h / 2; const n = mk("rect", { width: r.w, height: h - 3, rx: 3, fill: r.fill, stroke: r.stroke, "stroke-width": 1.5 }); g.append(n); vNodes.push({ n, y, w: r.w, h: h - 3 }); }
+    });
+    const sacro = mk("path", { "data-key": "sacro", fill: "#f6bcbc", stroke: "#c0392b", "stroke-width": 1.5 }); colSvg.append(sacro);
+    const cocc = mk("path", { "data-key": "coccige", fill: "#d9d0fb", stroke: "#6a4ce2", "stroke-width": 1.5 }); colSvg.append(cocc);
+    const labels = [["Cervicale", 60], ["Toracica", 183], ["Lombare", 304], ["Sacro", 370], ["Coccige", 410]].map(([t, y]) => { const n = mk("text", { y, "font-size": 11, "font-weight": 700, fill: "#5b6478" }); n.textContent = t; colSvg.append(n); return { n, y }; });
+    const sideLab = [mk("text", { x: 8, y: 16, "font-size": 10, fill: "#5b6478" }), mk("text", { x: 292, y: 16, "font-size": 10, fill: "#5b6478", "text-anchor": "end" })];
+    sideLab.forEach((n) => colSvg.append(n));
+    function drawCol() {
+      vNodes.forEach(({ n, y, w, h }) => {
+        const x = xAt(y), ang = Math.atan2(xAt(y + 2) - xAt(y - 2), 4) * -180 / Math.PI;
+        n.setAttribute("x", x - w / 2); n.setAttribute("y", y - h / 2);
+        n.setAttribute("transform", `rotate(${ang} ${x} ${y})`);
+      });
+      const sx = (y) => xAt(y);
+      sacro.setAttribute("d", `M${sx(346) - 22},346 L${sx(346) + 22},346 L${sx(392) + 8},392 L${sx(392) - 8},392Z`);
+      cocc.setAttribute("d", `M${sx(396) - 7},396 L${sx(396) + 7},396 L${sx(414)},414Z`);
+      labels.forEach(({ n, y }) => n.setAttribute("x", Math.max(...[y - 10, y, y + 10].map(xAt)) + 30));
+      sideLab[0].textContent = prof.lat ? "SINISTRA" : "ANTERIORE";
+      sideLab[1].textContent = prof.lat ? "DESTRA" : "POSTERIORE";
+    }
+    const colInfo = {
+      normale: "<h4>Colonna normale</h4>Quattro curve armoniche: <b>lordosi cervicale</b>, <b>cifosi toracica</b>, <b>lordosi lombare</b>, <b>cifosi sacrale</b>. Insieme distribuiscono il peso e rendono la colonna elastica come una molla.",
+      iperlordosi: "<h4>Iperlordosi lombare</h4>La curva lombare è accentuata: pancia in fuori e glutei sporgenti. Può dipendere da muscoli addominali deboli, sovrappeso, gravidanza, tacchi alti. Causa spesso mal di schiena (lombalgia).",
+      ipercifosi: "<h4>Ipercifosi dorsale</h4>La curva toracica è accentuata: schiena \"curva\" e spalle in avanti. Nei ragazzi è spesso legata a una cattiva postura (paramorfismo); negli anziani può essere causata dai crolli delle vertebre per osteoporosi.",
+      scoliosi: "<h4>Scoliosi</h4><b>Vista posteriore:</b> la colonna devia di lato formando una S, spesso con rotazione delle vertebre. Si nota con le spalle o i fianchi asimmetrici e una gibbosità quando ci si piega in avanti. Compare spesso nell'adolescenza: è importante lo <b>screening</b> precoce.",
+    };
+    document.querySelectorAll("[data-col]").forEach((b) => b.onclick = () => {
+      document.querySelectorAll("[data-col]").forEach((x) => x.classList.toggle("on", x === b));
+      prof = profiles[b.dataset.col]; drawCol();
+      document.getElementById("colonna-info").innerHTML = colInfo[b.dataset.col];
+      document.getElementById("colonna-cap").textContent = prof.lat ? "Visione posteriore (dalla schiena)." : "Visione laterale: anteriore (pancia) a sinistra, posteriore (schiena) a destra.";
+    });
+    drawCol();
+    document.getElementById("colonna-info").innerHTML = colInfo.normale + "<p class='hint'>Clicca anche sui singoli tratti della colonna.</p>";
+    A.infoMap(colSvg, "#colonna-info", {
+      cervicale: { title: "Tratto cervicale – 7 vertebre (C1-C7)", text: "Le vertebre più piccole e mobili, nel collo. La 1ª (<b>atlante</b>) sostiene il cranio; la 2ª (<b>epistrofeo</b>) ha un dente su cui ruota l'atlante. Curva: <b>lordosi</b>." },
+      toracica: { title: "Tratto toracico – 12 vertebre (T1-T12)", text: "Si articolano con le 12 paia di coste. Poco mobili. Curva: <b>cifosi</b>." },
+      lombare: { title: "Tratto lombare – 5 vertebre (L1-L5)", text: "Le vertebre più grandi: sostengono gran parte del peso del corpo. Sono le più colpite da ernie del disco e lombalgie. Curva: <b>lordosi</b>." },
+      sacro: { title: "Sacro – 5 vertebre fuse", text: "Osso triangolare che si incastra tra le due ossa dell'anca e chiude il bacino. Curva: <b>cifosi sacrale</b>." },
+      coccige: { title: "Coccige – 4-5 vertebre fuse", text: "Piccolo residuo della coda. Dà attacco a muscoli del pavimento pelvico." },
+    });
+
+    /* ---------- Gomito ---------- */
+    const fore = document.getElementById("forearm"), bic = document.getElementById("biceps");
+    const flex = document.getElementById("flex"), out = document.getElementById("flex-out"), lab = document.getElementById("angle-lab");
+    function setFlex(deg) {
+      fore.setAttribute("transform", `rotate(${-deg} 150 200)`);
+      const rad = (deg * Math.PI) / 180;
+      const ix = 150 + Math.sin(rad) * 40 + 12 * Math.cos(rad), iy = 200 + Math.cos(rad) * 40 - 12 * Math.sin(rad);
+      bic.setAttribute("d", `M158,40 Q${178 + deg * 0.22},${(40 + iy) / 2} ${ix},${iy}`);
+      bic.setAttribute("stroke-width", 12 + deg * 0.08);
+      out.textContent = deg + "°"; lab.textContent = deg + "°";
+    }
+    flex.addEventListener("input", () => setFlex(+flex.value));
+    let anim = null;
+    document.getElementById("flex-play").addEventListener("click", (e) => {
+      if (anim) { cancelAnimationFrame(anim); anim = null; e.target.textContent = "▶ Anima flessione ed estensione"; return; }
+      e.target.textContent = "⏸ Ferma";
+      const t0 = performance.now();
+      const step = (t) => { const v = Math.round(((1 - Math.cos(((t - t0) / 1800) * Math.PI)) / 2) * 140); flex.value = v; setFlex(v); anim = requestAnimationFrame(step); };
+      anim = requestAnimationFrame(step);
+    });
+    setFlex(0);
+
+    /* ---------- Massa ossea ---------- */
+    A.lineChart("#chart-massa", [
+      { x: 0, y: 10 }, { x: 5, y: 25 }, { x: 10, y: 42 }, { x: 15, y: 70 }, { x: 20, y: 90 }, { x: 25, y: 97 }, { x: 30, y: 100 },
+      { x: 40, y: 97 }, { x: 50, y: 90 }, { x: 60, y: 80 }, { x: 70, y: 72 }, { x: 80, y: 65 },
+    ], { max: 100, xName: "Età (anni)", yName: "Massa ossea", unit: "(% del picco)", xLabel: "età (anni)", yLabel: "massa ossea (% del picco)",
+         annotate: [{ x: 30, text: "picco ≈ 30 anni" }], bands: [{ from: 10, to: 20, label: "adolescenza" }], title: "Andamento della massa ossea con l'età" });
+
+    /* ---------- Guarigione frattura ---------- */
+    const bone = (gap) => `<rect x="20" y="60" width="${150 - gap}" height="30" rx="12" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/><rect x="${190 + gap}" y="60" width="${150 - gap}" height="30" rx="12" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/>`;
+    const heal = [
+      { n: "1. Ematoma (primi giorni)", t: "I vasi rotti sanguinano e si forma un <b>coagulo</b> (ematoma) tra i monconi. Compare l'infiammazione: gonfiore e dolore.", s: bone(4) + `<ellipse cx="180" cy="75" rx="34" ry="30" fill="#c0392b" opacity=".75"/>` },
+      { n: "2. Callo fibro-cartilagineo (1-3 settimane)", t: "Cellule del periostio e fibroblasti invadono l'ematoma e formano un <b>callo morbido</b> di tessuto connettivo e cartilagine che unisce i monconi.", s: bone(4) + `<ellipse cx="180" cy="75" rx="38" ry="28" fill="#9dc8f7" stroke="#257de0" stroke-width="2"/>` },
+      { n: "3. Callo osseo (3-8 settimane)", t: "Gli <b>osteoblasti</b> trasformano il callo morbido in <b>osso spugnoso</b>: la frattura è saldata, ma l'osso è ancora ingrossato. In questa fase si toglie di solito il gesso.", s: bone(0) + `<ellipse cx="180" cy="75" rx="36" ry="24" fill="#f2d49b" stroke="#b9770e" stroke-width="2"/>` },
+      { n: "4. Rimodellamento (mesi)", t: "Gli <b>osteoclasti</b> eliminano l'osso in eccesso e l'osso torna alla forma originale, con osso compatto. Nell'anziano e nel fumatore tutte le fasi sono più lente.", s: `<rect x="20" y="60" width="320" height="30" rx="12" fill="#f6eedc" stroke="#9a8664" stroke-width="2"/><ellipse cx="180" cy="75" rx="22" ry="17" fill="#efe3c7" stroke="#9a8664" stroke-width="1" opacity=".8"/>` },
+    ];
+    let hs = 0;
+    const showHeal = (i) => { hs = (i + heal.length) % heal.length; document.getElementById("heal-svg").innerHTML = heal[hs].s; document.getElementById("heal-text").innerHTML = `<strong>${heal[hs].n}</strong> – ${heal[hs].t}`; };
+    document.getElementById("heal-prev").onclick = () => showHeal(hs - 1);
+    document.getElementById("heal-next").onclick = () => showHeal(hs + 1);
+    showHeal(0);
+
+    /* ---------- Postura ---------- */
+    const fig = (bent) => bent
+      ? `<rect x="120" y="120" width="40" height="28" fill="#c8a27a" stroke="#7a5b3a" stroke-width="2"/><circle cx="110" cy="70" r="11" fill="#f4dcc8" stroke="#a5765a" stroke-width="2"/><path d="M118,78 Q90,60 70,95 M95,72 L128,118 M70,95 L68,146 M70,95 L80,146" stroke="#a5765a" stroke-width="6" fill="none" stroke-linecap="round"/><text x="100" y="20" font-size="12" text-anchor="middle" fill="#5b6478">A</text>`
+      : `<rect x="105" y="118" width="40" height="28" fill="#c8a27a" stroke="#7a5b3a" stroke-width="2"/><circle cx="85" cy="40" r="11" fill="#f4dcc8" stroke="#a5765a" stroke-width="2"/><path d="M85,51 L82,100 M84,64 L108,118 M82,100 L110,110 L100,146 M82,100 L68,125 L72,146" stroke="#a5765a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="20" font-size="12" text-anchor="middle" fill="#5b6478">B</text>`;
+    const far = (isFar) => `<circle cx="80" cy="30" r="11" fill="#f4dcc8" stroke="#a5765a" stroke-width="2"/><path d="M80,41 L80,100 L70,146 M80,100 L90,146" stroke="#a5765a" stroke-width="6" fill="none" stroke-linecap="round"/>` +
+      (isFar ? `<path d="M80,56 L140,70" stroke="#a5765a" stroke-width="6" stroke-linecap="round"/><rect x="138" y="58" width="36" height="30" fill="#c8a27a" stroke="#7a5b3a" stroke-width="2"/>`
+             : `<path d="M80,56 L98,72" stroke="#a5765a" stroke-width="6" stroke-linecap="round"/><rect x="92" y="60" width="36" height="30" fill="#c8a27a" stroke="#7a5b3a" stroke-width="2"/>`);
+    const tasks = [
+      { q: "1. Devi sollevare uno scatolone da terra. Quale postura è corretta?", a: fig(true), b: fig(false), good: "b", why: "B: ginocchia piegate e schiena dritta. Così il lavoro lo fanno i muscoli delle gambe e i dischi lombari non vengono schiacciati in modo asimmetrico. In A la schiena è curva: grande carico sulla zona lombare." },
+      { q: "2. Devi trasportare un carico. Quale modo è corretto?", a: far(true), b: far(false), good: "b", why: "B: il carico va tenuto vicino al corpo. Più è lontano, più aumenta la leva e quindi lo sforzo sulla colonna lombare (anche di 2-3 volte)." },
+    ];
+    const pBox = document.getElementById("act-postura");
+    let pScore = 0, pDone = 0;
+    tasks.forEach((t) => {
+      const fb = A.el("div", { class: "feedback" });
+      const row = A.el("div", { class: "choice-row" });
+      ["a", "b"].forEach((k) => {
+        const btn = A.el("button", { class: "choice", type: "button", html: `<svg viewBox="0 0 200 150" aria-hidden="true">${t[k]}</svg>Postura ${k.toUpperCase()}` });
+        btn.onclick = () => {
+          if (row.dataset.done) return; row.dataset.done = 1;
+          const ok = k === t.good; btn.classList.add(ok ? "right" : "wrong");
+          if (!ok) row.children[t.good === "a" ? 0 : 1].classList.add("right");
+          fb.className = "feedback " + (ok ? "ok" : "ko"); fb.textContent = (ok ? "✔ Giusto! " : "✘ No. ") + t.why;
+          pDone++; if (ok) pScore++;
+          if (pDone === tasks.length) A.Progress.save("scheletro", "postura", pScore, tasks.length);
+        };
+        row.append(btn);
+      });
+      pBox.append(A.el("p", { style: "font-weight:600" }, t.q), row, fb);
+    });
+
+    /* ---------- Laboratorio ---------- */
+    Percorso.muteDiagram("#act-muto-osso", "#osso-svg", [
+      { name: "Cartilagine articolare", x: 160, y: 12, lx: 60, ly: 14 }, { name: "Osso spugnoso", x: 160, y: 50, lx: 50, ly: 60 },
+      { name: "Cartilagine di accrescimento", x: 125, y: 77, lx: 40, ly: 110 }, { name: "Osso compatto", x: 135, y: 200, lx: 60, ly: 190 },
+      { name: "Canale midollare", x: 160, y: 300, lx: 280, ly: 330 }, { name: "Periostio", x: 188, y: 230, lx: 280, ly: 215 },
+      { name: "Diafisi", x: 232, y: 300, lx: 290, ly: 290 }, { name: "Arteria nutritizia", x: 90, y: 255, lx: 40, ly: 300 },
+    ], "muto-osso");
+    Percorso.muteDiagram("#act-muto-sk", "#scheletro-svg", [
+      { name: "Cranio", x: 130, y: 30, lx: 200, ly: 25 }, { name: "Clavicola", x: 100, y: 112, lx: 30, ly: 95 },
+      { name: "Sterno", x: 130, y: 150, lx: 210, ly: 140 }, { name: "Omero", x: 78, y: 170, lx: 25, ly: 170 },
+      { name: "Radio", x: 58, y: 270, lx: 18, ly: 250 }, { name: "Bacino", x: 100, y: 325, lx: 30, ly: 345 },
+      { name: "Femore", x: 110, y: 400, lx: 50, ly: 400 }, { name: "Rotula", x: 147, y: 452, lx: 205, ly: 440 },
+      { name: "Tibia", x: 145, y: 500, lx: 205, ly: 505 }, { name: "Colonna vertebrale", x: 130, y: 250, lx: 205, ly: 280 },
+    ], "muto-scheletro");
+    A.match("#act-match", [
+      { term: "Osteoblasti", def: "Costruiscono nuovo tessuto osseo" },
+      { term: "Osteoclasti", def: "Riassorbono (demoliscono) il tessuto osseo" },
+      { term: "Osteociti", def: "Cellule mature intrappolate nella matrice che la mantengono" },
+      { term: "Collagene", def: "Fibre che danno elasticità all'osso" },
+      { term: "Sali di calcio", def: "Danno durezza alla matrice ossea" },
+      { term: "Midollo rosso", def: "Produce le cellule del sangue" },
+    ], "match-cellule-ossee");
+    A.sort("#act-sort", [
+      { text: "Femore", cat: "Lunghe" }, { text: "Omero", cat: "Lunghe" }, { text: "Falange", cat: "Lunghe" }, { text: "Tibia", cat: "Lunghe" },
+      { text: "Osso del carpo", cat: "Corte" }, { text: "Osso del tarso", cat: "Corte" },
+      { text: "Sterno", cat: "Piatte" }, { text: "Scapola", cat: "Piatte" }, { text: "Osso parietale", cat: "Piatte" }, { text: "Costa", cat: "Piatte" },
+      { text: "Vertebra", cat: "Irregolari" }, { text: "Sfenoide", cat: "Irregolari" },
+    ], ["Lunghe", "Corte", "Piatte", "Irregolari"], "sort-forma");
+    A.sort("#act-sort2", [
+      { text: "Mandibola", cat: "Assile" }, { text: "Sterno", cat: "Assile" }, { text: "Sacro", cat: "Assile" }, { text: "Coste", cat: "Assile" }, { text: "Osso ioide", cat: "Assile" }, { text: "Occipitale", cat: "Assile" },
+      { text: "Clavicola", cat: "Appendicolare" }, { text: "Scapola", cat: "Appendicolare" }, { text: "Osso dell'anca", cat: "Appendicolare" }, { text: "Fibula", cat: "Appendicolare" }, { text: "Ossa del carpo", cat: "Appendicolare" }, { text: "Rotula", cat: "Appendicolare" },
+    ], ["Assile", "Appendicolare"], "sort-assile");
+    A.order("#act-order", ["Rottura dei vasi e formazione dell'ematoma", "Infiammazione e arrivo di cellule riparatrici", "Formazione del callo fibro-cartilagineo", "Trasformazione in callo osseo", "Rimodellamento e ritorno alla forma originale"], "order-guarigione");
+    Percorso.flashcards("#act-flash");
+
+    /* ---------- Percorso ---------- */
+    Percorso.init({
+      id: "scheletro", numero: 3, titolo: "Apparato scheletrico",
+      lab: ["muto-osso", "muto-scheletro", "match-cellule-ossee", "sort-forma", "sort-assile", "order-guarigione"],
+      activities: {
+        "map-osso-svg": "Esplorazione dell'osso lungo", "map-scheletro-svg": "Esplorazione dello scheletro", "map-cranio-svg": "Esplorazione del cranio", "map-colonna-svg": "Esplorazione della colonna",
+        "postura": "Postura corretta", "muto-osso": "Schema muto osso lungo", "muto-scheletro": "Schema muto scheletro", "match-cellule-ossee": "Cellule e componenti dell'osso",
+        "sort-forma": "Classifica per forma", "sort-assile": "Assile o appendicolare", "order-guarigione": "Fasi di guarigione", "flashcard": "Flashcard (facoltative)",
+      },
+      bank: [
+        { l: 1, q: "Quale NON è una funzione dello scheletro?", options: ["Protezione degli organi", "Produzione delle cellule del sangue", "Digestione degli alimenti", "Riserva di calcio"], correct: 2, explain: "Le funzioni sono sostegno, protezione, movimento, riserva di minerali ed emopoiesi." },
+        { l: 1, q: "Dove avviene l'emopoiesi nell'adulto?", options: ["Nel midollo giallo della diafisi", "Nel midollo rosso dell'osso spugnoso", "Nel periostio", "Nella cartilagine articolare"], correct: 1, explain: "Il midollo rosso, nelle ossa piatte e nelle epifisi, produce le cellule del sangue." },
+        { l: 1, q: "Quali cellule costruiscono nuovo tessuto osseo?", options: ["Osteoclasti", "Osteoblasti", "Osteociti", "Condrociti"], correct: 1, explain: "OsteoBlasti = Build (costruiscono)." },
+        { l: 1, q: "Quali cellule riassorbono il tessuto osseo?", options: ["Osteoclasti", "Osteoblasti", "Fibroblasti", "Adipociti"], correct: 0, explain: "Gli osteoclasti demoliscono l'osso nel rimodellamento." },
+        { l: 1, q: "Che cosa dà durezza all'osso?", options: ["Il collagene", "I sali di calcio e fosforo", "Il midollo", "Il periostio"], correct: 1, explain: "Il collagene dà elasticità, i sali minerali durezza." },
+        { l: 1, q: "Quale struttura permette all'osso di crescere in lunghezza?", options: ["Il periostio", "Il canale midollare", "La cartilagine di accrescimento", "L'osso compatto"], correct: 2, explain: "Si trova tra epifisi e diafisi e si ossifica alla fine della crescita." },
+        { l: 1, q: "Il corpo centrale di un osso lungo si chiama…", options: ["epifisi", "diafisi", "periostio", "osteone"], correct: 1, explain: "Diafisi = corpo; epifisi = estremità." },
+        { l: 1, q: "Perché una frattura è molto dolorosa?", options: ["Perché il midollo giallo è sensibile", "Perché il periostio è ricco di nervi", "Perché la cartilagine ha molti nervi", "Perché l'osso compatto è innervato in superficie"], correct: 1, explain: "Il periostio contiene vasi e terminazioni nervose." },
+        { l: 1, q: "L'osso spugnoso è formato da…", options: ["osteoni compatti", "trabecole che lasciano spazi con midollo", "solo cartilagine", "fibre muscolari"], correct: 1, explain: "Trabecole sottili disposte lungo le linee di carico." },
+        { l: 1, q: "Che cosa succede alle ossa con l'immobilità prolungata?", options: ["Diventano più robuste", "Si indeboliscono perché manca lo stimolo del carico", "Non cambiano", "Crescono in lunghezza"], correct: 1, explain: "Il rimodellamento adatta l'osso ai carichi: senza carico prevale il riassorbimento." },
+        { l: 2, q: "Le vertebre sono ossa…", options: ["lunghe", "corte", "piatte", "irregolari"], correct: 3, explain: "Hanno corpo, arco e processi: forma irregolare." },
+        { l: 2, q: "Quante sono le vertebre cervicali?", options: ["5", "7", "12", "4"], correct: 1, explain: "7 cervicali, 12 toraciche, 5 lombari." },
+        { l: 2, q: "Quale tratto della colonna ha le vertebre più grandi?", options: ["Cervicale", "Toracico", "Lombare", "Coccige"], correct: 2, explain: "Le lombari sostengono più peso." },
+        { l: 2, q: "La curva fisiologica del tratto toracico è una…", options: ["lordosi", "cifosi", "scoliosi", "rettilineizzazione"], correct: 1, explain: "Cifosi toracica e sacrale, lordosi cervicale e lombare." },
+        { l: 2, q: "La scoliosi è…", options: ["un aumento della curva lombare", "una deviazione laterale della colonna", "una frattura vertebrale", "la fusione delle vertebre"], correct: 1, explain: "Si vede guardando la schiena da dietro." },
+        { l: 2, q: "Qual è l'unico osso mobile del cranio?", options: ["Mascella", "Mandibola", "Sfenoide", "Zigomatico"], correct: 1, explain: "La mandibola si articola con i temporali." },
+        { l: 2, q: "Le fontanelle del neonato sono…", options: ["ossa in più", "zone membranose tra le ossa del cranio", "cartilagini delle coste", "fratture da parto"], correct: 1, explain: "Permettono il parto e la crescita del cervello; si chiudono entro circa 18 mesi." },
+        { l: 2, q: "Le coste fluttuanti sono…", options: ["le prime due paia", "l'11ª e la 12ª paio, libere davanti", "le coste unite direttamente allo sterno", "le coste del neonato"], correct: 1, explain: "Non si collegano allo sterno." },
+        { l: 2, q: "Quale osso contiene l'orecchio medio e interno?", options: ["Frontale", "Occipitale", "Temporale", "Parietale"], correct: 2, explain: "Il temporale, ai lati del cranio." },
+        { l: 2, q: "Quale NON fa parte dello scheletro assile?", options: ["Sterno", "Femore", "Coste", "Cranio"], correct: 1, explain: "Il femore appartiene all'arto inferiore (appendicolare)." },
+        { l: 3, q: "Il cingolo scapolare è formato da…", options: ["clavicola e scapola", "omero e scapola", "sterno e coste", "ileo e ischio"], correct: 0, explain: "Collega l'arto superiore al tronco." },
+        { l: 3, q: "Il radio si trova sul lato…", options: ["del mignolo", "del pollice", "posteriore del braccio", "della coscia"], correct: 1, explain: "In posizione anatomica il radio è laterale." },
+        { l: 3, q: "L'osso più lungo del corpo è…", options: ["l'omero", "la tibia", "il femore", "la fibula"], correct: 2, explain: "Il femore, nella coscia." },
+        { l: 3, q: "Quale osso della gamba porta il peso del corpo?", options: ["La fibula", "La tibia", "La rotula", "Il calcagno"], correct: 1, explain: "La tibia è mediale e robusta; la fibula è sottile." },
+        { l: 3, q: "Le suture del cranio sono articolazioni…", options: ["mobili", "semimobili", "fisse", "a cerniera"], correct: 2, explain: "Le suture sono sinartrosi." },
+        { l: 3, q: "Le articolazioni tra i corpi vertebrali sono…", options: ["fisse", "semimobili (anfiartrosi)", "sferiche", "a sella"], correct: 1, explain: "Unite dai dischi intervertebrali: movimenti limitati." },
+        { l: 3, q: "Il gomito è un'articolazione…", options: ["sferica", "a cerniera", "a perno", "piana"], correct: 1, explain: "Permette solo flessione ed estensione." },
+        { l: 3, q: "Spalla e anca sono articolazioni…", options: ["a cerniera", "sferiche (enartrosi)", "a sella", "fisse"], correct: 1, explain: "Una testa sferica in una cavità: movimenti in tutte le direzioni." },
+        { l: 3, q: "Che cosa contiene la capsula di un'articolazione mobile?", options: ["Midollo rosso", "Liquido sinoviale", "Sangue", "Linfa"], correct: 1, explain: "Il liquido sinoviale lubrifica e nutre la cartilagine." },
+        { l: 3, q: "Allontanare il braccio di lato dalla linea mediana si chiama…", options: ["adduzione", "abduzione", "flessione", "pronazione"], correct: 1, explain: "Abduzione = allontanare; adduzione = avvicinare." },
+        { l: 4, q: "A che età si raggiunge circa il picco di massa ossea?", options: ["10 anni", "30 anni", "50 anni", "70 anni"], correct: 1, explain: "Poi la massa ossea cala lentamente." },
+        { l: 4, q: "L'osteoporosi è…", options: ["un'infezione dell'osso", "una riduzione della massa ossea che rende le ossa fragili", "una frattura esposta", "una curva della colonna"], correct: 1, explain: "Ossa porose e fragili, fratture anche per piccoli traumi." },
+        { l: 4, q: "Quale vitamina serve ad assorbire il calcio?", options: ["Vitamina C", "Vitamina D", "Vitamina A", "Vitamina B12"], correct: 1, explain: "La vitamina D si forma nella pelle esposta al sole." },
+        { l: 4, q: "In una frattura esposta…", options: ["l'osso è solo incrinato", "un frammento lacera la pelle", "i monconi restano allineati", "l'osso si piega senza rompersi"], correct: 1, explain: "Alto rischio di infezione ed emorragia." },
+        { l: 4, q: "La frattura \"a legno verde\" è tipica…", options: ["degli anziani", "dei bambini", "degli sportivi adulti", "delle donne in menopausa"], correct: 1, explain: "Le ossa dei bambini sono più elastiche e si rompono in modo incompleto." },
+        { l: 4, q: "Quale fase viene per prima nella guarigione di una frattura?", options: ["Callo osseo", "Ematoma", "Rimodellamento", "Callo fibro-cartilagineo"], correct: 1, explain: "Ematoma → callo morbido → callo osseo → rimodellamento." },
+        { l: 4, q: "Con una sospetta frattura di femore in una persona a terra bisogna…", options: ["aiutarla subito ad alzarsi", "farla camminare per vedere se riesce", "non muoverla e chiamare aiuto", "massaggiare la parte"], correct: 2, explain: "Muoverla può peggiorare la lesione: si chiama l'infermiere/il 112." },
+        { l: 4, q: "Per sollevare un carico da terra bisogna…", options: ["piegare la schiena tenendo le gambe tese", "piegare le ginocchia e tenere la schiena dritta", "ruotare il busto", "tenere il carico lontano dal corpo"], correct: 1, explain: "Il lavoro lo fanno le gambe, il carico resta vicino al corpo." },
+        { l: 4, q: "Perché il carico va tenuto vicino al corpo?", options: ["Per vederlo meglio", "Perché si riduce la leva e lo sforzo sulla colonna", "Per non sporcarsi", "Perché pesa di meno"], correct: 1, explain: "Più il carico è lontano, maggiore è il carico sui dischi lombari." },
+        { l: 4, q: "Quale comportamento aiuta a raggiungere un buon picco di massa ossea?", options: ["Stare molto seduti", "Fumare poco", "Sport con carico e calcio nella dieta", "Evitare il sole"], correct: 2, explain: "Carico meccanico, calcio e vitamina D stimolano la formazione dell'osso." },
+      ],
+    });
+  })();
+  </script>
+</body>
+</html>

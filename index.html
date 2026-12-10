@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anatomia 3ª – Corso interattivo</title>
-  <meta name="claude:search" content="Corso interattivo di anatomia per studenti di una classe terza di istituto professionale. Tre moduli: organizzazione del corpo umano, apparato scheletrico, cuore e circolazione, con schemi cliccabili, animazioni, grafici, quiz e attività di trascinamento. Simile a un libro di testo digitale o a una piattaforma e-learning di biologia.">
+  <meta name="claude:search" content="Corso interattivo di anatomia per studenti di una classe terza di istituto professionale. Tredici moduli da circa tre ore ciascuno (organizzazione del corpo, scheletro, cuore e circolazione e altri apparati) con percorso guidato, test, casi professionali e riepilogo da consegnare, con schemi cliccabili, animazioni, grafici, quiz e attività di trascinamento. Simile a un libro di testo digitale o a una piattaforma e-learning di biologia.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-module="home">
@@ -13,8 +13,9 @@
     <nav>
       <a href="index.html" aria-current="page">Home</a>
       <a href="moduli/01-organizzazione.html">1 · Organizzazione</a>
-      <a href="moduli/02-scheletro.html">2 · Scheletro</a>
-      <a href="moduli/03-cuore.html">3 · Cuore e circolazione</a>
+      <a href="moduli/03-scheletro.html">3 · Scheletro</a>
+      <a href="moduli/05-cuore.html">5 · Cuore</a>
+      <a href="docente.html">Docente</a>
     </nav>
   </header>
 
@@ -40,13 +41,13 @@
           </svg>
         </div>
         <div class="body">
-          <div class="kicker">Modulo 1</div>
+          <div class="kicker">Modulo 1 · ≈ 3 ore</div>
           <h3>Organizzazione del corpo umano</h3>
-          <p>Livelli di organizzazione, la cellula, i quattro tessuti fondamentali, posizione anatomica, piani e termini di direzione.</p>
-          <div data-progress="mod1:5"><div class="progress"><span></span></div><div class="progress-label"></div></div>
+          <p>Livelli di organizzazione e omeostasi, la cellula, osmosi e mitosi, i tessuti, piani e direzioni, cavità e regioni addominali.</p>
+          <div data-progress="organizzazione"><div class="progress"><span></span></div><div class="progress-label"></div></div>
         </div>
       </a>
-      <a class="module-card mod-2" href="moduli/02-scheletro.html">
+      <a class="module-card mod-2" href="moduli/03-scheletro.html">
         <div class="art">
           <svg viewBox="0 0 160 130" width="160" aria-hidden="true">
             <g fill="#fdf3e2" stroke="#b9770e" stroke-width="3">
@@ -58,13 +59,13 @@
           </svg>
         </div>
         <div class="body">
-          <div class="kicker">Modulo 2</div>
+          <div class="kicker">Modulo 3 · ≈ 3 ore</div>
           <h3>L'apparato scheletrico</h3>
-          <p>Funzioni delle ossa, struttura e classificazione, lo scheletro assile e appendicolare, le articolazioni, la salute delle ossa.</p>
-          <div data-progress="mod2:5"><div class="progress"><span></span></div><div class="progress-label"></div></div>
+          <p>Tessuto osseo e osso lungo, cranio, colonna e paramorfismi, arti e articolazioni, osteoporosi, fratture e postura.</p>
+          <div data-progress="scheletro"><div class="progress"><span></span></div><div class="progress-label"></div></div>
         </div>
       </a>
-      <a class="module-card mod-3" href="moduli/03-cuore.html">
+      <a class="module-card mod-3" href="moduli/05-cuore.html">
         <div class="art">
           <svg viewBox="0 0 160 130" width="160" aria-hidden="true">
             <path style="transform-origin:80px 70px;animation:beat 1s infinite" d="M80 115 C20 75 25 25 55 25 C70 25 78 35 80 45 C82 35 90 25 105 25 C135 25 140 75 80 115Z" fill="#f6b3ab" stroke="#c0392b" stroke-width="3"/>
@@ -72,26 +73,37 @@
           </svg>
         </div>
         <div class="body">
-          <div class="kicker">Modulo 3</div>
+          <div class="kicker">Modulo 5 · ≈ 3 ore</div>
           <h3>Il cuore e la circolazione</h3>
-          <p>Anatomia del cuore, ciclo cardiaco, vasi sanguigni, grande e piccola circolazione, frequenza cardiaca e prevenzione.</p>
-          <div data-progress="mod3:5"><div class="progress"><span></span></div><div class="progress-label"></div></div>
+          <p>Cuore e conduzione, doppia circolazione, vasi e punti del polso, ciclo cardiaco ed ECG, pressione con simulatore, prevenzione e BLS.</p>
+          <div data-progress="cuore"><div class="progress"><span></span></div><div class="progress-label"></div></div>
         </div>
       </a>
     </div>
+
+    <h2 style="margin-top:2rem">Tutti i moduli del corso</h2>
+    <div class="all-mods" id="all-mods"></div>
 
     <section class="lesson" id="programma">
       <h2>Il programma del corso</h2>
       <p>Il corso è pensato per le classi terze degli istituti professionali (in particolare indirizzi
         <em>Servizi per la sanità e l'assistenza sociale</em>, <em>Odontotecnico</em>, <em>Ottico</em>,
-        <em>Servizi commerciali / benessere</em>). Per ora sono sviluppati i primi tre moduli; gli altri verranno aggiunti.</p>
+        <em>Servizi commerciali / benessere</em>). Il corso è diviso in <b>13 moduli</b>; ognuno è un <b>compito di circa 3 ore</b>: avvio con test d’ingresso, quattro lezioni con controllo finale, laboratorio, caso professionale, verifica e riepilogo da consegnare. Ora sono disponibili i moduli 1, 3 e 5.</p>
       <table class="plan">
-        <tr><th>Modulo</th><th>Contenuti principali</th><th>Ore</th><th>Periodo</th></tr>
-        <tr><td><strong>1. Organizzazione del corpo umano</strong></td><td>Livelli di organizzazione; cellula e organuli; tessuti epiteliale, connettivo, muscolare, nervoso; posizione anatomica, piani e direzioni; composizione del corpo</td><td>10</td><td>Settembre – Ottobre</td></tr>
-        <tr><td><strong>2. Apparato scheletrico</strong></td><td>Funzioni; tessuto osseo; osso lungo; classificazione delle ossa; scheletro assile e appendicolare; articolazioni; massa ossea e prevenzione</td><td>12</td><td>Novembre – Dicembre</td></tr>
-        <tr><td><strong>3. Cuore e circolazione</strong></td><td>Anatomia del cuore; valvole; ciclo cardiaco ed ECG; arterie, vene e capillari; grande e piccola circolazione; frequenza cardiaca e pressione; prevenzione</td><td>12</td><td>Gennaio – Febbraio</td></tr>
-        <tr><td style="color:var(--text-2)">4. Apparato respiratorio</td><td style="color:var(--text-2)"><em>in preparazione</em></td><td>–</td><td>Marzo</td></tr>
-        <tr><td style="color:var(--text-2)">5. Apparato digerente</td><td style="color:var(--text-2)"><em>in preparazione</em></td><td>–</td><td>Aprile – Maggio</td></tr>
+        <tr><th>#</th><th>Modulo</th><th>Contenuti principali</th><th>Stato</th></tr>
+        <tr><td>1</td><td><strong>Organizzazione del corpo umano</strong></td><td>Livelli, omeostasi, cellula, trasporti, mitosi, tessuti, piani e direzioni, cavità, regioni addominali</td><td>✔ disponibile</td></tr>
+        <tr><td>2</td><td>Apparato tegumentario</td><td>Strati della cute, annessi, termoregolazione, ustioni, lesioni da pressione</td><td>in preparazione</td></tr>
+        <tr><td>3</td><td><strong>Apparato scheletrico</strong></td><td>Tessuto osseo, osso lungo, cranio, colonna, arti, articolazioni, osteoporosi, fratture, postura</td><td>✔ disponibile</td></tr>
+        <tr><td>4</td><td>Apparato muscolare</td><td>Tipi di muscolo, contrazione, muscoli principali, leve, effetti dell’immobilità</td><td>in preparazione</td></tr>
+        <tr><td>5</td><td><strong>Cuore e circolazione</strong></td><td>Cuore, conduzione, circolazione, vasi, ECG, frequenza e pressione, prevenzione, BLS</td><td>✔ disponibile</td></tr>
+        <tr><td>6</td><td>Sangue, linfatico e immunitario</td><td>Composizione del sangue, gruppi sanguigni, coagulazione, immunità, vaccini</td><td>in preparazione</td></tr>
+        <tr><td>7</td><td>Apparato respiratorio</td><td>Vie aeree, polmoni, scambi gassosi, meccanica respiratoria, spirometria, saturazione</td><td>in preparazione</td></tr>
+        <tr><td>8</td><td>Apparato digerente</td><td>Organi, digestione e assorbimento, fegato e pancreas, disfagia, alimentazione</td><td>in preparazione</td></tr>
+        <tr><td>9</td><td>Apparato urinario</td><td>Rene e nefrone, formazione dell’urina, bilancio idrico, incontinenza</td><td>in preparazione</td></tr>
+        <tr><td>10</td><td>Sistema nervoso</td><td>Neurone e sinapsi, SNC e SNP, encefalo, riflessi, sistema autonomo, demenze</td><td>in preparazione</td></tr>
+        <tr><td>11</td><td>Organi di senso</td><td>Occhio e difetti visivi, orecchio, gusto, olfatto, tatto</td><td>in preparazione</td></tr>
+        <tr><td>12</td><td>Sistema endocrino</td><td>Ghiandole e ormoni, feedback, glicemia e diabete, tiroide</td><td>in preparazione</td></tr>
+        <tr><td>13</td><td>Apparato riproduttore</td><td>Anatomia, ciclo mestruale, fecondazione e sviluppo, prevenzione</td><td>in preparazione</td></tr>
       </table>
       <p>La programmazione completa (competenze, obiettivi, metodologie e valutazione) è nel file
         <a href="docs/programmazione-didattica.md">docs/programmazione-didattica.md</a>.</p>
@@ -103,7 +115,7 @@
         <div class="card tinted"><h4>📖 Leggi</h4>Il testo spiega i concetti chiave; i termini in grassetto sono nel glossario a fine modulo.</div>
         <div class="card tinted"><h4>👆 Esplora</h4>Clicca sulle parti delle immagini per scoprire nome e funzione.</div>
         <div class="card tinted"><h4>▶ Osserva</h4>Avvia le animazioni e usa i cursori per vedere i fenomeni in movimento.</div>
-        <div class="card tinted"><h4>✎ Verifica</h4>Svolgi le attività: i risultati vengono salvati su questo dispositivo.</div>
+        <div class="card tinted"><h4>✎ Verifica</h4>Completa lezioni, laboratorio, caso e verifica, poi copia il riepilogo e consegnalo all’insegnante. I progressi restano salvati su questo dispositivo.</div>
       </div>
       <div class="btn-row">
         <button class="btn ghost" type="button" onclick="if(this.dataset.armed){Anatomia.Progress.reset();Anatomia.renderHomeProgress();this.textContent='Progressi azzerati';delete this.dataset.armed;}else{this.dataset.armed=1;this.textContent='Clicca di nuovo per confermare';}">Azzera i progressi</button>
@@ -113,6 +125,12 @@
 
   <footer>Materiale didattico libero · Corso di Anatomia, classe 3ª · Funziona anche offline aprendo <code>index.html</code></footer>
   <script src="js/common.js"></script>
-  <script>Anatomia.renderHomeProgress();</script>
+  <script src="js/percorso.js"></script>
+  <script>
+    document.getElementById("all-mods").innerHTML = Percorso.MODULI.map((m) => m.pronto
+      ? `<a class="mini-mod ready" href="${m.file}"><b>${m.n}</b>${m.titolo}<small>disponibile · ≈ 3 ore</small></a>`
+      : `<div class="mini-mod"><b>${m.n}</b>${m.titolo}<small>in preparazione</small></div>`).join("");
+    Anatomia.renderHomeProgress();
+  </script>
 </body>
 </html>

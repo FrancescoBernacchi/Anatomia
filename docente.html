@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anatomia 3ª – Pagina docente</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-module="docente" class="mod-1">
+  <header class="topbar">
+    <a class="brand" href="index.html">Anatomia <span>3ª</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="moduli/01-organizzazione.html">1 · Organizzazione</a>
+      <a href="moduli/03-scheletro.html">3 · Scheletro</a>
+      <a href="moduli/05-cuore.html">5 · Cuore</a>
+      <a href="docente.html" aria-current="page">Docente</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="lesson">
+      <h1>Pagina docente</h1>
+      <p>Come assegnare i moduli come compito per casa, come raccogliere e valutare il lavoro, e le tracce di risposta dei casi professionali.
+        Il corso è pensato per una classe terza dell’indirizzo <em>Servizi per la sanità e l’assistenza sociale</em>, ma si adatta anche ad altri indirizzi.</p>
+    </section>
+
+    <section class="lesson" id="assegnare">
+      <h2>1. Come si assegna un modulo</h2>
+      <p>Ogni modulo è un <b>compito autonomo di circa 3 ore</b>. Si condivide il link del modulo (Classroom, registro elettronico, email).
+        Lo studente può lavorare in più sessioni: i progressi restano salvati nel browser del suo dispositivo. Le sezioni si sbloccano in ordine,
+        quindi non si può saltare direttamente alla verifica.</p>
+      <table class="plan">
+        <tr><th>Fase</th><th>Che cosa fa lo studente</th><th>Tempo</th></tr>
+        <tr><td>Avvio</td><td>Inserisce nome e classe, svolge il test d’ingresso (5 domande, non valutato)</td><td>10’</td></tr>
+        <tr><td>Lezioni 1–4</td><td>Legge, esplora schemi e animazioni; ogni lezione termina con un controllo (almeno 2/3 per andare avanti)</td><td>4 × 25–35’</td></tr>
+        <tr><td>Laboratorio</td><td>Schemi muti, abbinamenti, classificazioni, ordinamenti, simulazioni, flashcard</td><td>35’</td></tr>
+        <tr><td>Caso professionale</td><td>Situazione realistica (RSA, assistenza) con 4 domande aperte</td><td>20’</td></tr>
+        <tr><td>Verifica finale</td><td>15 domande estratte da un archivio di 40, bilanciate sulle 4 lezioni; voto calcolato automaticamente</td><td>20’</td></tr>
+        <tr><td>Consegna</td><td>Copia il riepilogo con il codice di controllo e lo consegna</td><td>5’</td></tr>
+      </table>
+      <p>Il tempo indicato nel riepilogo è il <b>tempo di lavoro attivo</b>: conta solo quando la pagina è aperta e lo studente interagisce.</p>
+
+      <h3>Moduli disponibili</h3>
+      <div class="all-mods" id="doc-mods"></div>
+      <div class="box-key"><strong>Suggerimento.</strong> Assegnate un modulo a settimana. Fate leggere in classe i primi 10 minuti (avvio) per chiarire le
+        istruzioni, poi il resto a casa. Nella lezione successiva discutete il caso professionale: le risposte aperte sono un ottimo punto di partenza.</div>
+    </section>
+
+    <section class="lesson" id="raccolta">
+      <h2>2. Raccolta e controllo dei compiti</h2>
+      <p>Alla fine del modulo lo studente preme <b>«Copia il riepilogo»</b> e incolla il testo nella consegna (Classroom, registro, email).
+        Da un browser normale può anche stampare o salvare in PDF. Il riepilogo contiene: tempo di lavoro, test d’ingresso, controlli superati,
+        punteggi delle attività, voto della verifica (primo tentativo e migliore), risposte al caso e un <b>codice di controllo</b>.</p>
+      <p>Incollate qui sotto un riepilogo per verificare che non sia stato modificato a mano dopo la generazione.</p>
+      <div class="activity">
+        <div class="act-title">Verifica di un riepilogo</div>
+        <textarea id="check-txt" rows="8" style="width:100%;font:inherit;padding:.6rem;border-radius:10px;border:1px solid var(--line)" placeholder="Incolla qui il riepilogo dello studente, compresa l’ultima riga con il codice di controllo"></textarea>
+        <p><button class="btn" type="button" id="check-btn">Controlla</button></p>
+        <div class="feedback" id="check-out" role="status"></div>
+      </div>
+      <p class="hint">Il codice non è una protezione informatica forte: serve a scoraggiare le modifiche manuali di voti e punteggi.
+        Uno studente può ripetere la verifica, ma nel riepilogo restano il voto del primo tentativo e il numero di tentativi.</p>
+    </section>
+
+    <section class="lesson" id="valutazione">
+      <h2>3. Griglia di valutazione proposta</h2>
+      <table class="plan">
+        <tr><th>Voce</th><th>Peso</th><th>Come si valuta</th></tr>
+        <tr><td>Completamento del percorso</td><td>20%</td><td>Tutti i controlli superati, attività di laboratorio svolte, tempo di lavoro adeguato (circa 2,5–3 ore)</td></tr>
+        <tr><td>Verifica finale</td><td>40%</td><td>Voto del <b>primo tentativo</b> (il migliore indica il recupero)</td></tr>
+        <tr><td>Caso professionale</td><td>40%</td><td>Per ogni risposta 0–2 punti: correttezza dei contenuti, uso del lessico specifico, collegamento con la pratica professionale (totale 8 → in decimi)</td></tr>
+      </table>
+      <p><b>Obiettivi minimi:</b> riconoscere le strutture principali negli schemi, usare la terminologia di base, superare la verifica con almeno il 60%.
+        Per studenti con BES/DSA si possono assegnare solo lezioni e laboratorio, lasciando il caso come attività guidata in classe.</p>
+    </section>
+
+    <section class="lesson" id="docente-mode">
+      <h2>4. Modalità docente</h2>
+      <p>Attivandola, su <b>questo dispositivo</b> tutte le sezioni dei moduli sono sbloccate: utile per proiettare le lezioni alla LIM
+        o per preparare la lezione. Non attivatela sui dispositivi degli studenti.</p>
+      <p><button class="btn" type="button" id="doc-btn"></button> <span id="doc-state" class="hint"></span></p>
+    </section>
+
+    <section class="lesson" id="tracce">
+      <h2>5. Tracce di risposta dei casi professionali</h2>
+
+      <details class="card" open>
+        <summary><b>Modulo 1 · Il signor Bruno e la giornata di caldo</b></summary>
+        <ol>
+          <li><b>Regione:</b> fossa iliaca destra (quadrante inferiore destro). <b>Organi:</b> cieco, appendice, parte dell’ileo, uretere destro; nella donna ovaio e tuba destri. Da segnalare: possibile appendicite.</li>
+          <li><b>Posizione del graffio:</b> avambraccio destro, nella parte distale (appena prossimale al polso), sul lato laterale (lato del pollice, perché in posizione anatomica i palmi sono rivolti in avanti) e anteriore/posteriore a seconda di dove si trova.</li>
+          <li><b>Disidratazione:</b> nell’anziano l’acqua corporea scende a circa il 50% del peso (contro il 60% dell’adulto e il 75% del neonato), quindi ha meno riserve; il senso della sete è ridotto; spesso beve poco per paura dell’incontinenza; i reni concentrano meno l’urina.</li>
+          <li><b>Omeostasi:</b> i termorecettori segnalano il caldo all’ipotalamo (centro di controllo), che attiva gli effettori: vasodilatazione cutanea e sudorazione (feedback negativo). Il sudore è fatto d’acqua: se il signor Bruno beve poco non può sudare a sufficienza (pelle calda e asciutta), la temperatura sale e c’è rischio di colpo di calore.</li>
+        </ol>
+      </details>
+
+      <details class="card">
+        <summary><b>Modulo 3 · La caduta della signora Rosa</b></summary>
+        <ol>
+          <li><b>Osso:</b> femore destro, frattura del <b>collo del femore</b> (tra la testa e la diafisi). È un osso dello scheletro <b>appendicolare</b>, <b>lungo</b> per forma. Segni tipici: arto accorciato e ruotato all’esterno, impossibilità a stare in piedi.</li>
+          <li><b>Osteoporosi:</b> riduzione della massa ossea e alterazione della struttura dell’osso spugnoso: l’osso diventa fragile e si rompe anche per traumi lievi. Colpisce di più le donne dopo la menopausa perché calano gli estrogeni, che proteggono l’osso; inoltre le donne raggiungono un picco di massa ossea più basso.</li>
+          <li><b>Fare:</b> non muoverla, chiamare subito l’infermiere/il 112, tranquillizzarla, coprirla, controllare coscienza e respiro, annotare l’ora e la dinamica. <b>Non fare:</b> non sollevarla né farla alzare, non raddrizzare o tirare la gamba, non darle da bere o da mangiare (potrebbe servire un intervento).</li>
+          <li><b>Guarigione:</b> ematoma → infiammazione e cellule riparatrici → callo fibro-cartilagineo → callo osseo → rimodellamento. <b>Prevenzione:</b> campanello a portata di mano e accompagnamento in bagno di notte, luci notturne, pavimenti asciutti e senza tappeti, calzature chiuse e antiscivolo, deambulatore vicino al letto, attività fisica e fisioterapia, calcio e vitamina D, esposizione al sole, controllo dei farmaci che causano sonnolenza.</li>
+        </ol>
+      </details>
+
+      <details class="card">
+        <summary><b>Modulo 5 · Il signor Giulio</b></summary>
+        <ol>
+          <li><b>168/98 mmHg:</b> ipertensione (massima ≥ 140 e minima ≥ 90; per la diagnosi servono più misurazioni). <b>92 bpm:</b> frequenza nella norma (60–100 bpm), ai limiti alti.</li>
+          <li><b>Non modificabili:</b> età, sesso maschile, familiarità (padre morto di infarto). <b>Modificabili:</b> fumo, sovrappeso, sedentarietà, ipertensione.</li>
+          <li>Probabile <b>infarto</b> (o angina): una coronaria, ristretta dall’aterosclerosi, si chiude o quasi e una parte del muscolo cardiaco non riceve ossigeno. Le coronarie nascono dall’aorta e portano sangue ossigenato al miocardio.</li>
+          <li><b>Subito:</b> farlo sedere o sdraiare e stare fermo, non lasciarlo solo, chiamare l’infermiere e il 112, slacciare gli abiti stretti, rilevare i parametri se possibile. <b>Se perde coscienza e non respira normalmente:</b> sicurezza → coscienza → 112 e DAE → respiro (max 10 s) → 30 compressioni toraciche (centro del torace, 5–6 cm, 100–120/min) e 2 ventilazioni se addestrati → DAE appena arriva, seguendo le istruzioni vocali.</li>
+        </ol>
+      </details>
+    </section>
+  </main>
+
+  <footer>Materiale didattico libero · Corso di Anatomia, classe 3ª · Pagina per il docente</footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/percorso.js"></script>
+  <script>
+    document.getElementById("doc-mods").innerHTML = Percorso.MODULI.map((m) => m.pronto
+      ? `<a class="mini-mod ready" href="${m.file}"><b>${m.n}</b>${m.titolo}<small>disponibile · ≈ 3 ore</small></a>`
+      : `<div class="mini-mod"><b>${m.n}</b>${m.titolo}<small>in preparazione</small></div>`).join("");
+
+    const btn = document.getElementById("doc-btn"), state = document.getElementById("doc-state");
+    const show = () => {
+      const on = Percorso.docente();
+      btn.textContent = on ? "Disattiva la modalità docente" : "Attiva la modalità docente";
+      state.textContent = on ? "Attiva: tutte le sezioni sono sbloccate su questo dispositivo." : "Non attiva.";
+    };
+    btn.onclick = () => { Percorso.setDocente(!Percorso.docente()); show(); };
+    show();
+
+    document.getElementById("check-btn").onclick = () => {
+      const out = document.getElementById("check-out");
+      const r = Percorso.checkSummary(document.getElementById("check-txt").value);
+      if (r === null) { out.className = "feedback ko"; out.textContent = "Non trovo la riga «Codice di controllo»: incolla il riepilogo completo."; }
+      else if (r) { out.className = "feedback ok"; out.textContent = "✔ Il codice corrisponde: il riepilogo non è stato modificato."; }
+      else { out.className = "feedback ko"; out.textContent = "✘ Il codice non corrisponde: il testo è stato modificato dopo la generazione (o non è stato copiato per intero)."; }
+    };
+  </script>
+</body>
+</html>

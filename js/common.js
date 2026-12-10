@@ -38,7 +38,14 @@
   /* ---------- progressi (localStorage) ---------- */
   const Progress = {
     read() {
-      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; }
+      let d;
+      try { d = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { d = {}; }
+      // migrazione dalla prima versione (mod1/mod2/mod3)
+      const old = { mod1: "organizzazione", mod2: "scheletro", mod3: "cuore" };
+      let changed = false;
+      for (const [o, n] of Object.entries(old)) if (d[o]) { d[n] = Object.assign({}, d[o], d[n] || {}); delete d[o]; changed = true; }
+      if (changed) try { localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (e) { /* */ }
+      return d;
     },
     save(moduleId, activityId, score, max) {
       const data = Progress.read();
@@ -46,6 +53,7 @@
       const prev = data[moduleId][activityId];
       if (!prev || score / max >= prev.score / prev.max) data[moduleId][activityId] = { score, max };
       try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) { /* modalità privata */ }
+      document.dispatchEvent(new CustomEvent("anatomia:progress", { detail: { moduleId, activityId } }));
     },
     summary(moduleId, totalActivities) {
       const mod = Progress.read()[moduleId] || {};
@@ -53,7 +61,7 @@
       const pct = done.reduce((s, a) => s + a.score / a.max, 0) / totalActivities;
       return { done: done.length, pct: Math.round(Math.min(1, pct) * 100) };
     },
-    reset() { try { localStorage.removeItem(STORE_KEY); } catch (e) { /* */ } },
+    reset() { try { localStorage.removeItem(STORE_KEY); localStorage.removeItem("anatomia3-percorso"); } catch (e) { /* */ } },
   };
 
   const moduleId = () => document.body.dataset.module || "home";
@@ -141,14 +149,14 @@
      ABBINAMENTO: trascina il termine accanto alla definizione
      pairs: [{ term, def }]
      ========================================================= */
-  function match(container, pairs, id = "match") {
+  function match(container, pairs, id = "match", opt = {}) {
     container = typeof container === "string" ? $(container) : container;
     container.innerHTML = "";
     const pool = el("div", { class: "chips", "aria-label": "Termini da abbinare" });
     shuffle(pairs).forEach((p, i) => pool.append(makeChip(p.term, p.term)));
     makeDropZone(pool, (c) => pool.append(c));
     const list = el("div", { class: "drop-list" });
-    shuffle(pairs).forEach((p) => {
+    (opt.ordered ? pairs : shuffle(pairs)).forEach((p) => {
       const slot = el("div", { class: "slot", "data-answer": p.term, title: "Trascina o tocca qui" });
       makeDropZone(slot, (c) => {
         const old = slot.querySelector(".chip");
@@ -170,8 +178,8 @@
       Progress.save(moduleId(), id, ok, pairs.length);
       feedback(container, ok === pairs.length, ok === pairs.length ? `Perfetto: ${ok}/${pairs.length} abbinamenti corretti!` : `${ok}/${pairs.length} corretti. Sposta i termini in rosso e riprova.`);
     });
-    const reset = el("button", { class: "btn ghost", type: "button", onclick: () => match(container, pairs, id) }, "↺ Ricomincia");
-    container.append(el("p", { class: "hint" }, "Trascina ogni termine (o toccalo e poi tocca lo spazio vuoto) accanto alla descrizione giusta."), pool, list, el("div", { class: "btn-row" }, check, reset));
+    const reset = el("button", { class: "btn ghost", type: "button", onclick: () => match(container, pairs, id, opt) }, "↺ Ricomincia");
+    container.append(el("p", { class: "hint" }, opt.hint || "Trascina ogni termine (o toccalo e poi tocca lo spazio vuoto) accanto alla descrizione giusta."), pool, list, el("div", { class: "btn-row" }, check, reset));
   }
 
   /* =========================================================
@@ -443,6 +451,7 @@
 
   /* ---------- progressi nella home ---------- */
   function renderHomeProgress() {
+    if (window.Percorso) return window.Percorso.renderHome();
     document.querySelectorAll("[data-progress]").forEach((box) => {
       const [mod, total] = box.dataset.progress.split(":");
       const s = Progress.summary(mod, +total);

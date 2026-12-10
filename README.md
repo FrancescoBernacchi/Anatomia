@@ -1,15 +1,21 @@
 # Anatomia 3ª – Corso interattivo
 
-Sito didattico per una classe **3ª di Istituto Professionale** con i primi tre moduli del corso di anatomia:
+Sito didattico per una classe **3ª di Istituto Professionale** (indirizzo *Servizi per la sanità e l'assistenza sociale*) che copre l'intero
+programma di anatomia in **13 moduli**. Ogni modulo è un **compito per casa di circa 3 ore**, con un percorso guidato:
 
-1. **Organizzazione del corpo umano** – livelli di organizzazione, cellula, tessuti, piani e direzioni, composizione del corpo
-2. **Apparato scheletrico** – funzioni, osso lungo, classificazione, scheletro assile/appendicolare, articolazioni, massa ossea
-3. **Cuore e circolazione** – anatomia del cuore, doppia circolazione, ciclo cardiaco ed ECG, vasi, frequenza e pressione, prevenzione
+avvio e test d'ingresso → 4 lezioni con controllo finale → laboratorio → caso professionale → verifica finale → riepilogo da consegnare.
 
-Ogni modulo contiene **testi**, **immagini SVG cliccabili**, **grafici interattivi** (con tabella dei dati), **animazioni** e **attività**
-(quiz, abbinamento, classificazione, ordinamento, misura del polso). I progressi vengono salvati nel browser (localStorage).
+Disponibili ora (fase 1): **1 · Organizzazione del corpo umano**, **3 · Apparato scheletrico**, **5 · Cuore e circolazione**.
+In preparazione: 2 Tegumentario, 4 Muscolare, 6 Sangue/linfatico/immunitario, 7 Respiratorio, 8 Digerente, 9 Urinario,
+10 Nervoso, 11 Organi di senso, 12 Endocrino, 13 Riproduttore.
 
-La programmazione didattica completa è in [`docs/programmazione-didattica.md`](docs/programmazione-didattica.md).
+I moduli contengono testi, schemi SVG cliccabili e muti, grafici interattivi (con tabella dei dati), animazioni, simulazioni
+(polso, sfigmomanometro, termoregolazione, osmosi) e attività (quiz, abbinamenti, classificazioni, ordinamenti, flashcard).
+Progressi, risposte e tempo di lavoro restano salvati nel browser (localStorage).
+
+- La **pagina docente** (`docente.html`) spiega come assegnare e valutare i moduli, verifica il codice di controllo dei riepiloghi,
+  attiva la modalità docente (tutto sbloccato) e contiene le tracce di risposta dei casi.
+- La programmazione didattica è in [`docs/programmazione-didattica.md`](docs/programmazione-didattica.md).
 
 ## Come usarlo
 
@@ -21,17 +27,23 @@ Nessuna installazione: è un sito statico senza dipendenze esterne.
 ## Struttura
 
 ```
-index.html                    Home e programma del corso
+index.html                    Home, elenco dei 13 moduli e programma
+docente.html                  Pagina docente
 moduli/01-organizzazione.html Modulo 1
-moduli/02-scheletro.html      Modulo 2
-moduli/03-cuore.html          Modulo 3
+moduli/03-scheletro.html      Modulo 3
+moduli/05-cuore.html          Modulo 5
+moduli/02-scheletro.html, 03-cuore.html   Reindirizzamenti dai vecchi indirizzi
 css/style.css                 Stile comune
-js/common.js                  Motore di quiz, attività, mappe cliccabili e grafici
+js/common.js                  Quiz, attività, mappe cliccabili e grafici (window.Anatomia)
+js/percorso.js                Percorso guidato: sblocchi, test, verifica, tempo, riepilogo (window.Percorso)
 docs/                         Programmazione didattica
 ```
 
 ## Aggiungere un modulo
 
-Copiare una pagina in `moduli/`, cambiare `data-module` nel `<body>` e usare le funzioni di `js/common.js`:
-`Anatomia.quiz`, `match`, `sort`, `order`, `infoMap`, `barChart`, `lineChart`, `stackChart`.
-Aggiornare poi la scheda nella home (`data-progress="modN:numero_attività"`).
+1. Copiare una pagina di `moduli/` e cambiare `data-module` e la classe del tema nel `<body>`.
+2. Mantenere le sezioni `section[data-step]` (avvio, `lezione-1..4` con `data-lesson`, laboratorio, caso, verifica, consegna)
+   e i contenitori `#entry-test`, `.checkpoint[data-lesson]`, `.open-q[data-id]`, `#final-test`, `#consegna-box`.
+3. Scrivere l'archivio di domande (circa 40, ognuna con `l: 1..4` per la lezione) e chiamare
+   `Percorso.init({ id, numero, titolo, bank, lab, activities })`.
+4. Segnare il modulo come `pronto: true` (con il nome del file) nell'elenco `MODULI` di `js/percorso.js`.
