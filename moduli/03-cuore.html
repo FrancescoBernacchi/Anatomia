@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modulo 3 – Il cuore e la circolazione</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root { --ven: #3f7fd6; --art: #d23c3c; }
+    .lab { font-size: 11px; font-weight: 700; fill: #3b4252; pointer-events: none; }
+    .lab.w { fill: #fff; }
+    #circ .seg-hl { stroke: #f2a600; stroke-width: 16; stroke-opacity: .45; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    #step-text { min-height: 4.6rem; }
+    #ecg { width: 100%; height: 150px; background: #0f1a14; border-radius: 10px; display: block; }
+    .phase { display: inline-block; padding: .25rem .7rem; border-radius: 999px; font-weight: 700; font-size: .9rem; }
+    .phase.as { background: #e0ecfc; color: #1b64be; }
+    .phase.vs { background: #fde3e3; color: #a32020; }
+    .phase.di { background: #e6f4ea; color: #1e6b33; }
+    .vessel svg { width: 100%; height: 130px; }
+    .timer { font-size: 2.6rem; font-weight: 800; color: var(--accent); text-align: center; font-variant-numeric: tabular-nums; }
+    .zone-tbl td:first-child { font-weight: 700; }
+  </style>
+</head>
+<body class="mod-3" data-module="mod3">
+  <header class="topbar">
+    <a class="brand" href="../index.html">Anatomia <span>3ª</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="01-organizzazione.html">1 · Organizzazione</a>
+      <a href="02-scheletro.html">2 · Scheletro</a>
+      <a href="03-cuore.html" aria-current="page">3 · Cuore e circolazione</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">Modulo 3 · circa 12 ore</div>
+    <h1>Il cuore e la circolazione</h1>
+    <p>Una pompa grande quanto un pugno che batte circa 100.000 volte al giorno e spinge il sangue in una rete di vasi
+      lunga quasi 100.000 km. Scopri com'è fatta e come funziona.</p>
+  </div>
+
+  <main>
+    <nav class="toc" aria-label="Indice del modulo">
+      <a href="#obiettivi">Obiettivi</a><a href="#cuore">1. Anatomia del cuore</a><a href="#circolazione">2. Il percorso del sangue</a>
+      <a href="#ciclo">3. Ciclo cardiaco ed ECG</a><a href="#vasi">4. I vasi</a><a href="#frequenza">5. Frequenza e pressione</a>
+      <a href="#prevenzione">6. Prevenzione</a><a href="#verifica">Verifica</a><a href="#glossario">Glossario</a>
+    </nav>
+
+    <section class="lesson" id="obiettivi">
+      <h2>Obiettivi del modulo</h2>
+      <ul>
+        <li>descrivere la <strong>posizione</strong> e la <strong>struttura</strong> del cuore (cavità, valvole, pareti);</li>
+        <li>ricostruire il <strong>percorso del sangue</strong> nella piccola e nella grande circolazione;</li>
+        <li>spiegare le fasi del <strong>ciclo cardiaco</strong> e collegarle al tracciato ECG;</li>
+        <li>confrontare <strong>arterie, vene e capillari</strong>;</li>
+        <li>misurare la <strong>frequenza cardiaca</strong> e conoscere i valori normali di frequenza e pressione;</li>
+        <li>riconoscere i principali <strong>fattori di rischio</strong> cardiovascolare.</li>
+      </ul>
+    </section>
+
+    <!-- ========== 1. ANATOMIA ========== -->
+    <section class="lesson" id="cuore">
+      <h2><span class="num">1</span>Anatomia del cuore</h2>
+      <p>Il <strong>cuore</strong> è un organo muscolare cavo, grande circa come il pugno chiuso della persona e pesante 250-350 g.
+        Si trova nel torace, nel <strong>mediastino</strong>, tra i due polmoni, dietro lo sterno, con la punta (apice) rivolta in basso,
+        in avanti e a sinistra. È avvolto da un sacco protettivo, il <strong>pericardio</strong>.</p>
+      <p>La parete del cuore ha tre strati: <strong>endocardio</strong> (interno, liscio), <strong>miocardio</strong> (muscolo cardiaco, il più spesso)
+        ed <strong>epicardio</strong> (esterno). All'interno ci sono <strong>quattro cavità</strong>: due <strong>atri</strong> in alto, che ricevono il sangue,
+        e due <strong>ventricoli</strong> in basso, che lo spingono fuori. Il <strong>setto</strong> separa completamente il cuore destro
+        (sangue povero di ossigeno) dal cuore sinistro (sangue ricco di ossigeno). Quattro <strong>valvole</strong> fanno scorrere il sangue in un solo senso.</p>
+
+      <div class="grid-2">
+        <figure>
+          <svg id="cuore-svg" viewBox="0 0 400 400" role="group" aria-label="Sezione frontale del cuore: clicca sulle parti">
+            <!-- vena cava inferiore e superiore -->
+            <path data-key="vcinf" d="M45,390 V170 Q45,155 70,155" fill="none" stroke="var(--ven)" stroke-width="24"/>
+            <rect data-key="vcsup" x="88" y="20" width="28" height="100" rx="4" fill="var(--ven)"/>
+            <!-- aorta (dietro) -->
+            <path data-key="aorta" d="M226,210 V80 Q226,30 270,30 Q315,30 318,80 V110" fill="none" stroke="var(--art)" stroke-width="26"/>
+            <!-- tronco polmonare -->
+            <path data-key="apolm" d="M176,210 V100 Q176,82 150,82 H20 M176,100 Q176,64 205,62 H385" fill="none" stroke="var(--ven)" stroke-width="20"/>
+            <!-- vene polmonari -->
+            <path data-key="vpolm" d="M395,135 H325 M395,175 H325" stroke="var(--art)" stroke-width="14"/>
+            <!-- atri -->
+            <path data-key="adx" d="M70,125 Q70,108 90,108 H150 Q160,108 160,120 V198 H72 Q70,198 70,188Z" fill="#9dc0f0" stroke="#2c5fa8" stroke-width="4"/>
+            <path data-key="asx" d="M242,120 Q242,108 254,108 H312 Q330,108 330,125 V188 Q330,198 320,198 H242Z" fill="#f3a9a9" stroke="#a32020" stroke-width="4"/>
+            <!-- ventricoli -->
+            <path data-key="vdx" d="M70,208 H188 V335 Q140,345 105,305 Q70,268 70,208Z" fill="#b9d3f5" stroke="#2c5fa8" stroke-width="4"/>
+            <path data-key="vsx" d="M212,208 H330 Q334,282 292,326 Q252,366 212,348Z" fill="#f6bcbc" stroke="#8e1b1b" stroke-width="12"/>
+            <rect data-key="setto" x="186" y="205" width="28" height="150" rx="6" fill="#c98a8a"/>
+            <!-- valvole -->
+            <g data-key="tricuspide" fill="#fff" stroke="#2c5fa8" stroke-width="2.5"><path d="M84,200 l12,22 l12,-22Z"/><path d="M112,200 l12,22 l12,-22Z"/><path d="M140,200 l12,22 l12,-22Z"/></g>
+            <g data-key="mitrale" fill="#fff" stroke="#a32020" stroke-width="2.5"><path d="M256,200 l16,26 l16,-26Z"/><path d="M290,200 l16,26 l16,-26Z"/></g>
+            <g data-key="vpolmonare" fill="#fff" stroke="#2c5fa8" stroke-width="2.5"><path d="M166,212 l5,-14 l5,14Z"/><path d="M176,212 l5,-14 l5,14Z"/></g>
+            <g data-key="vaortica" fill="#fff" stroke="#a32020" stroke-width="2.5"><path d="M214,214 l6,-14 l6,14Z"/><path d="M226,214 l6,-14 l6,14Z"/></g>
+            <!-- etichette -->
+            <text class="lab" x="86" y="160">Atrio dx</text><text class="lab" x="256" y="160">Atrio sx</text>
+            <text class="lab" x="92" y="265">Ventricolo dx</text><text class="lab" x="232" y="278">Ventricolo sx</text>
+            <text class="lab w" x="248" y="38">Aorta</text>
+            <text class="lab" x="20" y="72">a. polmonare</text><text class="lab" x="396" y="159" text-anchor="end">v. polmonari</text>
+            <text class="lab" x="122" y="40">v. cava sup.</text><text class="lab" x="56" y="380">v. cava inf.</text>
+          </svg>
+          <figcaption>Sezione frontale schematica (il lato destro del cuore appare a sinistra di chi guarda). Blu = sangue povero di O₂, rosso = ricco di O₂.</figcaption>
+        </figure>
+        <div>
+          <div class="info-panel" id="cuore-info"><p class="hint">👆 Clicca su cavità, vasi e valvole.</p></div>
+          <div class="box-key"><strong>Attenzione ai colori:</strong> nei disegni il blu indica il sangue <em>povero di ossigeno</em> e il rosso quello
+            <em>ricco di ossigeno</em>. In realtà il sangue è sempre rosso: più scuro quando è povero di O₂, più vivo quando è ossigenato.</div>
+          <div class="box-key box-curious"><strong>Perché il ventricolo sinistro ha la parete più spessa?</strong> Deve spingere il sangue in tutto il corpo,
+            dalla testa ai piedi, mentre il destro lo manda solo ai polmoni, vicinissimi. Per questo il sinistro sviluppa una pressione circa 5 volte maggiore.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. CIRCOLAZIONE ========== -->
+    <section class="lesson" id="circolazione">
+      <h2><span class="num">2</span>Il percorso del sangue: due circolazioni</h2>
+      <p>La circolazione umana è <strong>doppia</strong> (il sangue passa due volte dal cuore in un giro completo) e <strong>completa</strong>
+        (sangue ossigenato e non ossigenato non si mescolano mai).</p>
+      <ul>
+        <li><strong>Piccola circolazione (polmonare)</strong>: ventricolo destro → arterie polmonari → polmoni → vene polmonari → atrio sinistro. Serve a <em>ossigenare</em> il sangue.</li>
+        <li><strong>Grande circolazione (sistemica)</strong>: ventricolo sinistro → aorta → arterie → capillari dei tessuti → vene → vene cave → atrio destro. Porta <em>ossigeno e nutrienti</em> a tutte le cellule e ne raccoglie gli scarti.</li>
+      </ul>
+      <div class="box-key"><strong>Regola d'oro:</strong> le <b>arterie</b> portano il sangue <b>dal cuore</b> verso la periferia, le <b>vene</b> lo riportano <b>al cuore</b> –
+        indipendentemente dall'ossigeno. Infatti le arterie polmonari trasportano sangue povero di O₂ e le vene polmonari sangue ricco di O₂!</div>
+
+      <div class="grid-2">
+        <figure>
+          <svg id="circ" viewBox="0 0 420 460" role="img" aria-label="Schema animato della doppia circolazione">
+            <rect x="120" y="18" width="190" height="64" rx="14" fill="#fde9ef" stroke="#ee7fac" stroke-width="2"/>
+            <text class="lab" x="215" y="38" text-anchor="middle">POLMONI</text>
+            <text class="lab" x="215" y="74" text-anchor="middle" style="font-weight:400">capillari polmonari: entra O₂, esce CO₂</text>
+            <rect x="30" y="384" width="360" height="56" rx="14" fill="#fff4dd" stroke="#f2a600" stroke-width="2"/>
+            <text class="lab" x="210" y="402" text-anchor="middle">ORGANI E TESSUTI</text>
+            <text class="lab" x="210" y="434" text-anchor="middle" style="font-weight:400">capillari: escono O₂ e nutrienti, entrano CO₂ e scarti</text>
+            <g id="circ-vessels" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"></g>
+            <g id="circ-hl"></g>
+            <!-- cuore schematico -->
+            <g font-size="10" font-weight="700" text-anchor="middle">
+              <rect x="148" y="188" width="54" height="48" rx="8" fill="#9dc0f0" stroke="#2c5fa8" stroke-width="2"/><text x="175" y="216" fill="#1b3f73">AD</text>
+              <rect x="218" y="188" width="54" height="48" rx="8" fill="#f3a9a9" stroke="#a32020" stroke-width="2"/><text x="245" y="216" fill="#6b1414">AS</text>
+              <rect x="148" y="242" width="54" height="50" rx="8" fill="#b9d3f5" stroke="#2c5fa8" stroke-width="2"/><text x="175" y="270" fill="#1b3f73">VD</text>
+              <rect x="218" y="242" width="54" height="50" rx="8" fill="#f6bcbc" stroke="#a32020" stroke-width="2"/><text x="245" y="270" fill="#6b1414">VS</text>
+            </g>
+            <g id="circ-dots"></g>
+            <g class="lab" style="font-weight:400">
+              <text x="126" y="140" transform="rotate(-90 126 140)" text-anchor="middle">arterie polmonari</text>
+              <text x="296" y="140" transform="rotate(90 296 140)" text-anchor="middle">vene polmonari</text>
+              <text x="388" y="330" transform="rotate(90 388 330)" text-anchor="middle">aorta e arterie</text>
+              <text x="34" y="310" transform="rotate(-90 34 310)" text-anchor="middle">vene cave</text>
+            </g>
+          </svg>
+          <figcaption>AD/AS = atrio destro/sinistro · VD/VS = ventricolo destro/sinistro. I puntini sono il sangue: osserva quando cambia colore.</figcaption>
+        </figure>
+        <div>
+          <div class="btn-row">
+            <button class="btn" type="button" id="circ-play">⏸ Pausa</button>
+            <div class="seg" role="group" aria-label="Velocità"><button type="button" data-speed="0.5">Lenta</button><button type="button" class="on" data-speed="1">Normale</button><button type="button" data-speed="2">Veloce</button></div>
+          </div>
+          <h3>Segui il sangue passo per passo</h3>
+          <div class="box-key" id="step-text" aria-live="polite"></div>
+          <div class="btn-row">
+            <button class="btn ghost" type="button" id="st-prev">◀</button>
+            <span id="st-num" class="progress-label"></span>
+            <button class="btn ghost" type="button" id="st-next">▶</button>
+          </div>
+        </div>
+      </div>
+      <div class="activity">
+        <div class="act-title">Attività 1 – Ricostruisci il percorso (grande + piccola circolazione)</div>
+        <div id="act-order"></div>
+      </div>
+    </section>
+
+    <!-- ========== 3. CICLO CARDIACO ========== -->
+    <section class="lesson" id="ciclo">
+      <h2><span class="num">3</span>Il ciclo cardiaco e l'elettrocardiogramma</h2>
+      <p>Il <strong>ciclo cardiaco</strong> è la sequenza di eventi di un battito. Si alternano la contrazione (<strong>sistole</strong>) e il rilassamento
+        (<strong>diastole</strong>). Prima si contraggono gli atri (sistole atriale), che completano il riempimento dei ventricoli; poi si contraggono i
+        ventricoli (sistole ventricolare), che spingono il sangue nelle arterie; infine tutto il cuore si rilassa e si riempie (diastole).</p>
+      <p>Il battito nasce da sé, senza comandi dal cervello: il "pacemaker naturale" è il <strong>nodo seno-atriale</strong>, nell'atrio destro.
+        L'impulso elettrico si diffonde agli atri, raggiunge il <strong>nodo atrio-ventricolare</strong> e poi i ventricoli. L'<strong>elettrocardiogramma (ECG)</strong>
+        registra questa attività elettrica: l'<b>onda P</b> corrisponde alla contrazione degli atri, il <b>complesso QRS</b> a quella dei ventricoli,
+        l'<b>onda T</b> al loro ritorno a riposo (ripolarizzazione).</p>
+      <div class="grid-2">
+        <figure>
+          <svg id="beat-svg" viewBox="0 0 300 260" role="img" aria-label="Cuore che si contrae in sincronia con l'ECG">
+            <g id="atria" style="transform-origin:150px 95px">
+              <rect x="60" y="50" width="85" height="80" rx="20" fill="#9dc0f0" stroke="#2c5fa8" stroke-width="3"/>
+              <rect x="155" y="50" width="85" height="80" rx="20" fill="#f3a9a9" stroke="#a32020" stroke-width="3"/>
+            </g>
+            <g id="ventr" style="transform-origin:150px 150px">
+              <path d="M60,140 H145 V245 Q95,240 72,200 Q60,175 60,140Z" fill="#b9d3f5" stroke="#2c5fa8" stroke-width="3"/>
+              <path d="M155,140 H240 Q240,175 228,200 Q205,240 155,252Z" fill="#f6bcbc" stroke="#8e1b1b" stroke-width="7"/>
+            </g>
+            <circle id="sa-node" cx="78" cy="62" r="7" fill="#f2a600"/>
+            <text x="90" y="40" font-size="11" fill="#5b6478">nodo SA</text>
+            <text id="valve-state" x="150" y="20" font-size="12" text-anchor="middle" fill="#3b4252" font-weight="700"></text>
+          </svg>
+        </figure>
+        <div>
+          <p>Fase attuale: <span id="phase" class="phase di">Diastole</span></p>
+          <canvas id="ecg" width="600" height="150" aria-label="Tracciato ECG animato"></canvas>
+          <label for="bpm" style="display:block;margin-top:.8rem">Frequenza cardiaca</label>
+          <div class="range-row"><input type="range" id="bpm" min="40" max="180" value="70"><output id="bpm-out">70 bpm</output></div>
+          <div class="btn-row">
+            <button class="btn" type="button" id="beat-play">⏸ Pausa</button>
+            <button class="btn ghost" type="button" id="beat-slow">🐢 Rallentatore</button>
+          </div>
+          <p class="progress-label">Prova a portare la frequenza a 150 bpm: la diastole si accorcia molto più della sistole, e il cuore ha meno tempo per riempirsi.</p>
+        </div>
+      </div>
+      <div class="box-key"><strong>I toni cardiaci:</strong> con lo stetoscopio si sentono due rumori, "<b>tum-ta</b>". Il primo è la chiusura delle valvole
+        atrio-ventricolari (tricuspide e mitrale) all'inizio della sistole ventricolare; il secondo è la chiusura delle valvole semilunari (aortica e polmonare) all'inizio della diastole.</div>
+    </section>
+
+    <!-- ========== 4. VASI ========== -->
+    <section class="lesson" id="vasi">
+      <h2><span class="num">4</span>I vasi sanguigni</h2>
+      <div class="grid-3">
+        <div class="card vessel">
+          <svg viewBox="0 0 200 130" aria-hidden="true">
+            <circle cx="100" cy="65" r="56" fill="#f3c6c0" stroke="#c0392b" stroke-width="3"/>
+            <circle cx="100" cy="65" r="44" fill="#e79b91"/>
+            <circle cx="100" cy="65" r="26" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+            <circle cx="100" cy="65" r="20" fill="var(--art)"/>
+          </svg>
+          <h4>Arterie</h4>Portano il sangue <b>dal cuore</b> ai tessuti. Parete <b>spessa ed elastica</b> con molto muscolo liscio: resistono all'alta pressione e
+          si dilatano a ogni battito (è il <b>polso</b> che senti). La più grande è l'<b>aorta</b>.</div>
+        <div class="card vessel">
+          <svg viewBox="0 0 200 130" aria-hidden="true">
+            <path d="M40,65 Q40,18 100,16 Q162,18 160,62 Q162,112 100,114 Q40,112 40,65Z" fill="#c7d9f3" stroke="#2c5fa8" stroke-width="3"/>
+            <path d="M52,65 Q52,30 100,28 Q150,30 148,62 Q150,100 100,102 Q52,100 52,65Z" fill="var(--ven)"/>
+            <path d="M70,40 Q100,70 100,60 M130,40 Q100,70 100,60" stroke="#fff" stroke-width="4" fill="none"/>
+          </svg>
+          <h4>Vene</h4>Riportano il sangue <b>al cuore</b>. Parete <b>sottile</b>, lume ampio, pressione bassa. Negli arti hanno <b>valvole a nido di rondine</b>
+          che impediscono il ritorno del sangue verso il basso; aiutano anche le contrazioni dei muscoli delle gambe.</div>
+        <div class="card vessel">
+          <svg viewBox="0 0 200 130" aria-hidden="true">
+            <path d="M10,50 H190 M10,80 H190" stroke="#c0392b" stroke-width="3"/>
+            <g fill="#e04848"><ellipse cx="40" cy="65" rx="11" ry="9"><animate attributeName="cx" from="20" to="200" dur="3s" repeatCount="indefinite"/></ellipse>
+            <ellipse cx="80" cy="65" rx="11" ry="9"><animate attributeName="cx" from="60" to="240" dur="3s" repeatCount="indefinite"/></ellipse></g>
+            <g fill="#2fa36b" font-size="11" font-weight="700"><text x="60" y="40">O₂ →</text><text x="120" y="102">← CO₂</text></g>
+          </svg>
+          <h4>Capillari</h4>Vasi microscopici (diametro di circa 8 µm, quanto un globulo rosso) con parete formata da <b>un solo strato di cellule</b>.
+          Attraverso questa parete avvengono gli <b>scambi</b> di gas, nutrienti e scarti tra sangue e tessuti.</div>
+      </div>
+      <div class="activity">
+        <div class="act-title">Attività 2 – Arteria, vena o capillare?</div>
+        <div id="act-sort"></div>
+      </div>
+    </section>
+
+    <!-- ========== 5. FREQUENZA ========== -->
+    <section class="lesson" id="frequenza">
+      <h2><span class="num">5</span>Frequenza cardiaca e pressione arteriosa</h2>
+      <p>La <strong>frequenza cardiaca</strong> (FC) è il numero di battiti al minuto (bpm). A riposo, in un adulto, è normalmente tra <b>60 e 100 bpm</b>:
+        sotto i 60 si parla di <b>bradicardia</b> (normale negli sportivi allenati), sopra i 100 di <b>tachicardia</b> (normale durante uno sforzo, la febbre o un'emozione).
+        Nei bambini è più alta. La <strong>gittata cardiaca</strong> (sangue pompato in un minuto) è circa <b>5 litri</b> a riposo: FC × gittata sistolica (≈ 70 ml).</p>
+      <div class="grid-2">
+        <figure>
+          <h3>Frequenza cardiaca a riposo per età</h3>
+          <div id="chart-fc"></div>
+          <figcaption>Intervalli di normalità indicativi (bpm). Ogni barra va dal valore minimo al massimo.</figcaption>
+        </figure>
+        <div>
+          <h3>La pressione arteriosa</h3>
+          <p>È la forza che il sangue esercita sulle pareti delle arterie. Si misura con lo <b>sfigmomanometro</b> e si esprime con due valori in mmHg:</p>
+          <ul>
+            <li><b>massima (sistolica)</b>: durante la sistole ventricolare, ottimale intorno a <b>120 mmHg</b>;</li>
+            <li><b>minima (diastolica)</b>: durante la diastole, ottimale intorno a <b>80 mmHg</b>.</li>
+          </ul>
+          <p>Si parla di <b>ipertensione</b> quando in più misurazioni i valori sono stabilmente pari o superiori a <b>140/90 mmHg</b>. L'ipertensione
+            spesso non dà sintomi ("killer silenzioso") ma danneggia cuore, vasi, reni e cervello.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="activity">
+          <div class="act-title">Attività 3 – Misura il tuo polso</div>
+          <p>Appoggia indice e medio sul lato interno del polso, dal lato del pollice (<b>arteria radiale</b>), oppure sul lato del collo (<b>arteria carotide</b>,
+            senza premere forte). Premi "Via" e conta i battiti per 15 secondi.</p>
+          <div class="timer" id="timer">15,0</div>
+          <div class="btn-row" style="justify-content:center"><button class="btn" type="button" id="timer-go">▶ Via</button></div>
+          <label>Battiti contati in 15 s: <input type="number" id="beats" min="5" max="60" style="width:5rem;font:inherit"></label>
+          <button class="btn ghost" type="button" id="beats-calc">Calcola</button>
+          <div id="pulse-res" class="feedback"></div>
+        </div>
+        <div class="activity">
+          <div class="act-title">Calcolatore – Frequenza massima e zone di allenamento</div>
+          <label>La tua età: <input type="number" id="age" value="16" min="10" max="90" style="width:5rem;font:inherit"> anni</label>
+          <p>FC massima teorica = <b>220 − età</b> = <b id="fcmax"></b> bpm</p>
+          <table class="plan zone-tbl" id="zones"></table>
+          <p class="progress-label">Formula approssimativa, utile per lo sport: non sostituisce una visita medico-sportiva.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 6. PREVENZIONE ========== -->
+    <section class="lesson" id="prevenzione">
+      <h2><span class="num">6</span>Prevenzione delle malattie cardiovascolari</h2>
+      <p>Le malattie del cuore e dei vasi (infarto, ictus, ipertensione) sono la <b>prima causa di morte in Italia e in Europa</b>. Molte dipendono dall'<b>aterosclerosi</b>:
+        depositi di grasso e colesterolo (placche) che restringono e induriscono le arterie. Se una placca chiude un'arteria coronaria si ha l'<b>infarto del miocardio</b>.</p>
+      <div class="grid-2">
+        <div class="card"><h4>Fattori di rischio NON modificabili</h4><ul><li>età</li><li>sesso maschile (e donne dopo la menopausa)</li><li>familiarità (parenti con malattie cardiache precoci)</li></ul></div>
+        <div class="card tinted"><h4>Fattori di rischio modificabili</h4><ul><li>fumo di sigaretta</li><li>sedentarietà</li><li>alimentazione ricca di grassi saturi e sale</li><li>sovrappeso e obesità</li><li>ipertensione, colesterolo alto, diabete</li><li>abuso di alcol, stress</li></ul></div>
+      </div>
+      <div class="box-key"><strong>Nella pratica professionale:</strong> saper misurare polso e pressione, riconoscere i segni di un malore (dolore al petto che si irradia al braccio sinistro o
+        alla mandibola, sudorazione, affanno) e chiamare subito il <b>112</b> sono competenze utili in ogni contesto di lavoro e di vita.</div>
+    </section>
+
+    <section class="lesson" id="verifica">
+      <h2>Verifica finale del modulo</h2>
+      <div class="activity">
+        <div class="act-title">Attività 4 – Quiz</div>
+        <div id="act-quiz"></div>
+      </div>
+    </section>
+
+    <section class="lesson" id="glossario">
+      <h2>Glossario</h2>
+      <dl class="glossary">
+        <dt>Atrio / ventricolo</dt><dd>Cavità superiore che riceve il sangue / cavità inferiore che lo pompa fuori dal cuore.</dd>
+        <dt>Aterosclerosi</dt><dd>Formazione di placche nelle pareti delle arterie, che si restringono e si induriscono.</dd>
+        <dt>Bradicardia / tachicardia</dt><dd>Frequenza cardiaca a riposo inferiore a 60 / superiore a 100 bpm.</dd>
+        <dt>ECG</dt><dd>Elettrocardiogramma: registrazione dell'attività elettrica del cuore.</dd>
+        <dt>Miocardio</dt><dd>Lo strato muscolare della parete del cuore.</dd>
+        <dt>Sistole / diastole</dt><dd>Fase di contrazione / fase di rilassamento del cuore.</dd>
+        <dt>Valvole semilunari</dt><dd>Valvole aortica e polmonare, all'uscita dei ventricoli.</dd>
+      </dl>
+      <div class="pager"><a href="02-scheletro.html">◀ Modulo 2</a><a href="../index.html">Torna alla Home ▶</a></div>
+    </section>
+  </main>
+
+  <footer>Corso di Anatomia · classe 3ª · Modulo 3</footer>
+  <script src="../js/common.js"></script>
+  <script>
+  (function () {
+    const A = Anatomia;
+    const NS = "http://www.w3.org/2000/svg";
+    const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- 1. Cuore cliccabile ---------- */
+    A.infoMap("#cuore-svg", "#cuore-info", {
+      adx: { title: "Atrio destro", text: "Riceve dalle <b>vene cave</b> il sangue povero di ossigeno che torna da tutto il corpo. Nella sua parete si trova il <b>nodo seno-atriale</b>, il pacemaker naturale." },
+      vdx: { title: "Ventricolo destro", text: "Riceve il sangue dall'atrio destro e lo spinge nell'<b>arteria polmonare</b>, verso i polmoni (piccola circolazione)." },
+      asx: { title: "Atrio sinistro", text: "Riceve dalle <b>quattro vene polmonari</b> il sangue ricco di ossigeno proveniente dai polmoni." },
+      vsx: { title: "Ventricolo sinistro", text: "La cavità con la <b>parete più spessa</b>: spinge il sangue ossigenato nell'<b>aorta</b> e da lì in tutto il corpo (grande circolazione)." },
+      setto: { title: "Setto interventricolare", text: "Parete muscolare che separa la metà destra dalla metà sinistra del cuore: impedisce che sangue ossigenato e non ossigenato si mescolino." },
+      tricuspide: { title: "Valvola tricuspide", text: "Valvola atrio-ventricolare <b>destra</b>, con tre lembi (cuspidi). Si apre per far passare il sangue dall'atrio al ventricolo e si chiude durante la sistole ventricolare." },
+      mitrale: { title: "Valvola mitrale (bicuspide)", text: "Valvola atrio-ventricolare <b>sinistra</b>, con due lembi. Impedisce al sangue di tornare nell'atrio sinistro quando il ventricolo si contrae." },
+      vpolmonare: { title: "Valvola polmonare", text: "Valvola <b>semilunare</b> tra ventricolo destro e arteria polmonare: si chiude all'inizio della diastole e impedisce il reflusso nel ventricolo." },
+      vaortica: { title: "Valvola aortica", text: "Valvola <b>semilunare</b> tra ventricolo sinistro e aorta. Appena sopra di essa nascono le <b>arterie coronarie</b>, che nutrono il cuore stesso." },
+      aorta: { title: "Aorta", text: "L'arteria più grande del corpo (diametro di circa 2,5-3 cm). Nasce dal ventricolo sinistro, forma l'<b>arco aortico</b> e scende lungo la colonna; da essa partono tutte le arterie della grande circolazione." },
+      apolm: { title: "Arteria (tronco) polmonare", text: "Nasce dal ventricolo destro e si divide in arteria polmonare destra e sinistra. È un'<b>arteria che trasporta sangue povero di ossigeno</b>: si chiama arteria perché si allontana dal cuore." },
+      vpolm: { title: "Vene polmonari", text: "Quattro vene (due per polmone) che portano all'atrio sinistro il sangue <b>appena ossigenato</b> nei polmoni." },
+      vcsup: { title: "Vena cava superiore", text: "Raccoglie il sangue povero di ossigeno di testa, collo e arti superiori e lo porta all'atrio destro." },
+      vcinf: { title: "Vena cava inferiore", text: "La vena più grande del corpo: raccoglie il sangue di addome e arti inferiori e lo porta all'atrio destro." },
+    });
+
+    /* ---------- 2. Circolazione animata ---------- */
+    const P = [[175,212],[175,265],[120,265],[120,50],[300,50],[300,212],[245,212],[245,265],[380,265],[380,410],[40,410],[40,212],[175,212]];
+    const cum = [0];
+    for (let i = 1; i < P.length; i++) cum.push(cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+    const TOT = cum[cum.length - 1];
+    // punto di ossigenazione: metà dei polmoni (segmento 3→4); punto di de-ossigenazione: metà dei tessuti (segmento 9→10)
+    const OX = cum[3] + (215 - 120), DEOX = cum[9] + (380 - 210);
+    const at = (s) => {
+      s = ((s % TOT) + TOT) % TOT;
+      let i = 1; while (cum[i] < s) i++;
+      const t = (s - cum[i - 1]) / (cum[i] - cum[i - 1]);
+      return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * t, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * t];
+    };
+    const poly = (a, b) => P.slice(a, b + 1).map((p) => p.join(",")).join(" ");
+    const vessels = document.getElementById("circ-vessels");
+    [[0, 3, "var(--ven)"], [3, 4, "url(#lunggrad)"], [4, 9, "var(--art)"], [9, 10, "url(#bodygrad)"], [10, 12, "var(--ven)"]].forEach(([a, b, c]) =>
+      vessels.append(mk("polyline", { points: poly(a, b), stroke: c })));
+    const defs = mk("defs", {});
+    defs.innerHTML = '<linearGradient id="lunggrad" x1="120" x2="300" gradientUnits="userSpaceOnUse"><stop offset=".4" stop-color="#3f7fd6"/><stop offset=".6" stop-color="#d23c3c"/></linearGradient>' +
+      '<linearGradient id="bodygrad" x1="380" x2="40" gradientUnits="userSpaceOnUse"><stop offset=".45" stop-color="#d23c3c"/><stop offset=".55" stop-color="#3f7fd6"/></linearGradient>';
+    document.getElementById("circ").prepend(defs);
+    const dotsG = document.getElementById("circ-dots");
+    const N = 26, dots = [];
+    for (let i = 0; i < N; i++) { const c = mk("circle", { r: 5, stroke: "#fff", "stroke-width": 1.5 }); dotsG.append(c); dots.push(c); }
+    let offset = 0, speed = 1, running = !reduced, last = null;
+    function drawDots() {
+      dots.forEach((d, i) => {
+        const s = (offset + (i * TOT) / N) % TOT;
+        const [x, y] = at(s);
+        d.setAttribute("cx", x); d.setAttribute("cy", y);
+        d.setAttribute("fill", s >= OX && s < DEOX ? "#e53935" : "#1e63c4");
+      });
+    }
+    function loop(t) {
+      if (last != null && running) offset = (offset + ((t - last) / 1000) * 90 * speed) % TOT;
+      last = t; drawDots(); requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+    const cp = document.getElementById("circ-play");
+    cp.textContent = running ? "⏸ Pausa" : "▶ Avvia";
+    cp.onclick = () => { running = !running; cp.textContent = running ? "⏸ Pausa" : "▶ Avvia"; };
+    document.querySelectorAll("[data-speed]").forEach((b) => b.onclick = () => {
+      speed = +b.dataset.speed; document.querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("on", x === b));
+    });
+
+    const steps = [
+      { r: [10, 12], t: "<b>1. Vene cave → atrio destro.</b> Il sangue povero di ossigeno, raccolto da tutti i tessuti, arriva al cuore attraverso la vena cava superiore e la vena cava inferiore." },
+      { r: [0, 1], t: "<b>2. Atrio destro → ventricolo destro.</b> Il sangue attraversa la <b>valvola tricuspide</b>." },
+      { r: [1, 3], t: "<b>3. Ventricolo destro → arterie polmonari.</b> Il ventricolo si contrae e spinge il sangue, oltre la <b>valvola polmonare</b>, verso i polmoni." },
+      { r: [3, 4], t: "<b>4. Capillari polmonari.</b> Negli alveoli il sangue cede anidride carbonica (CO₂) e si carica di ossigeno (O₂): da venoso diventa <b>arterioso</b>." },
+      { r: [4, 6], t: "<b>5. Vene polmonari → atrio sinistro.</b> Il sangue ossigenato torna al cuore. Qui finisce la <b>piccola circolazione</b>." },
+      { r: [6, 7], t: "<b>6. Atrio sinistro → ventricolo sinistro.</b> Il sangue attraversa la <b>valvola mitrale</b>." },
+      { r: [7, 9], t: "<b>7. Ventricolo sinistro → aorta.</b> Con una contrazione potente, il sangue supera la <b>valvola aortica</b> e si distribuisce in tutte le arterie del corpo." },
+      { r: [9, 10], t: "<b>8. Capillari dei tessuti.</b> Il sangue cede O₂ e nutrienti alle cellule e raccoglie CO₂ e scarti; poi entra nelle vene. Fine della <b>grande circolazione</b>: il giro ricomincia." },
+    ];
+    let st = 0;
+    const hl = document.getElementById("circ-hl");
+    function showStep(i) {
+      st = (i + steps.length) % steps.length;
+      hl.innerHTML = "";
+      hl.append(mk("polyline", { class: "seg-hl", points: poly(...steps[st].r) }));
+      document.getElementById("step-text").innerHTML = steps[st].t;
+      document.getElementById("st-num").textContent = `Passaggio ${st + 1} di ${steps.length}`;
+    }
+    document.getElementById("st-prev").onclick = () => showStep(st - 1);
+    document.getElementById("st-next").onclick = () => showStep(st + 1);
+    showStep(0);
+
+    A.order("#act-order", [
+      "Atrio destro", "Valvola tricuspide", "Ventricolo destro", "Arterie polmonari", "Capillari polmonari",
+      "Vene polmonari", "Atrio sinistro", "Valvola mitrale", "Ventricolo sinistro", "Aorta", "Capillari dei tessuti", "Vene cave",
+    ], "order-percorso");
+
+    /* ---------- 3. Ciclo cardiaco + ECG ---------- */
+    let bpm = 70, beatRun = !reduced, slow = 1, tCycle = 0, x = 0, prevY = null, lastT = null;
+    const canvas = document.getElementById("ecg"), ctx = canvas.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    let lastW = 0;
+    function sizeCanvas() { const w = canvas.clientWidth || 600; if (w === lastW) return; lastW = w; x = 0; prevY = null; canvas.width = w * dpr; canvas.height = 150 * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = "#0f1a14"; ctx.fillRect(0, 0, w, 150); }
+    sizeCanvas(); window.addEventListener("resize", sizeCanvas);
+    const g = (x, mu, sd) => Math.exp(-((x - mu) ** 2) / (2 * sd * sd));
+    // forma d'onda in funzione della fase (0-1) del ciclo; la durata della sistole cambia poco con la FC
+    function ecgAt(ph, sys) {
+      return 0.12 * g(ph, 0.07, 0.022) - 0.1 * g(ph, 0.155, 0.007) + 1.0 * g(ph, 0.17, 0.009) - 0.25 * g(ph, 0.185, 0.008) + 0.28 * g(ph, 0.17 + sys * 0.75, 0.035);
+    }
+    const atria = document.getElementById("atria"), ventr = document.getElementById("ventr"), sa = document.getElementById("sa-node");
+    const phaseEl = document.getElementById("phase"), vstate = document.getElementById("valve-state");
+    function frame(t) {
+      const dt = lastT == null ? 0 : Math.min(0.05, (t - lastT) / 1000) * slow;
+      lastT = t;
+      if (beatRun) {
+        const period = 60 / bpm;
+        const sys = Math.min(0.55, 0.3 / period + 0.0); // frazione del ciclo occupata dalla sistole ventricolare (~0,3 s)
+        tCycle = (tCycle + dt / period) % 1;
+        const ph = tCycle;
+        // contrazioni
+        const aS = ph < 0.14 ? Math.sin((ph / 0.14) * Math.PI) : 0;
+        const vStart = 0.17, vEnd = 0.17 + sys;
+        const vS = ph >= vStart && ph < vEnd ? Math.sin(((ph - vStart) / (vEnd - vStart)) * Math.PI) : 0;
+        atria.style.transform = `scale(${1 - 0.08 * aS})`;
+        ventr.style.transform = `scale(${1 - 0.1 * vS})`;
+        sa.setAttribute("opacity", ph < 0.04 ? 1 : 0.35);
+        let cls, label, valves;
+        if (ph < 0.15) { cls = "as"; label = "Sistole atriale"; valves = "Tricuspide e mitrale APERTE"; }
+        else if (ph < vEnd) { cls = "vs"; label = "Sistole ventricolare"; valves = "AV chiuse · aortica e polmonare APERTE"; }
+        else { cls = "di"; label = "Diastole"; valves = "Semilunari chiuse · i ventricoli si riempiono"; }
+        if (phaseEl.textContent !== label) { phaseEl.textContent = label; phaseEl.className = "phase " + cls; vstate.textContent = valves; }
+        // traccia ECG (scorre a 100 px/s)
+        const W = canvas.clientWidth || 600;
+        const y = 105 - ecgAt(ph, sys) * 80;
+        const nx = x + dt * 100;
+        ctx.fillStyle = "#0f1a14"; ctx.fillRect(nx, 0, 14, 150);
+        ctx.strokeStyle = "#39e27a"; ctx.lineWidth = 2;
+        if (prevY != null && nx > x) { ctx.beginPath(); ctx.moveTo(x, prevY); ctx.lineTo(nx, y); ctx.stroke(); }
+        x = nx; prevY = y;
+        if (x > W) { x = 0; prevY = null; }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    const bpmIn = document.getElementById("bpm"), bpmOut = document.getElementById("bpm-out");
+    bpmIn.oninput = () => { bpm = +bpmIn.value; bpmOut.textContent = bpm + " bpm"; };
+    const bp = document.getElementById("beat-play");
+    bp.textContent = beatRun ? "⏸ Pausa" : "▶ Avvia";
+    bp.onclick = () => { beatRun = !beatRun; bp.textContent = beatRun ? "⏸ Pausa" : "▶ Avvia"; };
+    const bs = document.getElementById("beat-slow");
+    bs.onclick = () => { slow = slow === 1 ? 0.25 : 1; bs.textContent = slow === 1 ? "🐢 Rallentatore" : "🐇 Velocità reale"; };
+
+    /* ---------- 4. Vasi ---------- */
+    A.sort("#act-sort", [
+      { text: "Porta il sangue dal cuore ai tessuti", cat: "Arteria" }, { text: "Parete spessa ed elastica", cat: "Arteria" }, { text: "Aorta", cat: "Arteria" }, { text: "Qui si sente il polso", cat: "Arteria" },
+      { text: "Riporta il sangue al cuore", cat: "Vena" }, { text: "Ha valvole a nido di rondine", cat: "Vena" }, { text: "Vena cava", cat: "Vena" }, { text: "Pressione più bassa, parete sottile", cat: "Vena" },
+      { text: "Parete di un solo strato di cellule", cat: "Capillare" }, { text: "Qui avvengono gli scambi con i tessuti", cat: "Capillare" }, { text: "Diametro simile a un globulo rosso", cat: "Capillare" },
+    ], ["Arteria", "Vena", "Capillare"], "sort-vasi");
+
+    /* ---------- 5. Grafico FC ---------- */
+    A.barChart("#chart-fc", [
+      { label: "Neonato", low: 100, high: 160 }, { label: "1-2", sub: "anni", low: 80, high: 130 }, { label: "3-5", sub: "anni", low: 80, high: 120 },
+      { label: "6-10", sub: "anni", low: 70, high: 110 }, { label: "11-17", sub: "anni", low: 60, high: 100 }, { label: "Adulto", low: 60, high: 100 },
+      { label: "Atleta", sub: "allenato", low: 40, high: 60 },
+    ], { max: 180, unit: "bpm", yLabel: "battiti/min", xName: "Età", title: "Frequenza cardiaca a riposo per età", height: 270 });
+
+    /* polso */
+    const timerEl = document.getElementById("timer"), go = document.getElementById("timer-go");
+    let tid = null;
+    go.onclick = () => {
+      if (tid) return;
+      const end = performance.now() + 15000;
+      go.disabled = true;
+      tid = setInterval(() => {
+        const left = Math.max(0, end - performance.now()) / 1000;
+        timerEl.textContent = left.toFixed(1).replace(".", ",");
+        if (left <= 0) { clearInterval(tid); tid = null; go.disabled = false; timerEl.textContent = "STOP!"; document.getElementById("beats").focus(); }
+      }, 100);
+    };
+    document.getElementById("beats-calc").onclick = () => {
+      const n = +document.getElementById("beats").value, res = document.getElementById("pulse-res");
+      if (!n) { res.className = "feedback ko"; res.textContent = "Inserisci il numero di battiti contati."; return; }
+      const f = n * 4;
+      let msg = `La tua frequenza è circa ${f} bpm (${n} × 4). `;
+      msg += f < 60 ? "Sotto 60: bradicardia, normale negli sportivi allenati." : f <= 100 ? "Valore nella norma per un adolescente/adulto a riposo." : "Sopra 100: tachicardia, normale se hai appena fatto uno sforzo o sei emozionato.";
+      res.className = "feedback ok"; res.textContent = msg;
+      A.Progress.save("mod3", "polso", 1, 1);
+    };
+    /* zone */
+    const age = document.getElementById("age");
+    function zones() {
+      const max = 220 - (+age.value || 16);
+      document.getElementById("fcmax").textContent = max;
+      const z = [["50-60%", "Riscaldamento, recupero", .5, .6], ["60-70%", "Attività leggera, resistenza di base", .6, .7], ["70-80%", "Aerobica, migliora il cuore", .7, .8], ["80-90%", "Anaerobica, intensa", .8, .9], ["90-100%", "Massimale, solo per brevi tratti", .9, 1]];
+      document.getElementById("zones").innerHTML = "<tr><th>Zona</th><th>Tipo di sforzo</th><th>bpm</th></tr>" +
+        z.map(([p, d, a, b]) => `<tr><td>${p}</td><td>${d}</td><td>${Math.round(max * a)}–${Math.round(max * b)}</td></tr>`).join("");
+    }
+    age.oninput = zones; zones();
+
+    /* ---------- Quiz ---------- */
+    A.quiz("#act-quiz", [
+      { q: "Quale cavità del cuore ha la parete muscolare più spessa?", options: ["Atrio destro", "Ventricolo destro", "Atrio sinistro", "Ventricolo sinistro"], correct: 3, explain: "Il ventricolo sinistro pompa il sangue in tutta la grande circolazione e deve generare la pressione più alta." },
+      { q: "Le vene polmonari trasportano sangue…", options: ["povero di O₂ verso i polmoni", "ricco di O₂ verso l'atrio sinistro", "povero di O₂ verso l'atrio destro", "ricco di O₂ verso l'aorta"], correct: 1, explain: "Sono vene perché vanno al cuore; portano il sangue appena ossigenato all'atrio sinistro." },
+      { q: "La valvola tra atrio sinistro e ventricolo sinistro si chiama…", options: ["tricuspide", "aortica", "mitrale", "polmonare"], correct: 2, explain: "La mitrale (o bicuspide) ha due lembi." },
+      { q: "Dove nasce normalmente l'impulso che fa battere il cuore?", options: ["Nel cervello", "Nel nodo seno-atriale", "Nel ventricolo sinistro", "Nell'aorta"], correct: 1, explain: "Il nodo seno-atriale, nell'atrio destro, è il pacemaker naturale." },
+      { q: "Nell'ECG, il complesso QRS corrisponde…", options: ["alla contrazione degli atri", "alla contrazione dei ventricoli", "al rilassamento degli atri", "alla chiusura delle valvole semilunari"], correct: 1, explain: "QRS = depolarizzazione dei ventricoli, che precede la sistole ventricolare." },
+      { q: "In quali vasi avvengono gli scambi tra sangue e tessuti?", options: ["Arterie", "Vene", "Capillari", "Aorta"], correct: 2, explain: "Solo i capillari hanno una parete abbastanza sottile (un solo strato di cellule)." },
+      { q: "Conti 20 battiti in 15 secondi. Qual è la frequenza cardiaca?", options: ["35 bpm", "60 bpm", "80 bpm", "120 bpm"], correct: 2, explain: "20 × 4 = 80 battiti al minuto." },
+      { q: "Quale di questi è un fattore di rischio cardiovascolare modificabile?", options: ["L'età", "La familiarità", "Il fumo", "Il sesso"], correct: 2, explain: "Fumo, sedentarietà, alimentazione e peso si possono cambiare con lo stile di vita." },
+    ], "quiz-mod3");
+  })();
+  </script>
+</body>
+</html>

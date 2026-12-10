@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modulo 1 – Organizzazione del corpo umano</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* livelli di organizzazione */
+    .levels { display: flex; gap: .4rem; overflow-x: auto; padding: .5rem 0; }
+    .level {
+      flex: 1 0 110px; text-align: center; border-radius: 12px; padding: .6rem .3rem; border: 2px solid var(--line);
+      background: #fff; opacity: .35; transform: scale(.94); transition: all .45s; cursor: pointer;
+    }
+    .level.on { opacity: 1; transform: scale(1); border-color: var(--accent); background: var(--accent-soft); }
+    .level svg { width: 64px; height: 64px; }
+    .level b { display: block; font-size: .85rem; }
+    #level-text { min-height: 4.5rem; }
+    /* cellula */
+    #cellula .mito { animation: pulse-dot 3s infinite; }
+    /* piani anatomici */
+    .plane { opacity: 0; transition: opacity .5s; }
+    .plane.show { opacity: 1; }
+    .arrowlab { font-size: 11px; font-weight: 700; fill: var(--accent); }
+    .dir { opacity: 0; transition: opacity .4s; }
+    .dir.show { opacity: 1; }
+    /* tessuti */
+    .tissue svg { width: 100%; height: 120px; border-radius: 10px; background: #fbf7ff; }
+  </style>
+</head>
+<body class="mod-1" data-module="mod1">
+  <header class="topbar">
+    <a class="brand" href="../index.html">Anatomia <span>3ª</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="01-organizzazione.html" aria-current="page">1 · Organizzazione</a>
+      <a href="02-scheletro.html">2 · Scheletro</a>
+      <a href="03-cuore.html">3 · Cuore e circolazione</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">Modulo 1 · circa 10 ore</div>
+    <h1>Organizzazione del corpo umano</h1>
+    <p>Dalle molecole all'organismo intero: scopri come il corpo è costruito "a livelli", quali sono i mattoni
+      fondamentali (le cellule e i tessuti) e impara il linguaggio con cui gli anatomisti descrivono il corpo.</p>
+  </div>
+
+  <main>
+    <nav class="toc" aria-label="Indice del modulo">
+      <a href="#obiettivi">Obiettivi</a><a href="#livelli">1. Livelli</a><a href="#cellula">2. La cellula</a>
+      <a href="#tessuti">3. I tessuti</a><a href="#piani">4. Piani e direzioni</a><a href="#composizione">5. Composizione</a>
+      <a href="#verifica">Verifica finale</a><a href="#glossario">Glossario</a>
+    </nav>
+
+    <section class="lesson" id="obiettivi">
+      <h2>Obiettivi del modulo</h2>
+      <p>Alla fine di questo modulo sarai in grado di:</p>
+      <ul>
+        <li>descrivere i <strong>livelli di organizzazione</strong> del corpo umano, dal più semplice al più complesso;</li>
+        <li>riconoscere le principali parti della <strong>cellula</strong> e indicarne la funzione;</li>
+        <li>distinguere i <strong>quattro tessuti fondamentali</strong> e fare esempi di dove si trovano;</li>
+        <li>usare correttamente la <strong>posizione anatomica</strong>, i <strong>piani</strong> e i <strong>termini di direzione</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- ===================== 1. LIVELLI ===================== -->
+    <section class="lesson" id="livelli">
+      <h2><span class="num">1</span>I livelli di organizzazione</h2>
+      <p>Il corpo umano è organizzato come una serie di "scatole cinesi": ogni livello è formato dall'unione di elementi
+        del livello precedente. Gli <strong>atomi</strong> si legano in <strong>molecole</strong>; le molecole costruiscono la
+        <strong>cellula</strong>, la più piccola unità vivente. Cellule simili che svolgono la stessa funzione formano un
+        <strong>tessuto</strong>; più tessuti insieme costituiscono un <strong>organo</strong>; organi che collaborano formano
+        un <strong>apparato</strong> (o sistema); tutti gli apparati insieme formano l'<strong>organismo</strong>.</p>
+
+      <div class="levels" id="levels"></div>
+      <div class="box-key" id="level-text" aria-live="polite"></div>
+      <div class="btn-row">
+        <button class="btn ghost" type="button" id="lv-prev">◀ Indietro</button>
+        <button class="btn" type="button" id="lv-play">▶ Avvia animazione</button>
+        <button class="btn ghost" type="button" id="lv-next">Avanti ▶</button>
+      </div>
+
+      <div class="activity">
+        <div class="act-title">Attività 1 – Metti in ordine i livelli</div>
+        <div id="act-order"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. CELLULA ===================== -->
+    <section class="lesson" id="cellula-sec">
+      <h2 id="cellula"><span class="num">2</span>La cellula</h2>
+      <p>La <strong>cellula</strong> è l'unità strutturale e funzionale di tutti gli esseri viventi. Nel corpo umano ce ne sono
+        decine di migliaia di miliardi, di forme e dimensioni diverse (globuli rossi, neuroni, cellule muscolari…), ma quasi tutte
+        hanno lo stesso schema: una <strong>membrana plasmatica</strong> che le delimita, il <strong>citoplasma</strong> in cui si
+        trovano gli <strong>organuli</strong>, e un <strong>nucleo</strong> che contiene il DNA.</p>
+
+      <div class="grid-2">
+        <figure>
+          <svg id="cellula-svg" viewBox="0 0 420 320" role="group" aria-label="Schema di cellula animale: clicca sulle parti">
+            <defs>
+              <radialGradient id="cyto" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#f3efff"/><stop offset="1" stop-color="#dcd3fb"/></radialGradient>
+            </defs>
+            <!-- membrana + citoplasma -->
+            <path data-key="membrana" d="M60,160 C55,70 150,25 230,30 C320,35 380,90 375,165 C370,250 300,295 210,292 C120,290 65,245 60,160Z" fill="none" stroke="#6a4ce2" stroke-width="9"/>
+            <path data-key="citoplasma" d="M66,160 C62,76 152,34 230,38 C315,43 368,94 366,165 C362,244 298,284 210,284 C124,282 70,240 66,160Z" fill="url(#cyto)"/>
+            <!-- reticolo endoplasmatico ruvido -->
+            <g data-key="rer">
+              <path d="M245,110 q30,-10 50,10 q-25,0 -45,10 q25,0 45,15 q-25,2 -45,12" fill="none" stroke="#00b894" stroke-width="7" stroke-linecap="round"/>
+              <g fill="#0e6b57"><circle cx="262" cy="104" r="2.5"/><circle cx="283" cy="108" r="2.5"/><circle cx="270" cy="126" r="2.5"/><circle cx="288" cy="138" r="2.5"/><circle cx="262" cy="146" r="2.5"/></g>
+            </g>
+            <!-- apparato di Golgi -->
+            <g data-key="golgi" fill="none" stroke="#f2a600" stroke-width="6" stroke-linecap="round">
+              <path d="M250,200 q35,-20 70,0"/><path d="M255,215 q30,-16 60,0"/><path d="M262,229 q23,-12 46,0"/>
+              <circle cx="330" cy="215" r="5" fill="#f2a600" stroke="none"/>
+            </g>
+            <!-- mitocondri -->
+            <g data-key="mitocondri">
+              <g class="mito"><ellipse cx="120" cy="100" rx="28" ry="13" fill="#f47230" transform="rotate(-20 120 100)"/><path d="M98,104 l6,-10 l6,12 l6,-12 l6,12 l6,-12 l6,10" fill="none" stroke="#fff" stroke-width="2" transform="rotate(-20 120 100)"/></g>
+              <g class="mito"><ellipse cx="140" cy="235" rx="26" ry="12" fill="#f47230" transform="rotate(15 140 235)"/><path d="M120,236 l6,-9 l6,11 l6,-11 l6,11 l6,-11 l5,9" fill="none" stroke="#fff" stroke-width="2" transform="rotate(15 140 235)"/></g>
+            </g>
+            <!-- lisosomi -->
+            <g data-key="lisosomi" fill="#ee7fac"><circle cx="300" cy="80" r="11"/><circle cx="95" cy="180" r="9"/></g>
+            <!-- ribosomi liberi -->
+            <g data-key="ribosomi" fill="#257de0"><circle cx="200" cy="70" r="3.5"/><circle cx="214" cy="78" r="3.5"/><circle cx="190" cy="85" r="3.5"/><circle cx="330" cy="170" r="3.5"/><circle cx="340" cy="182" r="3.5"/><circle cx="230" cy="260" r="3.5"/><circle cx="245" cy="266" r="3.5"/></g>
+            <!-- nucleo -->
+            <g data-key="nucleo">
+              <circle cx="190" cy="160" r="52" fill="#b7a7f5" stroke="#4b33b5" stroke-width="4" stroke-dasharray="14 3"/>
+              <path d="M160,150 q15,-20 30,0 t30,0 M165,175 q12,-14 25,0 t25,0" fill="none" stroke="#4b33b5" stroke-width="1.5" opacity=".6"/>
+            </g>
+            <circle data-key="nucleolo" cx="200" cy="165" r="14" fill="#4b33b5"/>
+          </svg>
+          <figcaption>Cellula animale (schema). Clicca o tocca le diverse parti.</figcaption>
+        </figure>
+        <div>
+          <div class="info-panel" id="cell-info"><p class="hint">👆 Seleziona una parte della cellula per leggere nome e funzione.</p></div>
+          <div class="box-key box-curious"><strong>Lo sapevi?</strong> La cellula più grande del corpo umano è la cellula uovo
+            (circa 0,1 mm, visibile a occhio nudo); le più lunghe sono alcuni neuroni, che dal midollo spinale arrivano fino al piede
+            superando 1 metro.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. TESSUTI ===================== -->
+    <section class="lesson" id="tessuti">
+      <h2><span class="num">3</span>I quattro tessuti fondamentali</h2>
+      <p>Un <strong>tessuto</strong> è un insieme di cellule simili, insieme alla sostanza che le circonda (matrice extracellulare),
+        che svolgono una funzione comune. La scienza che studia i tessuti si chiama <strong>istologia</strong>.
+        Nel corpo umano esistono quattro tipi fondamentali di tessuto.</p>
+      <div class="grid-4">
+        <div class="card tissue">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <g fill="#d9d0fb" stroke="#6a4ce2" stroke-width="2">
+              <rect x="10" y="40" width="36" height="50"/><rect x="46" y="40" width="36" height="50"/><rect x="82" y="40" width="36" height="50"/><rect x="118" y="40" width="36" height="50"/><rect x="154" y="40" width="36" height="50"/>
+            </g>
+            <g fill="#6a4ce2"><circle cx="28" cy="65" r="6"/><circle cx="64" cy="65" r="6"/><circle cx="100" cy="65" r="6"/><circle cx="136" cy="65" r="6"/><circle cx="172" cy="65" r="6"/></g>
+            <line x1="5" y1="95" x2="195" y2="95" stroke="#b9770e" stroke-width="3"/>
+          </svg>
+          <h4>Epiteliale</h4>
+          <p>Cellule <strong>molto vicine</strong> tra loro, con poca sostanza intercellulare. <em>Riveste</em> superfici e cavità (pelle, interno dell'intestino) o forma <em>ghiandole</em>.</p>
+        </div>
+        <div class="card tissue">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <rect width="200" height="120" fill="#fff6e6"/>
+            <g stroke="#f2a600" stroke-width="2" fill="none"><path d="M0,30 C50,10 100,50 200,25"/><path d="M0,70 C60,90 120,50 200,80"/><path d="M0,100 C40,85 140,115 200,95"/></g>
+            <g fill="#f47230"><ellipse cx="40" cy="50" rx="10" ry="5"/><ellipse cx="120" cy="40" rx="10" ry="5"/><ellipse cx="160" cy="100" rx="10" ry="5"/><ellipse cx="80" cy="90" rx="10" ry="5"/></g>
+          </svg>
+          <h4>Connettivo</h4>
+          <p>Cellule <strong>sparse</strong> in molta matrice (fibre + sostanza fondamentale). <em>Sostiene, collega e protegge</em>: osso, cartilagine, tendini, tessuto adiposo, sangue.</p>
+        </div>
+        <div class="card tissue">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <g fill="#fbd5c6" stroke="#c0392b" stroke-width="1.5">
+              <rect x="10" y="20" width="180" height="22" rx="11"/><rect x="10" y="49" width="180" height="22" rx="11"/><rect x="10" y="78" width="180" height="22" rx="11"/>
+            </g>
+            <g stroke="#c0392b" stroke-width="1.2" opacity=".6">
+              <path d="M30,20v22M45,20v22M60,20v22M75,20v22M90,20v22M105,20v22M120,20v22M135,20v22M150,20v22M165,20v22"/>
+              <path d="M30,49v22M45,49v22M60,49v22M75,49v22M90,49v22M105,49v22M120,49v22M135,49v22M150,49v22M165,49v22"/>
+              <path d="M30,78v22M45,78v22M60,78v22M75,78v22M90,78v22M105,78v22M120,78v22M135,78v22M150,78v22M165,78v22"/>
+            </g>
+          </svg>
+          <h4>Muscolare</h4>
+          <p>Cellule allungate (<strong>fibre</strong>) capaci di <em>contrarsi</em>. Tre tipi: scheletrico (volontario), cardiaco, liscio (negli organi cavi, involontario).</p>
+        </div>
+        <div class="card tissue">
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <g stroke="#257de0" stroke-width="2.5" fill="none" stroke-linecap="round">
+              <path d="M50,60 L180,60"/><path d="M50,60 L20,30 M50,60 L15,62 M50,60 L25,95 M50,60 L45,20 M50,60 L55,100"/>
+              <path d="M180,60 l12,-10 M180,60 l12,10 M180,60 l14,0"/>
+            </g>
+            <circle cx="50" cy="60" r="14" fill="#b6d5f8" stroke="#257de0" stroke-width="2.5"/>
+            <circle cx="50" cy="60" r="5" fill="#257de0"/>
+            <circle r="4" fill="#f2a600"><animateMotion dur="1.6s" repeatCount="indefinite" path="M64,60 L180,60"/></circle>
+          </svg>
+          <h4>Nervoso</h4>
+          <p>Formato da <strong>neuroni</strong> e cellule di sostegno (glia). <em>Riceve, elabora e trasmette</em> segnali elettrici (impulsi nervosi): encefalo, midollo, nervi.</p>
+        </div>
+      </div>
+
+      <div class="activity">
+        <div class="act-title">Attività 2 – A quale tessuto appartiene?</div>
+        <div id="act-sort"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. PIANI E DIREZIONI ===================== -->
+    <section class="lesson" id="piani">
+      <h2><span class="num">4</span>Posizione anatomica, piani e direzioni</h2>
+      <p>Per descrivere il corpo senza ambiguità si usa sempre un riferimento comune: la <strong>posizione anatomica</strong>.
+        Il corpo è in piedi, eretto, con lo sguardo in avanti, le braccia lungo i fianchi, i <strong>palmi delle mani rivolti in avanti</strong>
+        e i piedi paralleli. "Destra" e "sinistra" sono sempre quelle <em>del soggetto</em>, non di chi guarda.</p>
+      <p>Il corpo può essere "sezionato" idealmente da tre <strong>piani</strong>:</p>
+      <ul>
+        <li><strong>sagittale</strong>: verticale, divide il corpo in parte destra e sinistra (se passa nel mezzo si chiama <em>mediano</em>);</li>
+        <li><strong>frontale</strong> (o coronale): verticale, divide il corpo in parte anteriore e posteriore;</li>
+        <li><strong>trasversale</strong> (o orizzontale): divide il corpo in parte superiore e inferiore.</li>
+      </ul>
+
+      <div class="grid-2">
+        <figure>
+          <svg id="body-planes" viewBox="0 0 300 420" role="img" aria-label="Figura umana in posizione anatomica con i piani anatomici">
+            <!-- piano frontale (dietro la figura) -->
+            <polygon class="plane" id="pl-frontale" points="40,20 240,20 270,40 270,400 70,400 40,380" fill="#00b894" fill-opacity=".22" stroke="#00b894" stroke-width="2"/>
+            <!-- figura -->
+            <g fill="#f4dcc8" stroke="#a5765a" stroke-width="2">
+              <circle cx="150" cy="58" r="30"/>
+              <rect x="138" y="86" width="24" height="14"/>
+              <path d="M105,100 H195 Q205,100 205,112 L200,230 H100 L95,112 Q95,100 105,100Z"/>
+              <path d="M95,108 L72,230 L82,232 L106,135Z"/><path d="M205,108 L228,230 L218,232 L194,135Z"/>
+              <path d="M72,230 q-6,22 6,28 q8,-6 4,-26Z"/><path d="M228,230 q6,22 -6,28 q-8,-6 -4,-26Z"/>
+              <path d="M102,228 H148 L144,385 H118Z"/><path d="M152,228 H198 L182,385 H156Z"/>
+              <path d="M118,385 h26 v12 h-34 q-2,-8 8,-12Z"/><path d="M156,385 h26 q10,4 8,12 h-34Z"/>
+            </g>
+            <g fill="#a5765a"><circle cx="140" cy="54" r="2.5"/><circle cx="160" cy="54" r="2.5"/></g>
+            <path d="M142,70 q8,6 16,0" fill="none" stroke="#a5765a" stroke-width="2"/>
+            <!-- piano sagittale -->
+            <polygon class="plane" id="pl-sagittale" points="150,10 170,25 170,410 150,395" fill="#6a4ce2" fill-opacity=".35" stroke="#6a4ce2" stroke-width="2"/>
+            <!-- piano trasversale -->
+            <polygon class="plane" id="pl-trasversale" points="30,175 245,175 280,200 65,200" fill="#f47230" fill-opacity=".35" stroke="#f47230" stroke-width="2"/>
+            <!-- frecce di direzione -->
+            <g class="dir" id="dirs">
+              <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#6a4ce2"/></marker></defs>
+              <g stroke="#6a4ce2" stroke-width="2.5" marker-end="url(#ah)" marker-start="url(#ah)">
+                <line x1="278" y1="40" x2="278" y2="380"/>
+                <line x1="152" y1="410" x2="275" y2="410" marker-start="none"/>
+                <line x1="148" y1="410" x2="25" y2="410" marker-start="none"/>
+              </g>
+              <text class="arrowlab" x="285" y="45" transform="rotate(90 285 45)">SUPERIORE (craniale)</text>
+              <text class="arrowlab" x="285" y="270" transform="rotate(90 285 270)">INFERIORE (caudale)</text>
+              <text class="arrowlab" x="190" y="404">LATERALE</text>
+              <text class="arrowlab" x="30" y="404">LATERALE</text>
+              <text class="arrowlab" x="128" y="418">MEDIALE</text>
+            </g>
+          </svg>
+          <figcaption>Posizione anatomica. Attiva i piani e i termini di direzione con i pulsanti.</figcaption>
+        </figure>
+        <div>
+          <div class="btn-row">
+            <div class="seg" role="group" aria-label="Mostra piano">
+              <button type="button" data-plane="sagittale">Sagittale</button>
+              <button type="button" data-plane="frontale">Frontale</button>
+              <button type="button" data-plane="trasversale">Trasversale</button>
+              <button type="button" data-plane="dirs">Direzioni</button>
+            </div>
+          </div>
+          <div class="info-panel" id="plane-info"><p class="hint">Scegli un piano per vederlo sulla figura.</p></div>
+          <h3>Termini di direzione</h3>
+          <table class="plan">
+            <tr><th>Termine</th><th>Significato</th><th>Esempio</th></tr>
+            <tr><td>Superiore / inferiore</td><td>verso la testa / verso i piedi</td><td>Il naso è superiore alla bocca</td></tr>
+            <tr><td>Anteriore (ventrale) / posteriore (dorsale)</td><td>verso il davanti / verso il dietro</td><td>Lo sterno è anteriore al cuore</td></tr>
+            <tr><td>Mediale / laterale</td><td>più vicino / più lontano dalla linea mediana</td><td>Il pollice è laterale al mignolo</td></tr>
+            <tr><td>Prossimale / distale</td><td>(negli arti) più vicino / più lontano dalla radice dell'arto</td><td>Il gomito è prossimale al polso</td></tr>
+            <tr><td>Superficiale / profondo</td><td>verso la superficie / verso l'interno</td><td>La pelle è superficiale ai muscoli</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="activity">
+        <div class="act-title">Attività 3 – Abbina il termine al significato</div>
+        <div id="act-match"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. COMPOSIZIONE ===================== -->
+    <section class="lesson" id="composizione">
+      <h2><span class="num">5</span>Di che cosa è fatto il corpo?</h2>
+      <p>A livello chimico il componente più abbondante del corpo è l'<strong>acqua</strong>: fa da solvente, trasporta sostanze,
+        regola la temperatura. Seguono le <strong>proteine</strong> (muscoli, enzimi, anticorpi), i <strong>lipidi</strong>
+        (riserva di energia, membrane cellulari), i <strong>sali minerali</strong> (soprattutto calcio e fosforo nelle ossa) e
+        una piccola quota di <strong>carboidrati</strong>.</p>
+      <div class="grid-2">
+        <figure>
+          <h3>Composizione chimica di un adulto (valori indicativi)</h3>
+          <div id="chart-comp"></div>
+          <figcaption>Percentuale sul peso corporeo di un adulto giovane normopeso. La quota di lipidi varia molto da persona a persona.</figcaption>
+        </figure>
+        <figure>
+          <h3>Acqua corporea nelle diverse età</h3>
+          <div id="chart-water"></div>
+          <figcaption>Percentuale di acqua sul peso corporeo (valori medi indicativi).</figcaption>
+        </figure>
+      </div>
+      <div class="box-key"><strong>Da ricordare:</strong> il neonato è il più "ricco" d'acqua, l'anziano il più povero. Per questo
+        neonati e anziani sono i più esposti alla <strong>disidratazione</strong>: un'informazione importante per chi lavorerà nei servizi socio-sanitari.</div>
+    </section>
+
+    <!-- ===================== VERIFICA ===================== -->
+    <section class="lesson" id="verifica">
+      <h2>Verifica finale del modulo</h2>
+      <div class="activity">
+        <div class="act-title">Attività 4 – Quiz</div>
+        <div id="act-quiz"></div>
+      </div>
+    </section>
+
+    <section class="lesson" id="glossario">
+      <h2>Glossario</h2>
+      <dl class="glossary">
+        <dt>Apparato / sistema</dt><dd>Insieme di organi che collaborano per una funzione (es. apparato digerente).</dd>
+        <dt>Cellula</dt><dd>La più piccola unità strutturale e funzionale dei viventi.</dd>
+        <dt>Istologia</dt><dd>Scienza che studia i tessuti.</dd>
+        <dt>Matrice extracellulare</dt><dd>Materiale presente tra le cellule, formato da fibre e sostanza fondamentale.</dd>
+        <dt>Organo</dt><dd>Struttura formata da più tessuti, con forma e funzione definite (es. stomaco, cuore).</dd>
+        <dt>Organulo</dt><dd>Piccola struttura all'interno della cellula con una funzione specifica.</dd>
+        <dt>Posizione anatomica</dt><dd>Posizione di riferimento: eretta, braccia lungo i fianchi, palmi in avanti.</dd>
+        <dt>Tessuto</dt><dd>Insieme di cellule simili e della loro matrice, con una funzione comune.</dd>
+      </dl>
+      <div class="pager"><a href="../index.html">◀ Home</a><a href="02-scheletro.html">Modulo 2: Scheletro ▶</a></div>
+    </section>
+  </main>
+
+  <footer>Corso di Anatomia · classe 3ª · Modulo 1</footer>
+  <script src="../js/common.js"></script>
+  <script>
+  (function () {
+    const A = Anatomia;
+
+    /* ---------- 1. Livelli di organizzazione (animazione) ---------- */
+    const levels = [
+      { name: "Atomo", text: "Le particelle più piccole della materia: carbonio (C), idrogeno (H), ossigeno (O), azoto (N)… Da soli non sono vivi.",
+        svg: '<circle cx="32" cy="32" r="7" fill="#6a4ce2"/><ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#6a4ce2" stroke-width="2"/><ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#6a4ce2" stroke-width="2" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="26" ry="10" fill="none" stroke="#6a4ce2" stroke-width="2" transform="rotate(120 32 32)"/>' },
+      { name: "Molecola", text: "Due o più atomi legati tra loro: acqua (H₂O), glucosio, proteine, DNA.",
+        svg: '<line x1="18" y1="40" x2="32" y2="26" stroke="#666" stroke-width="3"/><line x1="46" y1="40" x2="32" y2="26" stroke="#666" stroke-width="3"/><circle cx="32" cy="26" r="12" fill="#ec4647"/><circle cx="16" cy="42" r="8" fill="#cfd6e2"/><circle cx="48" cy="42" r="8" fill="#cfd6e2"/>' },
+      { name: "Cellula", text: "La più piccola unità vivente: si nutre, produce energia, si riproduce. Esempio: una cellula muscolare.",
+        svg: '<ellipse cx="32" cy="32" rx="27" ry="22" fill="#e6defc" stroke="#6a4ce2" stroke-width="3"/><circle cx="34" cy="30" r="9" fill="#6a4ce2"/><ellipse cx="18" cy="38" rx="5" ry="3" fill="#f47230"/>' },
+      { name: "Tessuto", text: "Insieme di cellule simili con la stessa funzione. Esempio: il tessuto muscolare cardiaco.",
+        svg: '<g fill="#e6defc" stroke="#6a4ce2" stroke-width="2"><rect x="6" y="14" width="17" height="17"/><rect x="23" y="14" width="17" height="17"/><rect x="40" y="14" width="17" height="17"/><rect x="6" y="31" width="17" height="17"/><rect x="23" y="31" width="17" height="17"/><rect x="40" y="31" width="17" height="17"/></g><g fill="#6a4ce2"><circle cx="14" cy="22" r="3"/><circle cx="31" cy="22" r="3"/><circle cx="48" cy="22" r="3"/><circle cx="14" cy="39" r="3"/><circle cx="31" cy="39" r="3"/><circle cx="48" cy="39" r="3"/></g>' },
+      { name: "Organo", text: "Struttura formata da più tessuti diversi con una funzione precisa. Esempio: il cuore.",
+        svg: '<path d="M32 56 C4 36 8 10 22 10 C28 10 31 15 32 20 C33 15 36 10 42 10 C56 10 60 36 32 56Z" fill="#f6b3ab" stroke="#c0392b" stroke-width="3"/>' },
+      { name: "Apparato", text: "Organi che lavorano insieme per una funzione comune. Esempio: apparato cardiocircolatorio (cuore + vasi).",
+        svg: '<path d="M32 40 C18 30 20 18 27 18 C30 18 31 21 32 23 C33 21 34 18 37 18 C44 18 46 30 32 40Z" fill="#f6b3ab" stroke="#c0392b" stroke-width="2"/><path d="M32 40 V60 M26 22 Q10 30 8 58 M38 22 Q54 30 56 58 M32 18 V4" stroke="#c0392b" stroke-width="2.5" fill="none"/>' },
+      { name: "Organismo", text: "L'essere vivente completo, in cui tutti gli apparati collaborano per mantenere l'equilibrio interno (omeostasi).",
+        svg: '<circle cx="32" cy="11" r="7" fill="#f4dcc8" stroke="#a5765a" stroke-width="2"/><path d="M22 20 H42 L40 40 H24Z M24 40 L22 60 H29 L32 44 L35 60 H42 L40 40 M22 21 L14 40 M42 21 L50 40" fill="#f4dcc8" stroke="#a5765a" stroke-width="2"/>' },
+    ];
+    const box = document.getElementById("levels"), txt = document.getElementById("level-text");
+    let cur = 0, timer = null;
+    levels.forEach((l, i) => {
+      const d = A.el("div", { class: "level", html: `<svg viewBox="0 0 64 64" aria-hidden="true">${l.svg}</svg><b>${i + 1}. ${l.name}</b>` });
+      d.onclick = () => { stop(); go(i); };
+      box.append(d);
+    });
+    function go(i) {
+      cur = (i + levels.length) % levels.length;
+      [...box.children].forEach((c, k) => c.classList.toggle("on", k <= cur));
+      txt.innerHTML = `<strong>${levels[cur].name}</strong> – ${levels[cur].text}`;
+    }
+    function stop() { clearInterval(timer); timer = null; play.textContent = "▶ Avvia animazione"; }
+    const play = document.getElementById("lv-play");
+    play.onclick = () => {
+      if (timer) return stop();
+      go(0); play.textContent = "⏸ Pausa";
+      timer = setInterval(() => { if (cur === levels.length - 1) stop(); else go(cur + 1); }, 2200);
+    };
+    document.getElementById("lv-prev").onclick = () => { stop(); go(cur - 1); };
+    document.getElementById("lv-next").onclick = () => { stop(); go(cur + 1); };
+    go(0);
+
+    A.order("#act-order", ["Atomo", "Molecola", "Cellula", "Tessuto", "Organo", "Apparato", "Organismo"], "order-livelli");
+
+    /* ---------- 2. Cellula cliccabile ---------- */
+    A.infoMap("#cellula-svg", "#cell-info", {
+      membrana: { title: "Membrana plasmatica", text: "Sottile involucro formato da un doppio strato di fosfolipidi. Delimita la cellula e <b>controlla che cosa entra ed esce</b> (permeabilità selettiva)." },
+      citoplasma: { title: "Citoplasma", text: "Sostanza semifluida, ricca d'acqua, che riempie la cellula e in cui sono immersi gli organuli. Qui avvengono molte reazioni chimiche." },
+      nucleo: { title: "Nucleo", text: "Il \"centro di controllo\": contiene il <b>DNA</b>, cioè le informazioni ereditarie, e dirige le attività della cellula. È avvolto da un involucro con pori." },
+      nucleolo: { title: "Nucleolo", text: "Zona scura all'interno del nucleo dove vengono prodotti i componenti dei ribosomi." },
+      mitocondri: { title: "Mitocondri", text: "Le \"centrali energetiche\": con la <b>respirazione cellulare</b> usano ossigeno e glucosio per produrre energia (ATP). Sono numerosissimi nelle cellule muscolari." },
+      rer: { title: "Reticolo endoplasmatico ruvido", text: "Rete di membrane ricoperta di ribosomi: produce e trasporta le <b>proteine</b>. (Il reticolo liscio, senza ribosomi, produce lipidi.)" },
+      golgi: { title: "Apparato di Golgi", text: "Pile di sacchetti appiattiti: modifica, \"impacchetta\" e smista le sostanze prodotte dalla cellula, spedendole dentro vescicole." },
+      ribosomi: { title: "Ribosomi", text: "Minuscoli granuli che <b>costruiscono le proteine</b> leggendo le istruzioni copiate dal DNA. Possono essere liberi o attaccati al reticolo." },
+      lisosomi: { title: "Lisosomi", text: "Vescicole piene di enzimi digestivi: demoliscono sostanze di scarto, organuli vecchi e batteri. Sono gli \"addetti alla pulizia\"." },
+    });
+
+    /* ---------- 3. Classificazione tessuti ---------- */
+    A.sort("#act-sort", [
+      { text: "Epidermide (pelle)", cat: "Epiteliale" }, { text: "Ghiandola sudoripara", cat: "Epiteliale" }, { text: "Rivestimento interno dello stomaco", cat: "Epiteliale" },
+      { text: "Osso", cat: "Connettivo" }, { text: "Sangue", cat: "Connettivo" }, { text: "Tendine", cat: "Connettivo" }, { text: "Tessuto adiposo", cat: "Connettivo" },
+      { text: "Bicipite", cat: "Muscolare" }, { text: "Parete del cuore (miocardio)", cat: "Muscolare" }, { text: "Parete dell'intestino che si contrae", cat: "Muscolare" },
+      { text: "Midollo spinale", cat: "Nervoso" }, { text: "Nervo sciatico", cat: "Nervoso" }, { text: "Encefalo", cat: "Nervoso" },
+    ], ["Epiteliale", "Connettivo", "Muscolare", "Nervoso"], "sort-tessuti");
+
+    /* ---------- 4. Piani ---------- */
+    const planeInfo = {
+      sagittale: "<h4>Piano sagittale</h4>Piano verticale che va dal davanti al dietro e divide il corpo in <b>destra e sinistra</b>. Quello che passa esattamente al centro è il <b>piano mediano</b> (o sagittale mediano).",
+      frontale: "<h4>Piano frontale (coronale)</h4>Piano verticale parallelo alla fronte: divide il corpo in una parte <b>anteriore</b> e una <b>posteriore</b>.",
+      trasversale: "<h4>Piano trasversale (orizzontale)</h4>Piano parallelo al pavimento: divide il corpo in una parte <b>superiore</b> e una <b>inferiore</b>. Le immagini della TAC sono sezioni trasversali.",
+      dirs: "<h4>Termini di direzione</h4>Superiore/inferiore si riferiscono all'asse testa-piedi; mediale/laterale alla distanza dalla linea mediana. Nella tabella trovi anche prossimale/distale e superficiale/profondo.",
+    };
+    document.querySelectorAll("[data-plane]").forEach((b) => b.addEventListener("click", () => {
+      const p = b.dataset.plane;
+      document.querySelectorAll("[data-plane]").forEach((x) => x.classList.toggle("on", x === b));
+      document.querySelectorAll("#body-planes .plane, #dirs").forEach((x) => x.classList.remove("show"));
+      document.getElementById(p === "dirs" ? "dirs" : "pl-" + p).classList.add("show");
+      document.getElementById("plane-info").innerHTML = planeInfo[p];
+    }));
+
+    A.match("#act-match", [
+      { term: "Prossimale", def: "Nell'arto, più vicino al punto in cui l'arto si attacca al tronco" },
+      { term: "Distale", def: "Nell'arto, più lontano dal punto di attacco al tronco" },
+      { term: "Mediale", def: "Più vicino alla linea mediana del corpo" },
+      { term: "Laterale", def: "Più lontano dalla linea mediana del corpo" },
+      { term: "Anteriore", def: "Rivolto verso la parte davanti del corpo (ventrale)" },
+      { term: "Piano trasversale", def: "Divide il corpo in una parte superiore e una inferiore" },
+      { term: "Piano sagittale", def: "Divide il corpo in una parte destra e una sinistra" },
+    ], "match-direzioni");
+
+    /* ---------- 5. Grafici ---------- */
+    A.stackChart("#chart-comp", [
+      { label: "Acqua", value: 60, color: "--series-1" },
+      { label: "Proteine", value: 17, color: "--series-2" },
+      { label: "Lipidi", value: 16, color: "--series-3" },
+      { label: "Sali minerali", value: 6, color: "--series-4" },
+      { label: "Carboidrati e altro", value: 1, color: "--series-5" },
+    ], { title: "Composizione chimica del corpo" });
+    A.barChart("#chart-water", [
+      { label: "Neonato", value: 75 }, { label: "Bambino", sub: "1 anno", value: 65 },
+      { label: "Adulto", sub: "uomo", value: 60 }, { label: "Adulta", sub: "donna", value: 55 }, { label: "Anziano", value: 50 },
+    ], { max: 100, unit: "%", yLabel: "% acqua", xName: "Età", title: "Percentuale di acqua corporea per età" });
+
+    /* ---------- Quiz ---------- */
+    A.quiz("#act-quiz", [
+      { q: "Qual è la più piccola unità vivente del corpo umano?", options: ["La molecola", "La cellula", "Il tessuto", "L'atomo"], correct: 1, explain: "Atomi e molecole non sono vivi: la cellula è la più piccola unità in grado di svolgere tutte le funzioni vitali." },
+      { q: "Quale organulo produce la maggior parte dell'energia della cellula?", options: ["Il nucleo", "Il lisosoma", "Il mitocondrio", "L'apparato di Golgi"], correct: 2, explain: "Il mitocondrio svolge la respirazione cellulare e produce ATP." },
+      { q: "Dove si trova il DNA nella cellula umana?", options: ["Nella membrana", "Nel nucleo (e in piccola parte nei mitocondri)", "Nei lisosomi", "Nel citoplasma libero"], correct: 1, explain: "Il DNA è contenuto nel nucleo; i mitocondri possiedono un piccolo DNA proprio." },
+      { q: "Il sangue è un tessuto…", options: ["epiteliale", "nervoso", "muscolare", "connettivo"], correct: 3, explain: "Il sangue è un connettivo fluido: le cellule sono sparse in una matrice liquida, il plasma." },
+      { q: "Nella posizione anatomica i palmi delle mani sono rivolti…", options: ["verso le cosce", "all'indietro", "in avanti", "verso l'alto"], correct: 2, explain: "Palmi in avanti: così radio e ulna sono paralleli e il pollice è laterale." },
+      { q: "Il piano che divide il corpo in parte anteriore e posteriore è il piano…", options: ["sagittale", "frontale", "trasversale", "mediano"], correct: 1, explain: "Il piano frontale (o coronale) è parallelo alla fronte." },
+      { q: "Il ginocchio rispetto alla caviglia è…", options: ["distale", "prossimale", "mediale", "laterale"], correct: 1, explain: "Il ginocchio è più vicino all'anca (radice dell'arto), quindi è prossimale." },
+      { q: "Qual è il componente chimico più abbondante del corpo umano?", options: ["Proteine", "Lipidi", "Acqua", "Sali minerali"], correct: 2, explain: "L'acqua costituisce circa il 60% del peso di un adulto." },
+    ], "quiz-mod1");
+  })();
+  </script>
+</body>
+</html>
