@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anatomia 3ª – Corso interattivo</title>
+  <meta name="claude:search" content="Corso interattivo di anatomia per studenti di una classe terza di istituto professionale. Tre moduli: organizzazione del corpo umano, apparato scheletrico, cuore e circolazione, con schemi cliccabili, animazioni, grafici, quiz e attività di trascinamento. Simile a un libro di testo digitale o a una piattaforma e-learning di biologia.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-module="home">
@@ -105,7 +106,7 @@
         <div class="card tinted"><h4>✎ Verifica</h4>Svolgi le attività: i risultati vengono salvati su questo dispositivo.</div>
       </div>
       <div class="btn-row">
-        <button class="btn ghost" type="button" onclick="if(confirm('Azzerare tutti i progressi salvati su questo dispositivo?')){Anatomia.Progress.reset();Anatomia.renderHomeProgress();}">Azzera i progressi</button>
+        <button class="btn ghost" type="button" onclick="if(this.dataset.armed){Anatomia.Progress.reset();Anatomia.renderHomeProgress();this.textContent='Progressi azzerati';delete this.dataset.armed;}else{this.dataset.armed=1;this.textContent='Clicca di nuovo per confermare';}">Azzera i progressi</button>
       </div>
     </section>
   </main>
