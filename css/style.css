@@ -23,6 +23,10 @@
 .mod-1 { --accent: #6a4ce2; --accent-soft: #efebfd; }
 .mod-2 { --accent: #b9770e; --accent-soft: #fdf3e2; }
 .mod-3 { --accent: #c0392b; --accent-soft: #fdecea; }
+.mod-4 { --accent: #b83b6e; --accent-soft: #fcebf2; }
+.mod-5 { --accent: #c25a0c; --accent-soft: #fdefe3; }
+.mod-6 { --accent: #0b7f72; --accent-soft: #e3f5f2; }
+.mod-7 { --accent: #1f68b0; --accent-soft: #e6f0fa; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

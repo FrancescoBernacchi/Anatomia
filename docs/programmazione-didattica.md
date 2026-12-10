@@ -37,12 +37,12 @@ In classe: presentazione del modulo (10'), discussione del caso professionale, a
 | # | Modulo | Contenuti principali | Periodo | Stato |
 |---|---|---|---|---|
 | 1 | Organizzazione del corpo umano | Livelli e omeostasi, cellula, trasporti e osmosi, mitosi, tessuti, piani e direzioni, cavità e regioni addominali | settembre | disponibile |
-| 2 | Apparato tegumentario | Strati della cute, annessi, termoregolazione, ustioni, lesioni da pressione | ottobre | fase 2 |
+| 2 | Apparato tegumentario | Strati della cute, annessi, termoregolazione, ustioni, lesioni da pressione | ottobre | disponibile |
 | 3 | Apparato scheletrico | Tessuto osseo, osso lungo, cranio, colonna e paramorfismi, arti, articolazioni, osteoporosi, fratture, postura | ottobre–novembre | disponibile |
-| 4 | Apparato muscolare | Tipi di muscolo, contrazione, muscoli principali, leve, effetti dell'immobilità | novembre | fase 2 |
+| 4 | Apparato muscolare | Tipi di muscolo, contrazione, muscoli principali, leve, effetti dell'immobilità | novembre | disponibile |
 | 5 | Cuore e circolazione | Cuore, coronarie, conduzione, circolazione, vasi e polsi, ciclo cardiaco ed ECG, pressione, prevenzione, BLS | dicembre | disponibile |
-| 6 | Sangue, linfatico e immunitario | Composizione del sangue, gruppi sanguigni, coagulazione, linfa, immunità, vaccini | gennaio | fase 2 |
-| 7 | Apparato respiratorio | Vie aeree, polmoni, scambi gassosi, meccanica respiratoria, spirometria, saturazione | gennaio–febbraio | fase 2 |
+| 6 | Sangue, linfatico e immunitario | Composizione del sangue, gruppi sanguigni, coagulazione, linfa, immunità, vaccini | gennaio | disponibile |
+| 7 | Apparato respiratorio | Vie aeree, polmoni, scambi gassosi, meccanica respiratoria, spirometria, saturazione | gennaio–febbraio | disponibile |
 | 8 | Apparato digerente | Organi, digestione e assorbimento, fegato e pancreas, disfagia, alimentazione | febbraio | fase 3 |
 | 9 | Apparato urinario | Rene e nefrone, formazione dell'urina, bilancio idrico, incontinenza | marzo | fase 3 |
 | 10 | Sistema nervoso | Neurone e sinapsi, SNC e SNP, encefalo, riflessi, sistema autonomo, demenze | marzo–aprile | fase 3 |
@@ -60,6 +60,16 @@ In classe: presentazione del modulo (10'), discussione del caso professionale, a
 | 4. Orientarsi nel corpo | Posizione anatomica, piani, direzioni, cavità, 9 regioni addominali e quadranti | Figure interattive; grafici su composizione e acqua corporea |
 | Caso | Il signor Bruno in RSA durante un'ondata di caldo | |
 
+### Modulo 2 – Apparato tegumentario
+
+| Lezione | Conoscenze | Materiali nel sito |
+|---|---|---|
+| 1. La struttura della cute | Epidermide e suoi strati, derma, ipoderma, cellule della cute | Sezione della cute cliccabile; rinnovamento dell'epidermide passo per passo |
+| 2. Funzioni e annessi | Protezione, termoregolazione, sensibilità, vitamina D; peli, unghie, ghiandole, recettori | Simulatore di termoregolazione; grafico del sudore |
+| 3. Sole, lesioni e ustioni | Melanina e fototipi, UV, regola ABCDE, lesioni elementari, gradi delle ustioni, primo soccorso | Regola del 9 interattiva; grafico della superficie corporea |
+| 4. Lesioni da pressione | Cause, sedi, stadi, prevenzione e cura della pelle | Sedi a rischio per posizione; stadi illustrati; scala di Braden |
+| Caso | La pelle della signora Anna (lesione di stadio 1) | |
+
 ### Modulo 3 – Apparato scheletrico
 
 | Lezione | Conoscenze | Materiali nel sito |
@@ -70,6 +80,16 @@ In classe: presentazione del modulo (10'), discussione del caso professionale, a
 | 4. Salute delle ossa | Massa ossea, osteoporosi, fratture e guarigione, movimentazione dei carichi | Grafico della massa ossea; guarigione passo per passo; attività sulla postura |
 | Caso | La caduta della signora Rosa (frattura del collo del femore) | |
 
+### Modulo 4 – Apparato muscolare
+
+| Lezione | Conoscenze | Materiali nel sito |
+|---|---|---|
+| 1. Tessuti e struttura | Muscolo scheletrico, cardiaco e liscio; dal muscolo al sarcomero; tendini | Zoom a livelli |
+| 2. La contrazione | Unità motoria, placca, actina e miosina, tipi di contrazione, energia | Animazione del sarcomero |
+| 3. Muscoli principali e leve | Muscoli superficiali e loro azione, agonisti e antagonisti, leve | Figura cliccabile anteriore e posteriore; leve interattive |
+| 4. Salute e mobilizzazione | Sarcopenia, atrofia da immobilità, effetti dell'allettamento, mobilizzazione, piccoli traumi | Grafico forza/età; simulatore dell'allettamento |
+| Caso | Il ritorno del signor Franco dopo il ricovero | |
+
 ### Modulo 5 – Cuore e circolazione
 
 | Lezione | Conoscenze | Materiali nel sito |
@@ -79,6 +99,26 @@ In classe: presentazione del modulo (10'), discussione del caso professionale, a
 | 3. Ciclo cardiaco e vasi | Sistole e diastole, ECG, arterie, vene e capillari, edema e trombosi | ECG animato |
 | 4. Frequenza, pressione e prevenzione | FC, pressione e sua classificazione, fattori di rischio, infarto, BLS | Grafico FC per età; timer del polso; simulatore di sfigmomanometro; calcolatore FC max |
 | Caso | Il signor Giulio: ipertensione e dolore toracico | |
+
+### Modulo 6 – Sangue, sistema linfatico e immunitario
+
+| Lezione | Conoscenze | Materiali nel sito |
+|---|---|---|
+| 1. Il sangue | Plasma ed elementi figurati, emocromo, anemia | Provetta da centrifugare; striscio cliccabile; formula leucocitaria |
+| 2. Gruppi e coagulazione | AB0 ed Rh, trasfusioni, emostasi, trombosi, anticoagulanti | Simulatore donatore/ricevente; emostasi passo per passo |
+| 3. Sistema linfatico | Linfa, vasi, linfonodi, organi linfoidi, linfedema | Figura cliccabile |
+| 4. Immunità e prevenzione | Barriere, immunità innata e acquisita, vaccini, ICA, 5 momenti dell'igiene delle mani | Grafico risposta primaria e secondaria |
+| Caso | Gli esami della signora Maria (anemia e infezione) | |
+
+### Modulo 7 – Apparato respiratorio
+
+| Lezione | Conoscenze | Materiali nel sito |
+|---|---|---|
+| 1. Le vie aeree | Naso, faringe, laringe, trachea, bronchi, ciglia; epiglottide e disfagia | Schema cliccabile; animazione della deglutizione |
+| 2. Polmoni e scambi | Lobi, pleura, alveoli, diffusione, trasporto dei gas, saturazione | Animazione alveolo-capillare; grafico aria inspirata/espirata |
+| 3. Meccanica e volumi | Inspirazione ed espirazione, controllo del respiro, volumi polmonari | Animazione del torace con frequenza regolabile; spirogramma |
+| 4. Salute e assistenza | Osservazione del respiro, FR e SpO₂, BPCO, asma, polmonite, posizioni, pasti, soffocamento | Grafico FR per età; conteggio del proprio respiro |
+| Caso | Il pranzo del signor Pietro (polmonite ab ingestis) | |
 
 ## 5. Metodologie
 
@@ -109,5 +149,5 @@ In classe: presentazione del modulo (10'), discussione del caso professionale, a
 
 ## 8. Sviluppi
 
-- **Fase 2**: moduli 2 (tegumentario), 4 (muscolare), 6 (sangue, linfatico e immunitario), 7 (respiratorio).
+- **Fase 2** (completata): moduli 2, 4, 6 e 7.
 - **Fase 3**: moduli 8–13.

@@ -5,12 +5,12 @@ programma di anatomia in **13 moduli**. Ogni modulo è un **compito per casa di 
 
 avvio e test d'ingresso → 4 lezioni con controllo finale → laboratorio → caso professionale → verifica finale → riepilogo da consegnare.
 
-Disponibili ora (fase 1): **1 · Organizzazione del corpo umano**, **3 · Apparato scheletrico**, **5 · Cuore e circolazione**.
-In preparazione: 2 Tegumentario, 4 Muscolare, 6 Sangue/linfatico/immunitario, 7 Respiratorio, 8 Digerente, 9 Urinario,
-10 Nervoso, 11 Organi di senso, 12 Endocrino, 13 Riproduttore.
+Disponibili ora (fasi 1 e 2): **1 · Organizzazione del corpo umano**, **2 · Apparato tegumentario**, **3 · Apparato scheletrico**,
+**4 · Apparato muscolare**, **5 · Cuore e circolazione**, **6 · Sangue, sistema linfatico e immunitario**, **7 · Apparato respiratorio**.
+In preparazione (fase 3): 8 Digerente, 9 Urinario, 10 Nervoso, 11 Organi di senso, 12 Endocrino, 13 Riproduttore.
 
 I moduli contengono testi, schemi SVG cliccabili e muti, grafici interattivi (con tabella dei dati), animazioni, simulazioni
-(polso, sfigmomanometro, termoregolazione, osmosi) e attività (quiz, abbinamenti, classificazioni, ordinamenti, flashcard).
+(polso, sfigmomanometro, termoregolazione, osmosi, regola del 9, scala di Braden, sarcomero, trasfusioni, meccanica respiratoria) e attività (quiz, abbinamenti, classificazioni, ordinamenti, flashcard).
 Progressi, risposte e tempo di lavoro restano salvati nel browser (localStorage).
 
 - La **pagina docente** (`docente.html`) spiega come assegnare e valutare i moduli, verifica il codice di controllo dei riepiloghi,
@@ -30,8 +30,12 @@ Nessuna installazione: è un sito statico senza dipendenze esterne.
 index.html                    Home, elenco dei 13 moduli e programma
 docente.html                  Pagina docente
 moduli/01-organizzazione.html Modulo 1
+moduli/02-tegumentario.html   Modulo 2
 moduli/03-scheletro.html      Modulo 3
+moduli/04-muscolare.html      Modulo 4
 moduli/05-cuore.html          Modulo 5
+moduli/06-sangue.html         Modulo 6
+moduli/07-respiratorio.html   Modulo 7
 moduli/02-scheletro.html, 03-cuore.html   Reindirizzamenti dai vecchi indirizzi
 css/style.css                 Stile comune
 js/common.js                  Quiz, attività, mappe cliccabili e grafici (window.Anatomia)

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modulo 6 – Sangue, sistema linfatico e immunitario</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .lab { font-size: 12px; font-weight: 700; fill: #3b4252; pointer-events: none; }
+    #provetta { width: 100%; max-width: 260px; display: block; margin: 0 auto; }
+    #striscio-svg, #linfa-svg { width: 100%; }
+    #linfa-svg { max-height: 480px; }
+    .skin { fill: #f6e0d2; stroke: #b99482; stroke-width: 2; }
+    .bags { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin: .8rem 0; }
+    .bag { border: 2px solid var(--line); border-radius: 12px; padding: .5rem; text-align: center; font-weight: 800; background: #fff; transition: all .2s; }
+    .bag.ok { border-color: var(--ok); background: var(--ok-soft); }
+    .bag.no { opacity: .35; }
+    .grp-btns { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .grp-btns button.on { background: var(--accent); color: #fff; }
+    #emo-svg { width: 100%; }
+    #emo-text { min-height: 5.5rem; }
+    .tq { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+    .tq .btn { padding: .35rem .8rem; }
+    .tq.ok { background: var(--ok-soft); } .tq.ko { background: var(--ko-soft); }
+  </style>
+</head>
+<body class="mod-6" data-module="sangue">
+  <header class="topbar">
+    <a class="brand" href="../index.html">Anatomia <span>3ª</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#moduli">Tutti i moduli</a>
+      <a href="06-sangue.html" aria-current="page">6 · Sangue e difese</a>
+      <a href="../docente.html">Docente</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">Modulo 6 · compito di circa 3 ore</div>
+    <h1>Sangue, sistema linfatico e immunitario</h1>
+    <p>Circa 5 litri di sangue trasportano ossigeno e nutrienti, chiudono le ferite e portano in giro le nostre difese. Scopri come leggere un emocromo,
+      perché i gruppi sanguigni contano e come si prevengono le infezioni nei luoghi di cura.</p>
+  </div>
+
+  <main>
+    <div id="percorso-nav">
+      <h2>Il tuo percorso</h2>
+      <div class="progress"><span></span></div>
+      <div class="pn-steps"></div>
+      <div class="pn-info"></div>
+    </div>
+
+    <section class="lesson" id="avvio" data-step="avvio" data-gate data-title="Avvio" data-min="10">
+      <h2><span class="num">▶</span>Avvio del compito<span class="step-time">≈ 10 min</span></h2>
+      <div class="box-key"><strong>Come lavorare.</strong> Segui le tappe nell'ordine: ogni lezione termina con un breve <b>controllo</b>
+        che sblocca la successiva. Puoi interrompere e riprendere: tutto viene salvato <b>su questo dispositivo e in questo browser</b>.
+        Alla fine troverai il <b>riepilogo da consegnare</b>.</div>
+      <h3>Obiettivi del modulo</h3>
+      <ul>
+        <li>descrivere la <strong>composizione del sangue</strong> e le funzioni di globuli rossi, globuli bianchi e piastrine; leggere un <strong>emocromo</strong>;</li>
+        <li>spiegare i <strong>gruppi sanguigni</strong>, la compatibilità nelle trasfusioni e le tappe dell'<strong>emostasi</strong>;</li>
+        <li>descrivere organi e funzioni del <strong>sistema linfatico</strong>;</li>
+        <li>distinguere <strong>immunità innata e acquisita</strong>, spiegare come funzionano i <strong>vaccini</strong> e applicare l'<strong>igiene delle mani</strong>.</li>
+      </ul>
+      <h3>Chi sei?</h3>
+      <div id="studente"></div>
+      <h3>Test d'ingresso</h3>
+      <p>Cinque domande per capire da dove parti. Non conta per il voto.</p>
+      <div id="entry-test"></div>
+    </section>
+
+    <!-- ========== LEZIONE 1 ========== -->
+    <section class="lesson" id="lezione-1" data-step="l1" data-lesson="1" data-gate data-title="Lezione 1 · Il sangue" data-min="30">
+      <h2><span class="num">1</span>Il sangue: composizione e funzioni<span class="step-time">≈ 30 min</span></h2>
+      <p>Il <strong>sangue</strong> è un tessuto connettivo fluido. Un adulto ne ha circa <b>5 litri</b> (il 7-8% del peso corporeo). Svolge molte funzioni:
+        <b>trasporta</b> ossigeno, anidride carbonica, nutrienti, ormoni e scorie; <b>difende</b> dalle infezioni; <b>ferma le emorragie</b> (coagulazione);
+        distribuisce il <b>calore</b> e mantiene costante il <b>pH</b> e la quantità d'acqua nei tessuti.</p>
+      <div class="grid-2">
+        <figure>
+          <svg id="provetta" viewBox="0 0 220 290" aria-label="Provetta di sangue prima e dopo la centrifugazione">
+            <path d="M70,14 H130 V240 Q130,272 100,272 Q70,272 70,240Z" fill="#fff" stroke="#5a6478" stroke-width="3"/>
+            <rect id="pv-plasma" x="73" y="50" width="54" height="0" fill="#f4d35e"/>
+            <rect id="pv-buffy" x="73" y="50" width="54" height="0" fill="#fbfbf6"/>
+            <path id="pv-red" d="M73,50 H127 V240 Q127,269 100,269 Q73,269 73,240Z" fill="#b3202e"/>
+            <rect x="66" y="8" width="68" height="12" rx="4" fill="#5a6478"/>
+            <g id="pv-labels" opacity="0" style="transition:opacity .6s">
+              <path d="M134,100 H150 M134,158 H150 M134,210 H150" stroke="#5a6478"/>
+              <text class="lab" x="154" y="96">Plasma</text><text class="lab" x="154" y="110">55%</text>
+              <text class="lab" x="154" y="162">GB e piastrine</text>
+              <text class="lab" x="154" y="206">Globuli</text><text class="lab" x="154" y="220">rossi 45%</text>
+            </g>
+          </svg>
+          <div class="btn-row" style="justify-content:center"><button class="btn" type="button" id="centrifuga">🌀 Centrifuga</button></div>
+        </figure>
+        <div>
+          <p>Se si centrifuga una provetta di sangue (con un anticoagulante), le parti si separano in base al peso:</p>
+          <ul>
+            <li>in alto il <strong>plasma</strong> (circa 55%): liquido giallo paglierino fatto per il 90% d'acqua, con proteine (albumina, anticorpi, fibrinogeno), sali, glucosio, grassi, ormoni e scorie;</li>
+            <li>in mezzo un sottile strato bianco di <strong>globuli bianchi e piastrine</strong>;</li>
+            <li>in basso i <strong>globuli rossi</strong> (circa 45%). La percentuale di globuli rossi si chiama <b>ematocrito</b>.</li>
+          </ul>
+          <div id="chart-comp"></div>
+        </div>
+      </div>
+
+      <h3>Gli elementi figurati al microscopio</h3>
+      <p>Tutte le cellule del sangue nascono nel <strong>midollo osseo rosso</strong> (emopoiesi). Clicca su ciascuna per scoprire com'è fatta e che cosa fa.</p>
+      <div class="grid-2">
+        <figure>
+          <svg id="striscio-svg" viewBox="0 0 420 300" role="group" aria-label="Striscio di sangue al microscopio: clicca sulle cellule">
+            <circle cx="210" cy="150" r="146" fill="#fdf3ef" stroke="#3b4252" stroke-width="4"/>
+            <g data-key="eritrociti">
+              <g fill="#e06666" stroke="#b44" stroke-width="1"><circle cx="90" cy="150" r="18"/><circle cx="180" cy="110" r="18"/><circle cx="250" cy="140" r="18"/><circle cx="200" cy="250" r="18"/><circle cx="330" cy="100" r="17"/><circle cx="360" cy="190" r="18"/><circle cx="240" cy="40" r="17"/><circle cx="100" cy="85" r="17"/><circle cx="170" cy="180" r="18"/></g>
+              <g fill="#f4b0b0"><circle cx="90" cy="150" r="8"/><circle cx="180" cy="110" r="8"/><circle cx="250" cy="140" r="8"/><circle cx="200" cy="250" r="8"/><circle cx="330" cy="100" r="7"/><circle cx="360" cy="190" r="8"/><circle cx="240" cy="40" r="7"/><circle cx="100" cy="85" r="7"/><circle cx="170" cy="180" r="8"/></g>
+            </g>
+            <g data-key="neutrofilo"><circle cx="120" cy="200" r="24" fill="#efe3f2" stroke="#9b7fb0"/><g fill="#6a3d9a"><circle cx="110" cy="194" r="7"/><circle cx="122" cy="206" r="7"/><circle cx="133" cy="194" r="7"/></g></g>
+            <g data-key="linfocita"><circle cx="290" cy="200" r="18" fill="#dfe9f7" stroke="#8aa0c8"/><circle cx="291" cy="200" r="14" fill="#3b2a8a"/></g>
+            <g data-key="monocita"><circle cx="172" cy="60" r="27" fill="#ece4f3" stroke="#9b7fb0"/><path d="M156,50 Q172,40 188,50 Q192,66 180,72 Q172,62 162,72 Q150,62 156,50Z" fill="#5b3a8e"/></g>
+            <g data-key="eosinofilo"><circle cx="235" cy="205" r="21" fill="#fbe2d6" stroke="#d08a6a"/><g fill="#e4572e"><circle cx="226" cy="198" r="2.5"/><circle cx="244" cy="196" r="2.5"/><circle cx="238" cy="214" r="2.5"/><circle cx="224" cy="214" r="2.5"/><circle cx="249" cy="208" r="2.5"/><circle cx="232" cy="190" r="2.5"/></g><g fill="#6a3d9a"><circle cx="229" cy="205" r="6"/><circle cx="242" cy="205" r="6"/></g></g>
+            <g data-key="basofilo"><circle cx="300" cy="140" r="17" fill="#e7e3f3" stroke="#8a7fb0"/><g fill="#2b1a5a"><circle cx="294" cy="134" r="3"/><circle cx="304" cy="132" r="3"/><circle cx="300" cy="144" r="3"/><circle cx="292" cy="146" r="3"/><circle cx="309" cy="145" r="3"/><circle cx="301" cy="152" r="3"/></g></g>
+            <g data-key="piastrine" fill="#7e57c2"><ellipse cx="140" cy="140" rx="4" ry="3"/><ellipse cx="150" cy="148" rx="3" ry="2.5"/><ellipse cx="146" cy="134" rx="3.5" ry="2.5"/><ellipse cx="330" cy="200" rx="4" ry="3"/><ellipse cx="200" cy="200" rx="3.5" ry="3"/><ellipse cx="208" cy="205" rx="3" ry="2.5"/><ellipse cx="280" cy="250" rx="4" ry="3"/></g>
+          </svg>
+          <figcaption>Striscio di sangue colorato (schema). Le cellule non sono in proporzione reale: i globuli rossi sono molto più numerosi.</figcaption>
+        </figure>
+        <div>
+          <div class="info-panel" id="striscio-info"><p class="hint">👆 Clicca su una cellula.</p></div>
+          <div id="chart-formula"></div>
+        </div>
+      </div>
+
+      <h3>Leggere un emocromo</h3>
+      <p>L'<strong>emocromo</strong> è l'esame del sangue più comune. Ecco i valori di riferimento indicativi per un adulto (possono variare leggermente tra laboratori):</p>
+      <table class="plan">
+        <tr><th>Parametro</th><th>Valori di riferimento</th><th>Se è basso</th><th>Se è alto</th></tr>
+        <tr><td><b>Globuli rossi (GR)</b></td><td>4,5-5,9 milioni/µL (uomo); 4,0-5,2 milioni/µL (donna)</td><td rowspan="2"><b>Anemia</b>: pallore, stanchezza, affanno, tachicardia</td><td rowspan="2">Poliglobulia (es. chi vive in alta quota o fuma)</td></tr>
+        <tr><td><b>Emoglobina (Hb)</b></td><td>13-17 g/dL (uomo); 12-16 g/dL (donna)</td></tr>
+        <tr><td><b>Ematocrito (Ht)</b></td><td>40-50% (uomo); 36-46% (donna)</td><td>Anemia, eccesso di liquidi</td><td>Disidratazione</td></tr>
+        <tr><td><b>Globuli bianchi (GB)</b></td><td>4.000-10.000/µL</td><td><b>Leucopenia</b>: più rischio di infezioni</td><td><b>Leucocitosi</b>: spesso un'infezione in corso</td></tr>
+        <tr><td><b>Piastrine (PLT)</b></td><td>150.000-400.000/µL</td><td><b>Piastrinopenia</b>: lividi e sanguinamenti</td><td>Piastrinosi: più rischio di trombi</td></tr>
+      </table>
+      <p>I <strong>globuli rossi</strong> (eritrociti) sono dischi biconcavi senza nucleo, pieni di <b>emoglobina</b>, una proteina che contiene <b>ferro</b> e lega l'ossigeno.
+        Vivono circa <b>120 giorni</b>, poi vengono distrutti in milza e fegato; il ferro viene riutilizzato e il resto diventa <b>bilirubina</b>.
+        La causa più comune di anemia è la <b>carenza di ferro</b> (alimentazione povera, perdite di sangue).</p>
+      <div class="checkpoint" data-lesson="1"></div>
+    </section>
+
+    <!-- ========== LEZIONE 2 ========== -->
+    <section class="lesson" id="lezione-2" data-step="l2" data-lesson="2" data-gate data-title="Lezione 2 · Gruppi e coagulazione" data-min="35">
+      <h2><span class="num">2</span>Gruppi sanguigni, trasfusioni e coagulazione<span class="step-time">≈ 35 min</span></h2>
+      <h3>Il sistema AB0 e il fattore Rh</h3>
+      <p>Sulla membrana dei globuli rossi ci sono delle molecole, gli <strong>antigeni</strong>, che variano da persona a persona. Nel sistema <b>AB0</b> gli antigeni sono A e B;
+        nel plasma ci sono <strong>anticorpi</strong> contro gli antigeni che la persona <b>non</b> possiede. Se si trasfonde sangue con un antigene «estraneo», gli anticorpi del
+        ricevente fanno <b>agglutinare</b> (ammassare) e distruggere i globuli rossi del donatore: una reazione grave, anche mortale.</p>
+      <table class="plan">
+        <tr><th>Gruppo</th><th>Antigeni sui globuli rossi</th><th>Anticorpi nel plasma</th><th>Diffusione in Italia (circa)</th></tr>
+        <tr><td><b>0</b></td><td>nessuno</td><td>anti-A e anti-B</td><td>45%</td></tr>
+        <tr><td><b>A</b></td><td>A</td><td>anti-B</td><td>40%</td></tr>
+        <tr><td><b>B</b></td><td>B</td><td>anti-A</td><td>10%</td></tr>
+        <tr><td><b>AB</b></td><td>A e B</td><td>nessuno</td><td>5%</td></tr>
+      </table>
+      <p>Il <strong>fattore Rh</strong> è un altro antigene: chi lo possiede è <b>Rh positivo</b> (circa l'85% delle persone), chi non lo possiede è <b>Rh negativo</b>.
+        Una persona Rh negativa produce anticorpi anti-Rh solo dopo essere entrata in contatto con sangue Rh positivo (trasfusione o gravidanza con un feto Rh+):
+        per questo alle donne Rh negative in gravidanza si somministrano immunoglobuline di profilassi.</p>
+      <h3>Simulatore: chi può donare a chi?</h3>
+      <p>Scegli il gruppo del <b>ricevente</b>: si illuminano le sacche di sangue che può ricevere (globuli rossi).</p>
+      <div class="grp-btns" id="ric-btns" role="group" aria-label="Gruppo del ricevente"></div>
+      <div class="bags" id="bags"></div>
+      <div class="box-key" id="bags-text" aria-live="polite">Scegli un gruppo.</div>
+      <div class="box-key box-curious"><strong>Donatore e ricevente universale.</strong> Lo <b>0 negativo</b> non ha antigeni A, B ed Rh: in emergenza i suoi globuli rossi possono
+        essere dati a tutti. L'<b>AB positivo</b> può ricevere globuli rossi di tutti i gruppi. In pratica si trasfonde sempre sangue dello stesso gruppo, dopo le prove di compatibilità,
+        e l'identità del paziente va controllata con estrema attenzione al letto.</div>
+
+      <h3>L'emostasi: come si ferma un'emorragia</h3>
+      <div class="grid-2">
+        <figure><svg id="emo-svg" viewBox="0 0 360 200" aria-label="Fasi dell'emostasi"></svg></figure>
+        <div>
+          <div class="box-key" id="emo-text" aria-live="polite"></div>
+          <div class="btn-row"><button class="btn ghost" type="button" id="emo-prev">◀</button><button class="btn" type="button" id="emo-next">Avanti ▶</button></div>
+        </div>
+      </div>
+      <p>Quando un coagulo si forma dentro un vaso integro si parla di <strong>trombosi</strong>; se un pezzo del trombo si stacca e viaggia nel sangue fino a bloccare un vaso
+        lontano (ad esempio nei polmoni) si parla di <strong>embolia</strong>. L'<b>emofilia</b> è una malattia ereditaria in cui manca un fattore della coagulazione.
+        Molti anziani assumono farmaci <b>anticoagulanti</b> o antiaggreganti: per loro è importante segnalare lividi, sangue nelle urine o nelle feci, gengive che sanguinano,
+        e usare rasoio elettrico e spazzolino morbido.</p>
+      <div class="box-key"><strong>Donare il sangue</strong> è un gesto anonimo, volontario e gratuito. Si può donare dai 18 anni, pesando almeno 50 kg ed essendo in buona salute,
+        dopo un colloquio con il medico. In Italia ogni giorno servono migliaia di unità per interventi, traumi, malattie del sangue e tumori.</div>
+      <div class="checkpoint" data-lesson="2"></div>
+    </section>
+
+    <!-- ========== LEZIONE 3 ========== -->
+    <section class="lesson" id="lezione-3" data-step="l3" data-lesson="3" data-gate data-title="Lezione 3 · Sistema linfatico" data-min="30">
+      <h2><span class="num">3</span>Il sistema linfatico<span class="step-time">≈ 30 min</span></h2>
+      <p>Dai capillari sanguigni esce continuamente un po' di liquido che bagna le cellule (liquido interstiziale). La maggior parte rientra nei capillari, ma una parte
+        (circa <b>2-3 litri al giorno</b>) viene raccolta dai <strong>capillari linfatici</strong>: diventa la <strong>linfa</strong>, un liquido chiaro ricco di
+        globuli bianchi (linfociti). La linfa scorre in vasi sempre più grandi, dotati di <b>valvole</b>, attraversa i <b>linfonodi</b> e alla fine torna nel sangue
+        nelle grandi vene alla base del collo. Non c'è una pompa: la linfa avanza grazie alla contrazione dei muscoli e ai movimenti del respiro.</p>
+      <div class="grid-2">
+        <figure>
+          <svg id="linfa-svg" viewBox="-60 0 360 470" role="group" aria-label="Sistema linfatico: clicca sugli organi">
+            <g class="skin"><circle cx="150" cy="40" r="27"/><rect x="136" y="62" width="28" height="26"/><path d="M96,88 H204 L214,250 Q150,272 86,250Z"/>
+              <rect x="62" y="96" width="30" height="190" rx="14"/><rect x="208" y="96" width="30" height="190" rx="14"/>
+              <rect x="98" y="250" width="46" height="210" rx="18"/><rect x="156" y="250" width="46" height="210" rx="18"/></g>
+            <g data-key="vasi" fill="none" stroke="#2fb38f" stroke-width="2.5">
+              <path d="M77,280 C77,200 80,140 100,108 M223,280 C223,200 220,140 200,108 M121,450 C121,350 125,300 132,270 M179,450 C179,350 175,300 168,270 M132,270 Q150,262 168,270"/>
+              <path d="M140,70 C130,80 116,90 100,108 M160,70 C170,80 184,90 200,108"/>
+            </g>
+            <path data-key="dotto" d="M150,262 C150,200 154,150 150,120 C148,104 140,96 128,94" fill="none" stroke="#0b7f72" stroke-width="5"/>
+            <g data-key="linfonodi" fill="#7ad3b5" stroke="#0b7f72" stroke-width="1.5">
+              <circle cx="138" cy="74" r="4.5"/><circle cx="162" cy="74" r="4.5"/><circle cx="134" cy="84" r="4"/><circle cx="166" cy="84" r="4"/>
+              <circle cx="100" cy="112" r="5"/><circle cx="106" cy="122" r="4.5"/><circle cx="200" cy="112" r="5"/><circle cx="194" cy="122" r="4.5"/>
+              <circle cx="130" cy="268" r="5"/><circle cx="122" cy="276" r="4.5"/><circle cx="170" cy="268" r="5"/><circle cx="178" cy="276" r="4.5"/>
+              <circle cx="146" cy="215" r="4"/><circle cx="156" cy="225" r="4"/>
+            </g>
+            <g data-key="tonsille" fill="#f08bb3" stroke="#b83b6e"><ellipse cx="143" cy="57" rx="4" ry="5"/><ellipse cx="157" cy="57" rx="4" ry="5"/></g>
+            <path data-key="timo" d="M140,100 Q150,92 160,100 L158,130 Q150,138 142,130Z" fill="#f2c14e" stroke="#b88a10" stroke-width="1.5"/>
+            <ellipse data-key="milza" cx="184" cy="176" rx="13" ry="20" fill="#8e3b5f" stroke="#5c1f3b" stroke-width="1.5"/>
+            <g data-key="midollo"><rect x="113" y="290" width="16" height="110" rx="8" fill="#fbf4e6" stroke="#b8a98a" stroke-width="2"/><rect x="117" y="300" width="8" height="90" rx="4" fill="#d9534f"/></g>
+            <text class="lab" x="236" y="180">milza</text><path d="M197,178 H232" stroke="#5a6478"/>
+            <text class="lab" x="-56" y="112">linfonodi</text><text class="lab" x="-56" y="126">ascellari</text><path d="M4,116 H58" stroke="#5a6478"/>
+          </svg>
+          <figcaption>Schema semplificato: vasi linfatici in verde. Clicca su vasi, linfonodi e organi linfoidi.</figcaption>
+        </figure>
+        <div>
+          <div class="info-panel" id="linfa-info"><p class="hint">👆 Clicca su una struttura.</p></div>
+          <div class="box-key"><strong>Le tre funzioni del sistema linfatico:</strong> <b>drenare</b> i liquidi in eccesso dai tessuti e restituirli al sangue;
+            <b>assorbire i grassi</b> dall'intestino (nei capillari linfatici dei villi); <b>difendere</b> l'organismo filtrando la linfa nei linfonodi.</div>
+        </div>
+      </div>
+      <h3>Organi linfoidi</h3>
+      <div class="grid-2">
+        <div class="card"><h4>Primari: dove nascono e «studiano» i linfociti</h4>Il <b>midollo osseo rosso</b> produce tutte le cellule del sangue; qui maturano i <b>linfociti B</b>.
+          Nel <b>timo</b>, dietro lo sterno, maturano i <b>linfociti T</b>; il timo è grande nel bambino e si riduce dopo la pubertà.</div>
+        <div class="card"><h4>Secondari: dove i linfociti incontrano i microbi</h4><b>Linfonodi</b>, <b>milza</b> (filtra il sangue ed elimina i globuli rossi vecchi),
+          <b>tonsille</b> e adenoidi, tessuto linfoide delle mucose di intestino e vie respiratorie.</div>
+      </div>
+      <p>Durante un'infezione i linfonodi della zona possono ingrossarsi e diventare dolenti («ghiandole gonfie» del collo nel mal di gola): è il segno che stanno lavorando.
+        Un linfonodo ingrossato, duro e non doloroso che dura settimane va invece valutato dal medico.</p>
+      <div class="box-key"><strong>Linfedema.</strong> Se i vasi o i linfonodi sono danneggiati o rimossi (ad esempio i linfonodi ascellari dopo un intervento per tumore al seno), la linfa
+        ristagna e l'arto si gonfia. Su quel braccio non si misura la pressione, non si fanno prelievi né iniezioni, si evitano tagli, punture e indumenti stretti.</div>
+      <div class="checkpoint" data-lesson="3"></div>
+    </section>
+
+    <!-- ========== LEZIONE 4 ========== -->
+    <section class="lesson" id="lezione-4" data-step="l4" data-lesson="4" data-gate data-title="Lezione 4 · Immunità e prevenzione" data-min="35">
+      <h2><span class="num">4</span>Il sistema immunitario e la prevenzione delle infezioni<span class="step-time">≈ 35 min</span></h2>
+      <p>Il <strong>sistema immunitario</strong> riconosce ciò che è «estraneo» (batteri, virus, funghi, parassiti, cellule tumorali) e lo elimina. Lavora su più livelli.</p>
+      <div class="grid-3">
+        <div class="card"><h4>1. Barriere</h4>Pelle integra, mucose con muco e ciglia, saliva e lacrime (con lisozima), acidità dello stomaco, flora batterica «buona» di intestino e pelle.</div>
+        <div class="card"><h4>2. Immunità innata</h4>Pronta subito ma uguale per tutti i microbi: <b>fagociti</b> (neutrofili e macrofagi) che inglobano i microbi, <b>infiammazione</b> e <b>febbre</b>.</div>
+        <div class="card"><h4>3. Immunità acquisita</h4>Più lenta la prima volta ma <b>specifica</b> e con <b>memoria</b>: <b>linfociti B</b> (producono anticorpi) e <b>linfociti T</b> (coordinano e uccidono le cellule infettate).</div>
+      </div>
+      <h3>L'infiammazione</h3>
+      <p>Quando i tessuti sono danneggiati o infettati, i vasi locali si dilatano e diventano più permeabili: arrivano sangue, liquido e globuli bianchi. Ne derivano i cinque
+        segni classici: <b>rossore</b> (rubor), <b>calore</b> (calor), <b>gonfiore</b> (tumor), <b>dolore</b> (dolor) e <b>ridotta funzione</b> (functio laesa).
+        Il <b>pus</b> è fatto di globuli bianchi morti, microbi e resti di tessuto.</p>
+      <h3>La memoria immunitaria</h3>
+      <p>Al primo contatto con un microbo i linfociti B impiegano 1-2 settimane a produrre molti anticorpi (<b>risposta primaria</b>). Restano però le <b>cellule della memoria</b>:
+        al secondo contatto la risposta è <b>più rapida e molto più intensa</b> (risposta secondaria) e spesso la malattia non compare nemmeno. Su questo si basano i <strong>vaccini</strong>,
+        che fanno conoscere al sistema immunitario un microbo (o una sua parte) reso innocuo.</p>
+      <figure><div id="chart-anticorpi"></div><figcaption>Andamento indicativo della quantità di anticorpi nel sangue dopo due contatti con lo stesso antigene.</figcaption></figure>
+      <table class="plan">
+        <tr><th>Immunità</th><th>Naturale</th><th>Artificiale</th></tr>
+        <tr><td><b>Attiva</b> (il corpo produce i propri anticorpi; dura a lungo)</td><td>dopo aver superato una malattia</td><td><b>vaccino</b></td></tr>
+        <tr><td><b>Passiva</b> (si ricevono anticorpi già pronti; dura poche settimane)</td><td>anticorpi della madre attraverso placenta e latte</td><td>siero o immunoglobuline (es. antitetaniche)</td></tr>
+      </table>
+      <p>Il sistema immunitario può anche sbagliare: nelle <b>allergie</b> reagisce in modo eccessivo a sostanze innocue (pollini, alimenti, farmaci) e nei casi gravi può causare
+        uno shock anafilattico; nelle <b>malattie autoimmuni</b> attacca i tessuti dell'organismo; nelle <b>immunodeficienze</b> (es. infezione da HIV non curata, chemioterapia,
+        età molto avanzata) le difese sono ridotte.</p>
+      <h3>Prevenire le infezioni nei luoghi di cura</h3>
+      <p>Le <strong>infezioni correlate all'assistenza</strong> (ICA) sono quelle che una persona contrae in ospedale, in RSA o durante le cure. Il microbo passa da una persona
+        all'altra soprattutto attraverso le <b>mani</b> degli operatori. Per questo l'Organizzazione Mondiale della Sanità indica i <strong>5 momenti</strong> in cui lavarsi le mani:</p>
+      <ol>
+        <li><b>prima del contatto</b> con la persona assistita;</li>
+        <li><b>prima di una manovra pulita o asettica</b> (es. medicazione, cura della bocca, gestione di un catetere);</li>
+        <li><b>dopo il rischio di esposizione a liquidi biologici</b> (urine, feci, sangue, saliva…), anche se si sono usati i guanti;</li>
+        <li><b>dopo il contatto</b> con la persona assistita;</li>
+        <li><b>dopo il contatto con ciò che sta intorno</b> alla persona (letto, comodino, ausili), anche senza averla toccata.</li>
+      </ol>
+      <div class="box-key">La <b>frizione con soluzione alcolica</b> dura 20-30 secondi ed è il metodo preferito se le mani non sono visibilmente sporche; il <b>lavaggio con acqua
+        e sapone</b> dura 40-60 secondi ed è necessario se le mani sono sporche o dopo il contatto con persone con alcune infezioni intestinali. Unghie corte, senza smalto,
+        niente anelli e bracciali. I <b>guanti</b> non sostituiscono l'igiene delle mani.</div>
+      <div class="checkpoint" data-lesson="4"></div>
+    </section>
+
+    <!-- ========== LABORATORIO ========== -->
+    <section class="lesson" id="laboratorio" data-step="laboratorio" data-title="Laboratorio" data-min="35">
+      <h2><span class="num">✎</span>Laboratorio: esercitati<span class="step-time">≈ 35 min</span></h2>
+      <p>Svolgi tutte le attività: i punteggi entrano nel riepilogo. Puoi ripeterle (conta il risultato migliore).</p>
+      <div class="activity"><div class="act-title">A. Schema muto: le cellule del sangue</div><div id="act-muto"></div></div>
+      <div class="activity"><div class="act-title">B. Emocromo: abbina parametro e valore normale</div><div id="act-emocromo"></div></div>
+      <div class="activity"><div class="act-title">C. Trasfusione: compatibile o no?</div>
+        <p>Per ogni coppia decidi se il ricevente può ricevere i globuli rossi del donatore.</p>
+        <div id="act-trasf"></div><div class="btn-row"><button class="btn ghost" type="button" id="trasf-new">↻ Nuove coppie</button></div>
+        <div class="feedback" id="trasf-res" role="status"></div>
+      </div>
+      <div class="activity"><div class="act-title">D. Metti in ordine le fasi dell'emostasi</div><div id="act-emostasi"></div></div>
+      <div class="activity"><div class="act-title">E. Immunità innata o acquisita?</div><div id="act-immunita"></div></div>
+      <div class="activity"><div class="act-title">F. I 5 momenti dell'igiene delle mani: abbina ogni situazione</div><div id="act-mani"></div></div>
+      <div class="activity"><div class="act-title">G. Flashcard del glossario (facoltativo)</div><div id="act-flash"></div></div>
+    </section>
+
+    <!-- ========== CASO ========== -->
+    <section class="lesson" id="caso" data-step="caso" data-title="Caso professionale" data-min="20">
+      <h2><span class="num">★</span>Caso professionale<span class="step-time">≈ 20 min</span></h2>
+      <div class="case-card">
+        <h4>Gli esami della signora Maria</h4>
+        <p>La signora Maria, 80 anni, vive in RSA. Da qualche settimana è <b>pallida</b>, si stanca facilmente e ha il fiato corto quando cammina. Mangia poco, soprattutto
+          carne e verdure. Da ieri ha <b>febbre a 38,4 °C</b>, bruciore quando urina e urine torbide. Gli esami del sangue mostrano: emoglobina <b>9,5 g/dL</b>,
+          globuli rossi <b>3,6 milioni/µL</b>, globuli bianchi <b>14.500/µL</b> (neutrofili 82%), piastrine 250.000/µL. Nella stessa stanza dorme la signora Lucia, che ha un catetere vescicale.</p>
+      </div>
+      <p>Rispondi con frasi complete (almeno 2-3 righe per risposta). Le risposte vengono salvate automaticamente.</p>
+      <div class="open-q" data-id="c1"><span class="oq-text">1. Interpreta gli esami della signora Maria: quali valori sono fuori dalla norma e che cosa indicano?</span></div>
+      <div class="open-q" data-id="c2"><span class="oq-text">2. Spiega a che cosa servono i globuli rossi e l'emoglobina e perché la signora Maria è stanca e ha il fiato corto. Che cosa può aver causato il problema?</span></div>
+      <div class="open-q" data-id="c3"><span class="oq-text">3. Come si sta difendendo il suo organismo dall'infezione? Fai riferimento a febbre, infiammazione e globuli bianchi.</span></div>
+      <div class="open-q" data-id="c4"><span class="oq-text">4. Quali comportamenti devi adottare per non trasmettere l'infezione alla signora Lucia e agli altri ospiti? Cita i 5 momenti dell'igiene delle mani con esempi pratici.</span></div>
+    </section>
+
+    <section class="lesson" id="verifica" data-step="verifica" data-title="Verifica finale" data-min="20">
+      <h2><span class="num">✓</span>Verifica finale<span class="step-time">≈ 20 min</span></h2>
+      <div id="final-test"></div>
+    </section>
+
+    <section class="lesson" id="consegna" data-step="consegna" data-title="Consegna" data-min="5">
+      <h2><span class="num">✉</span>Consegna all'insegnante<span class="step-time">≈ 5 min</span></h2>
+      <p>Controlla il riepilogo, poi <b>copialo</b> e incollalo nella consegna del compito, oppure salvalo in PDF.</p>
+      <div id="consegna-box"></div>
+    </section>
+
+    <section class="lesson" id="glossario">
+      <h2>Glossario</h2>
+      <dl class="glossary">
+        <dt>Plasma</dt><dd>Parte liquida del sangue, fatta per il 90% d'acqua.</dd>
+        <dt>Ematocrito</dt><dd>Percentuale del volume del sangue occupata dai globuli rossi.</dd>
+        <dt>Emoglobina</dt><dd>Proteina con ferro dei globuli rossi che trasporta l'ossigeno.</dd>
+        <dt>Anemia</dt><dd>Riduzione dell'emoglobina o dei globuli rossi nel sangue.</dd>
+        <dt>Leucocitosi</dt><dd>Aumento dei globuli bianchi, spesso per un'infezione.</dd>
+        <dt>Piastrine</dt><dd>Frammenti di cellule che formano il tappo piastrinico nell'emostasi.</dd>
+        <dt>Emopoiesi</dt><dd>Produzione delle cellule del sangue nel midollo osseo rosso.</dd>
+        <dt>Antigene</dt><dd>Molecola che il sistema immunitario riconosce e contro cui può produrre anticorpi.</dd>
+        <dt>Anticorpo</dt><dd>Proteina prodotta dai linfociti B che si lega a un antigene specifico.</dd>
+        <dt>Emostasi</dt><dd>Insieme dei meccanismi che arrestano un'emorragia.</dd>
+        <dt>Trombosi</dt><dd>Formazione di un coagulo all'interno di un vaso integro.</dd>
+        <dt>Linfa</dt><dd>Liquido chiaro raccolto dai tessuti, che scorre nei vasi linfatici.</dd>
+        <dt>Linfonodo</dt><dd>Piccolo organo a fagiolo che filtra la linfa e contiene linfociti.</dd>
+        <dt>Fagocitosi</dt><dd>Processo con cui una cellula ingloba e distrugge un microbo.</dd>
+        <dt>Vaccino</dt><dd>Preparato che stimola l'immunità attiva senza causare la malattia.</dd>
+        <dt>ICA</dt><dd>Infezioni correlate all'assistenza, contratte durante le cure.</dd>
+      </dl>
+      <div class="pager"><a href="05-cuore.html">◀ Modulo 5</a><a href="07-respiratorio.html">Modulo 7 ▶</a></div>
+    </section>
+  </main>
+
+  <footer>Corso di Anatomia · classe 3ª · Modulo 6</footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/percorso.js"></script>
+  <script>
+  (function () {
+    const A = Anatomia;
+    const $ = (s) => document.querySelector(s);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- Provetta ---------- */
+    let spun = false;
+    $("#centrifuga").onclick = () => {
+      if (spun) return; spun = true;
+      const btn = $("#centrifuga"); btn.disabled = true;
+      const top = 50, bottom = 269, plasmaH = 105, buffy = 4;
+      let t = 0;
+      const step = () => {
+        t = reduced ? 1 : Math.min(1, t + 0.02);
+        const ph = plasmaH * t, by = top + ph;
+        $("#pv-plasma").setAttribute("height", ph);
+        $("#pv-buffy").setAttribute("y", by); $("#pv-buffy").setAttribute("height", buffy * t);
+        const ry = by + buffy * t;
+        $("#pv-red").setAttribute("d", `M73,${ry} H127 V240 Q127,${bottom} 100,${bottom} Q73,${bottom} 73,240Z`);
+        if (t < 1) requestAnimationFrame(step); else { $("#pv-labels").setAttribute("opacity", 1); btn.textContent = "✔ Centrifugata"; }
+      };
+      step();
+    };
+    A.stackChart("#chart-comp", [
+      { label: "Plasma", value: 55, color: "--series-4" }, { label: "Globuli bianchi e piastrine", value: 1, color: "--series-5" }, { label: "Globuli rossi", value: 44, color: "--series-2" },
+    ], { title: "Composizione del sangue in volume" });
+
+    /* ---------- Striscio ---------- */
+    A.infoMap("#striscio-svg", "#striscio-info", {
+      eritrociti: { title: "Globuli rossi (eritrociti)", text: "Dischi biconcavi <b>senza nucleo</b>, pieni di emoglobina: trasportano <b>ossigeno</b> e parte dell'anidride carbonica. Sono circa 5 milioni per microlitro e vivono 120 giorni." },
+      neutrofilo: { title: "Neutrofilo", text: "Il globulo bianco più numeroso (circa 60%), nucleo a più lobi. Arriva per primo nelle infezioni batteriche e <b>fagocita</b> i batteri. Aumenta nelle infezioni." },
+      linfocita: { title: "Linfocita", text: "Nucleo grande e rotondo. I <b>linfociti B</b> producono anticorpi, i <b>linfociti T</b> coordinano la risposta e uccidono le cellule infettate. Sono la base dell'immunità acquisita." },
+      monocita: { title: "Monocita", text: "Il globulo bianco più grande, nucleo a fagiolo. Passa nei tessuti e diventa <b>macrofago</b>, un grande «spazzino» che fagocita microbi e cellule morte." },
+      eosinofilo: { title: "Eosinofilo", text: "Granuli rosso-arancio. Combatte i <b>parassiti</b> e partecipa alle <b>allergie</b>." },
+      basofilo: { title: "Basofilo", text: "Il più raro, granuli scuri. Libera <b>istamina</b>, che dilata i vasi: ha un ruolo nell'infiammazione e nelle allergie." },
+      piastrine: { title: "Piastrine (trombociti)", text: "Piccoli frammenti di una grande cellula del midollo. Si attaccano alle ferite dei vasi e formano il <b>tappo piastrinico</b>; avviano la coagulazione. Vivono circa 10 giorni." },
+    });
+    A.barChart("#chart-formula", [
+      { label: "Neutrofili", value: 60 }, { label: "Linfociti", value: 30 }, { label: "Monociti", value: 6 }, { label: "Eosinofili", value: 3 }, { label: "Basofili", value: 1 },
+    ], { max: 80, unit: "%", yLabel: "% dei globuli bianchi", xName: "Tipo", title: "Formula leucocitaria (valori medi indicativi)", height: 240 });
+
+    /* ---------- Gruppi sanguigni ---------- */
+    const GR = ["0-", "0+", "A-", "A+", "B-", "B+", "AB-", "AB+"];
+    const ant = (g) => ({ A: g.includes("A"), B: g.includes("B"), Rh: g.endsWith("+") });
+    const compat = (don, ric) => { const d = ant(don), r = ant(ric); return (!d.A || r.A) && (!d.B || r.B) && (!d.Rh || r.Rh); };
+    const label = (g) => g.replace("-", " neg.").replace("+", " pos.");
+    $("#bags").innerHTML = GR.map((g) => `<div class="bag" data-g="${g}">🩸<br>${label(g)}</div>`).join("");
+    $("#ric-btns").innerHTML = GR.map((g) => `<button class="btn ghost" type="button" data-g="${g}">${label(g)}</button>`).join("");
+    document.querySelectorAll("#ric-btns button").forEach((b) => (b.onclick = () => {
+      const r = b.dataset.g;
+      document.querySelectorAll("#ric-btns button").forEach((x) => x.classList.toggle("on", x === b));
+      const ok = GR.filter((d) => compat(d, r));
+      document.querySelectorAll(".bag").forEach((bag) => { const c = compat(bag.dataset.g, r); bag.classList.toggle("ok", c); bag.classList.toggle("no", !c); });
+      const a = ant(r);
+      $("#bags-text").innerHTML = `Ricevente <b>${label(r)}</b>: ha nel plasma ${a.A && a.B ? "nessun anticorpo anti-A o anti-B" : a.A ? "anticorpi <b>anti-B</b>" : a.B ? "anticorpi <b>anti-A</b>" : "anticorpi <b>anti-A e anti-B</b>"}` +
+        `${a.Rh ? "" : " e, essendo Rh negativo, non deve ricevere globuli rossi Rh positivi"}. Può ricevere da: <b>${ok.map(label).join(", ")}</b> (${ok.length} gruppi su 8).`;
+    }));
+
+    /* ---------- Emostasi ---------- */
+    const wall = (gap, narrow) => {
+      const t = 70 + narrow, b = 150 - narrow;
+      return `<rect x="0" y="${t - 14}" width="360" height="14" fill="#e59a8c"/><rect x="0" y="${b}" width="360" height="14" fill="#e59a8c"/><rect x="0" y="${t}" width="360" height="${b - t}" fill="#fbe9e6"/>` +
+        (gap ? `<rect x="160" y="${t - 14}" width="40" height="14" fill="#fff"/>` : "");
+    };
+    const rbc = (pts) => pts.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="9" ry="6" fill="#d23c3c"/>`).join("");
+    const plt = (pts) => pts.map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="5" ry="3.5" fill="#7e57c2"/>`).join("");
+    const emo = [
+      { t: "<b>La ferita.</b> La parete del vaso si rompe e il sangue esce. Il tessuto lesionato espone le fibre di collagene della parete.",
+        d: wall(true, 0) + rbc([[60, 100], [110, 125], [250, 95], [300, 120], [180, 40], [175, 18], [200, 28]]) + `<text class="lab" x="180" y="190" text-anchor="middle">vaso lesionato</text>` },
+      { t: "<b>1. Vasocostrizione.</b> Il vaso si contrae subito e si restringe: esce meno sangue.",
+        d: wall(true, 16) + rbc([[60, 110], [110, 100], [250, 108], [300, 112], [180, 40]]) + `<text class="lab" x="180" y="190" text-anchor="middle">il vaso si restringe</text>` },
+      { t: "<b>2. Tappo piastrinico.</b> Le <b>piastrine</b> aderiscono al collagene esposto, si attivano, cambiano forma e si attaccano le une alle altre: il buco si chiude provvisoriamente.",
+        d: wall(true, 16) + plt([[166, 60], [176, 62], [186, 60], [196, 63], [170, 72], [182, 74], [194, 72], [180, 52], [190, 54], [172, 52]]) + rbc([[60, 110], [250, 108]]) + `<text class="lab" x="180" y="190" text-anchor="middle">tappo di piastrine</text>` },
+      { t: "<b>3. Coagulazione.</b> Una catena di reazioni (fattori della coagulazione, calcio, vitamina K) trasforma il <b>fibrinogeno</b> del plasma in filamenti di <b>fibrina</b>, che formano una rete: intrappola piastrine e globuli rossi e diventa un <b>coagulo</b> stabile.",
+        d: wall(true, 10) + plt([[166, 62], [180, 64], [194, 62], [172, 74], [188, 74]]) + rbc([[170, 52], [190, 50], [180, 70]]) +
+          `<path d="M150,46 L210,80 M150,80 L210,46 M156,58 H206 M162,44 L176,84 M196,44 L184,84" stroke="#e6b800" stroke-width="2.5"/>` + `<text class="lab" x="180" y="190" text-anchor="middle">rete di fibrina</text>` },
+      { t: "<b>4. Riparazione.</b> Il coagulo si ritira e i margini si avvicinano; la parete viene riparata. Infine il coagulo viene sciolto (<b>fibrinolisi</b>). Negli anziani e in chi prende anticoagulanti tutto è più lento.",
+        d: wall(false, 0) + `<rect x="160" y="56" width="40" height="14" fill="#f0b4a8"/>` + rbc([[60, 100], [110, 125], [250, 95], [300, 120]]) + `<text class="lab" x="180" y="190" text-anchor="middle">parete riparata</text>` },
+    ];
+    let ei = 0;
+    const showEmo = () => { $("#emo-svg").innerHTML = emo[ei].d; $("#emo-text").innerHTML = emo[ei].t; $("#emo-prev").disabled = ei === 0; $("#emo-next").textContent = ei === emo.length - 1 ? "Ricomincia ↺" : "Avanti ▶"; };
+    $("#emo-next").onclick = () => { ei = ei === emo.length - 1 ? 0 : ei + 1; showEmo(); };
+    $("#emo-prev").onclick = () => { if (ei > 0) ei--; showEmo(); };
+    showEmo();
+
+    /* ---------- Linfatico ---------- */
+    A.infoMap("#linfa-svg", "#linfa-info", {
+      vasi: { title: "Vasi linfatici", text: "Partono come capillari a fondo cieco nei tessuti e confluiscono in vasi più grandi, con <b>valvole</b> che impediscono il ritorno della linfa." },
+      dotto: { title: "Dotto toracico", text: "Il vaso linfatico più grande: raccoglie la linfa di gran parte del corpo e la versa nella <b>vena succlavia sinistra</b>, alla base del collo." },
+      linfonodi: { title: "Linfonodi", text: "Piccoli organi a forma di fagiolo, raggruppati soprattutto nel <b>collo</b>, nelle <b>ascelle</b>, nell'<b>inguine</b> e nell'addome. Filtrano la linfa: i linfociti al loro interno riconoscono i microbi." },
+      tonsille: { title: "Tonsille", text: "Tessuto linfoide all'ingresso della gola: controllano ciò che entra con aria e cibo." },
+      timo: { title: "Timo", text: "Dietro lo sterno, sopra il cuore. Qui maturano i <b>linfociti T</b>. È grande nel bambino e si riduce dopo la pubertà." },
+      milza: { title: "Milza", text: "A sinistra, nell'addome superiore, protetta dalle coste. <b>Filtra il sangue</b>: elimina globuli rossi vecchi e microbi; contiene molti linfociti. Si può vivere senza, ma con più rischio di alcune infezioni." },
+      midollo: { title: "Midollo osseo rosso", text: "Dentro le ossa piatte e alle estremità delle ossa lunghe: produce <b>tutte</b> le cellule del sangue. Qui maturano i linfociti B." },
+    });
+
+    /* ---------- Anticorpi ---------- */
+    A.lineChart("#chart-anticorpi", [
+      { x: 0, y: 0 }, { x: 5, y: 2 }, { x: 10, y: 10 }, { x: 14, y: 18 }, { x: 20, y: 12 }, { x: 28, y: 6 }, { x: 30, y: 6 },
+      { x: 33, y: 40 }, { x: 37, y: 95 }, { x: 45, y: 88 }, { x: 52, y: 75 }, { x: 60, y: 66 },
+    ], { max: 100, xName: "Giorni", yName: "Anticorpi", unit: "(unità arbitrarie)", xLabel: "giorni", yLabel: "anticorpi nel sangue",
+         annotate: [{ x: 5, text: "1° contatto" }, { x: 30, text: "2° contatto" }], bands: [{ from: 30, to: 60, label: "risposta secondaria" }], title: "Risposta primaria e secondaria" });
+
+    /* ---------- Laboratorio ---------- */
+    Percorso.muteDiagram("#act-muto", "#striscio-svg", [
+      { name: "Globulo rosso", x: 90, y: 150, lx: 30, ly: 150 }, { name: "Neutrofilo", x: 120, y: 200, lx: 60, ly: 250 },
+      { name: "Linfocita", x: 290, y: 200, lx: 380, ly: 240 }, { name: "Monocita", x: 172, y: 60, lx: 120, ly: 20 },
+      { name: "Eosinofilo", x: 235, y: 205, lx: 230, ly: 285 }, { name: "Basofilo", x: 300, y: 140, lx: 395, ly: 140 },
+      { name: "Piastrine", x: 145, y: 140, lx: 60, ly: 100 },
+    ], "muto-sangue");
+    A.match("#act-emocromo", [
+      { term: "Globuli bianchi", def: "4.000-10.000 per microlitro" }, { term: "Piastrine", def: "150.000-400.000 per microlitro" },
+      { term: "Emoglobina (donna)", def: "12-16 g/dL" }, { term: "Globuli rossi (uomo)", def: "4,5-5,9 milioni per microlitro" },
+      { term: "Ematocrito (uomo)", def: "40-50%" }, { term: "Neutrofili", def: "Circa il 60% dei globuli bianchi" },
+    ], "match-emocromo");
+
+    const tBox = $("#act-trasf");
+    function newPairs() {
+      tBox.innerHTML = ""; $("#trasf-res").textContent = ""; $("#trasf-res").className = "feedback";
+      const pairs = []; let nOk = 0;
+      while (pairs.length < 6) {
+        const d = GR[Math.floor(Math.random() * 8)], r = GR[Math.floor(Math.random() * 8)];
+        const c = compat(d, r);
+        if ((c && nOk >= 3) || (!c && pairs.length - nOk >= 3) || pairs.some((p) => p[0] === d && p[1] === r)) continue;
+        if (c) nOk++; pairs.push([d, r]);
+      }
+      let done = 0, score = 0;
+      pairs.forEach(([d, r]) => {
+        const row = A.el("div", { class: "tq" }, A.el("span", { html: `Donatore <b>${label(d)}</b> → ricevente <b>${label(r)}</b>` }));
+        const fb = A.el("span", { class: "hint" });
+        ["Compatibile", "Non compatibile"].forEach((t, i) => {
+          const b = A.el("button", { class: "btn ghost", type: "button" }, t);
+          b.onclick = () => {
+            if (row.dataset.done) return; row.dataset.done = 1;
+            const ok = (i === 0) === compat(d, r); row.classList.add(ok ? "ok" : "ko");
+            fb.textContent = ok ? "✔" : "✘ " + (compat(d, r) ? "era compatibile" : "non era compatibile");
+            done++; if (ok) score++;
+            if (done === pairs.length) { $("#trasf-res").className = "feedback " + (score >= 5 ? "ok" : "ko"); $("#trasf-res").textContent = `Risultato: ${score}/${pairs.length}.`; A.Progress.save("sangue", "trasfusione", score, pairs.length); }
+          };
+          row.append(b);
+        });
+        row.append(fb); tBox.append(row);
+      });
+    }
+    $("#trasf-new").onclick = newPairs; newPairs();
+
+    A.order("#act-emostasi", ["Lesione della parete del vaso", "Vasocostrizione", "Formazione del tappo piastrinico", "Trasformazione del fibrinogeno in fibrina", "Formazione del coagulo stabile", "Riparazione della parete e fibrinolisi"], "order-emostasi");
+    A.sort("#act-immunita", [
+      { text: "Fagocitosi da parte dei neutrofili", cat: "Innata" }, { text: "Febbre", cat: "Innata" }, { text: "Infiammazione", cat: "Innata" }, { text: "Pronta subito, uguale per tutti i microbi", cat: "Innata" }, { text: "Acidità dello stomaco", cat: "Innata" },
+      { text: "Produzione di anticorpi", cat: "Acquisita" }, { text: "Cellule della memoria", cat: "Acquisita" }, { text: "Linfociti T citotossici", cat: "Acquisita" }, { text: "Protezione data da un vaccino", cat: "Acquisita" }, { text: "Specifica per un solo antigene", cat: "Acquisita" },
+    ], ["Innata", "Acquisita"], "sort-immunita");
+    A.match("#act-mani", [
+      { term: "1 · Prima del contatto", def: "Stai per aiutare la signora Lucia a vestirsi" },
+      { term: "2 · Prima di una manovra asettica", def: "Stai per fare la cura della bocca a un ospite" },
+      { term: "3 · Dopo liquidi biologici", def: "Hai appena svuotato la sacca delle urine (con i guanti)" },
+      { term: "4 · Dopo il contatto", def: "Hai appena misurato la pressione al signor Giulio" },
+      { term: "5 · Dopo l'ambiente", def: "Hai riordinato il comodino di un ospite senza toccarlo" },
+    ], "match-mani");
+    Percorso.flashcards("#act-flash");
+
+    /* ---------- Percorso ---------- */
+    Percorso.init({
+      id: "sangue", numero: 6, titolo: "Sangue, sistema linfatico e immunitario",
+      lab: ["muto-sangue", "match-emocromo", "trasfusione", "order-emostasi", "sort-immunita", "match-mani"],
+      activities: {
+        "map-striscio-svg": "Esplorazione delle cellule del sangue", "map-linfa-svg": "Esplorazione del sistema linfatico", "muto-sangue": "Schema muto: cellule del sangue",
+        "match-emocromo": "Valori dell'emocromo", "trasfusione": "Compatibilità trasfusionale", "order-emostasi": "Fasi dell'emostasi", "sort-immunita": "Immunità innata e acquisita",
+        "match-mani": "I 5 momenti dell'igiene delle mani", "flashcard": "Flashcard (facoltative)",
+      },
+      bank: [
+        { l: 1, q: "Quanto sangue ha circa un adulto?", options: ["1 litro", "5 litri", "12 litri", "20 litri"], correct: 1, explain: "Circa il 7-8% del peso corporeo." },
+        { l: 1, q: "Il plasma rappresenta circa…", options: ["il 10% del sangue", "il 55% del sangue", "il 90% del sangue", "il 25% del sangue"], correct: 1, explain: "Il resto sono soprattutto globuli rossi." },
+        { l: 1, q: "L'ematocrito è…", options: ["la quantità di plasma", "la percentuale di globuli rossi nel sangue", "il numero di piastrine", "la velocità del sangue"], correct: 1, explain: "Circa 40-50% nell'uomo." },
+        { l: 1, q: "Dove si formano le cellule del sangue?", options: ["Nel fegato", "Nel midollo osseo rosso", "Nel cuore", "Nei reni"], correct: 1, explain: "È l'emopoiesi." },
+        { l: 1, q: "I globuli rossi maturi…", options: ["hanno un grande nucleo", "non hanno nucleo", "hanno tre nuclei", "sono cellule muscolari"], correct: 1, explain: "Così c'è più spazio per l'emoglobina." },
+        { l: 1, q: "Quale metallo contiene l'emoglobina?", options: ["Calcio", "Ferro", "Rame", "Zinco"], correct: 1, explain: "Lega l'ossigeno." },
+        { l: 1, q: "Quanto vive un globulo rosso?", options: ["Circa 120 giorni", "Circa 1 giorno", "Circa 10 anni", "Tutta la vita"], correct: 0, explain: "Poi viene distrutto da milza e fegato." },
+        { l: 1, q: "Il globulo bianco più numeroso è…", options: ["il linfocita", "il neutrofilo", "il basofilo", "il monocita"], correct: 1, explain: "Circa il 60%." },
+        { l: 1, q: "Globuli bianchi a 14.000/µL indicano probabilmente…", options: ["un'anemia", "un'infezione in corso", "un valore normale", "una carenza di ferro"], correct: 1, explain: "È una leucocitosi." },
+        { l: 1, q: "L'anemia si manifesta con…", options: ["pelle arrossata e sete", "pallore, stanchezza e affanno", "febbre alta", "prurito"], correct: 1, explain: "Arriva meno ossigeno ai tessuti." },
+        { l: 2, q: "Una persona di gruppo A ha nel plasma…", options: ["anticorpi anti-A", "anticorpi anti-B", "nessun anticorpo", "anticorpi anti-A e anti-B"], correct: 1, explain: "Ha anticorpi contro l'antigene che non possiede." },
+        { l: 2, q: "Il donatore universale di globuli rossi è…", options: ["AB positivo", "0 negativo", "A positivo", "B negativo"], correct: 1, explain: "Non ha antigeni A, B ed Rh." },
+        { l: 2, q: "Il ricevente universale è…", options: ["0 negativo", "AB positivo", "A negativo", "B positivo"], correct: 1, explain: "Non ha anticorpi anti-A e anti-B ed è Rh+." },
+        { l: 2, q: "Un ricevente B negativo può ricevere globuli rossi…", options: ["AB positivo", "0 negativo", "A negativo", "B positivo"], correct: 1, explain: "Solo da 0− e B−." },
+        { l: 2, q: "Che cosa succede in una trasfusione incompatibile?", options: ["Nulla", "I globuli rossi del donatore agglutinano e vengono distrutti", "Il sangue diventa più ossigenato", "Aumentano le piastrine"], correct: 1, explain: "È una reazione grave." },
+        { l: 2, q: "Qual è la prima fase dell'emostasi?", options: ["Fibrinolisi", "Vasocostrizione", "Coagulazione", "Riparazione"], correct: 1, explain: "Il vaso si restringe subito." },
+        { l: 2, q: "Quale proteina del plasma diventa fibrina?", options: ["Albumina", "Fibrinogeno", "Emoglobina", "Insulina"], correct: 1, explain: "La fibrina forma la rete del coagulo." },
+        { l: 2, q: "Il tappo piastrinico è formato da…", options: ["globuli rossi", "piastrine", "linfociti", "fibrina soltanto"], correct: 1, explain: "Le piastrine aderiscono al collagene esposto." },
+        { l: 2, q: "Una trombosi è…", options: ["un coagulo dentro un vaso integro", "un'emorragia", "un'infezione del sangue", "una carenza di piastrine"], correct: 0, explain: "Se si stacca diventa un embolo." },
+        { l: 2, q: "A una persona che assume anticoagulanti conviene…", options: ["usare il rasoio a lama", "usare rasoio elettrico e spazzolino morbido", "evitare di bere", "fare sport di contatto"], correct: 1, explain: "Per ridurre il rischio di sanguinamenti." },
+        { l: 3, q: "La linfa deriva…", options: ["dal liquido che bagna i tessuti", "dalla bile", "dalla saliva", "dall'urina"], correct: 0, explain: "Il liquido interstiziale raccolto dai capillari linfatici." },
+        { l: 3, q: "Che cosa fa avanzare la linfa?", options: ["Il cuore", "La contrazione dei muscoli e il respiro", "La gravità soltanto", "Il fegato"], correct: 1, explain: "Non c'è una pompa; le valvole impediscono il ritorno." },
+        { l: 3, q: "Dove si riversa la linfa del dotto toracico?", options: ["Nell'aorta", "Nella vena succlavia sinistra", "Nel cuore destro", "Nell'intestino"], correct: 1, explain: "Torna così nel sangue." },
+        { l: 3, q: "I linfonodi servono a…", options: ["produrre bile", "filtrare la linfa e attivare le difese", "pompare il sangue", "produrre ormoni"], correct: 1, explain: "Contengono molti linfociti." },
+        { l: 3, q: "In quale organo maturano i linfociti T?", options: ["Milza", "Timo", "Fegato", "Tonsille"], correct: 1, explain: "T come timo." },
+        { l: 3, q: "La milza…", options: ["produce la bile", "filtra il sangue ed elimina i globuli rossi vecchi", "produce insulina", "filtra l'urina"], correct: 1, explain: "Si trova a sinistra nell'addome superiore." },
+        { l: 3, q: "Quale NON è una funzione del sistema linfatico?", options: ["Drenare i liquidi dei tessuti", "Assorbire i grassi dall'intestino", "Difendere l'organismo", "Trasportare ossigeno ai tessuti"], correct: 3, explain: "L'ossigeno lo trasportano i globuli rossi." },
+        { l: 3, q: "Il linfedema è…", options: ["un'infezione del sangue", "un gonfiore per ristagno di linfa", "un tumore dei linfonodi", "una carenza di linfociti"], correct: 1, explain: "Ad esempio dopo la rimozione dei linfonodi ascellari." },
+        { l: 3, q: "Sul braccio con linfedema…", options: ["si misura la pressione", "si evitano prelievi, iniezioni e misurazione della pressione", "si applicano lacci stretti", "si fanno massaggi energici"], correct: 1, explain: "Per non peggiorare il ristagno e il rischio di infezioni." },
+        { l: 3, q: "Organi linfoidi primari sono…", options: ["milza e tonsille", "midollo osseo e timo", "linfonodi e milza", "fegato e reni"], correct: 1, explain: "Lì nascono e maturano i linfociti." },
+        { l: 4, q: "Quale fa parte delle barriere dell'organismo?", options: ["Gli anticorpi", "La pelle integra", "I linfociti T", "I vaccini"], correct: 1, explain: "Anche mucose, muco, acidità dello stomaco." },
+        { l: 4, q: "I cinque segni dell'infiammazione sono…", options: ["febbre, tosse, nausea, vomito, diarrea", "rossore, calore, gonfiore, dolore, ridotta funzione", "pallore, freddo, sete, prurito, sonno", "solo dolore e febbre"], correct: 1, explain: "Rubor, calor, tumor, dolor, functio laesa." },
+        { l: 4, q: "Chi produce gli anticorpi?", options: ["I neutrofili", "I linfociti B (plasmacellule)", "Le piastrine", "I globuli rossi"], correct: 1, explain: "Ogni anticorpo è specifico per un antigene." },
+        { l: 4, q: "La risposta secondaria è…", options: ["più lenta e debole", "più rapida e intensa", "uguale alla primaria", "assente"], correct: 1, explain: "Grazie alle cellule della memoria." },
+        { l: 4, q: "Il vaccino dà un'immunità…", options: ["passiva naturale", "attiva artificiale", "passiva artificiale", "innata"], correct: 1, explain: "Il corpo produce i propri anticorpi." },
+        { l: 4, q: "Gli anticorpi che il neonato riceve con il latte materno danno un'immunità…", options: ["attiva naturale", "passiva naturale", "attiva artificiale", "permanente"], correct: 1, explain: "Dura poche settimane." },
+        { l: 4, q: "Nell'allergia il sistema immunitario…", options: ["non funziona", "reagisce in modo eccessivo a sostanze innocue", "attacca i propri tessuti", "produce più globuli rossi"], correct: 1, explain: "Attaccare i propri tessuti è autoimmunità." },
+        { l: 4, q: "Le infezioni correlate all'assistenza si trasmettono soprattutto…", options: ["con l'aria condizionata", "con le mani degli operatori", "con il cibo", "con l'acqua del rubinetto"], correct: 1, explain: "Per questo l'igiene delle mani è fondamentale." },
+        { l: 4, q: "Quanto dura la frizione alcolica delle mani?", options: ["5 secondi", "20-30 secondi", "5 minuti", "2 secondi"], correct: 1, explain: "Il lavaggio con acqua e sapone dura 40-60 secondi." },
+        { l: 4, q: "Dopo aver tolto i guanti usati per svuotare una padella bisogna…", options: ["niente, i guanti proteggono", "igienizzare le mani", "solo asciugarle", "indossare altri guanti"], correct: 1, explain: "I guanti non sostituiscono l'igiene delle mani (momento 3)." },
+      ],
+    });
+  })();
+  </script>
+</body>
+</html>

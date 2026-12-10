@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modulo 4 – L'apparato muscolare</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .lab { font-size: 12px; font-weight: 700; fill: #3b4252; pointer-events: none; }
+    .skin { fill: #f6e0d2; stroke: #b99482; stroke-width: 2; }
+    .mus { fill: #d9705a; stroke: #8f3b2a; stroke-width: 1.5; }
+    .mus.b { fill: #e58a6e; }
+    .tend { fill: #f1ead8; stroke: #b8a98a; stroke-width: 1.5; }
+    .fiber-ill svg { width: 100%; height: 90px; }
+    #zoom-svg, #leve-svg { width: 100%; }
+    #sarc-svg { width: 100%; max-width: 520px; display: block; margin: 0 auto; }
+    #mus-ant, #mus-post { width: 100%; max-height: 480px; }
+    #zoom-text { min-height: 5rem; }
+    .force { font-size: 2.2rem; font-weight: 800; color: var(--accent); text-align: center; font-variant-numeric: tabular-nums; }
+    .bar-out { height: 18px; border-radius: 9px; background: #eef1f6; overflow: hidden; }
+    .bar-out span { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; transition: width .3s; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body class="mod-5" data-module="muscolare">
+  <header class="topbar">
+    <a class="brand" href="../index.html">Anatomia <span>3ª</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#moduli">Tutti i moduli</a>
+      <a href="04-muscolare.html" aria-current="page">4 · Muscolare</a>
+      <a href="../docente.html">Docente</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">Modulo 4 · compito di circa 3 ore</div>
+    <h1>L'apparato muscolare</h1>
+    <p>Più di 600 muscoli che ci fanno camminare, respirare, sorridere e mantenere la postura. Scopri come sono fatti, come si contraggono
+      e perché il movimento è così importante per la salute, soprattutto nelle persone anziane o allettate.</p>
+  </div>
+
+  <main>
+    <div id="percorso-nav">
+      <h2>Il tuo percorso</h2>
+      <div class="progress"><span></span></div>
+      <div class="pn-steps"></div>
+      <div class="pn-info"></div>
+    </div>
+
+    <section class="lesson" id="avvio" data-step="avvio" data-gate data-title="Avvio" data-min="10">
+      <h2><span class="num">▶</span>Avvio del compito<span class="step-time">≈ 10 min</span></h2>
+      <div class="box-key"><strong>Come lavorare.</strong> Segui le tappe nell'ordine: ogni lezione termina con un breve <b>controllo</b>
+        che sblocca la successiva. Puoi interrompere e riprendere: tutto viene salvato <b>su questo dispositivo e in questo browser</b>.
+        Alla fine troverai il <b>riepilogo da consegnare</b>.</div>
+      <h3>Obiettivi del modulo</h3>
+      <ul>
+        <li>distinguere i tre tipi di <strong>tessuto muscolare</strong> e descrivere la struttura del muscolo scheletrico fino al <strong>sarcomero</strong>;</li>
+        <li>spiegare come avviene la <strong>contrazione</strong> e da dove viene l'energia;</li>
+        <li>riconoscere i <strong>muscoli principali</strong>, la loro azione e il funzionamento delle <strong>leve</strong>;</li>
+        <li>conoscere gli effetti dell'<strong>immobilità</strong> e dell'invecchiamento e i principi della <strong>mobilizzazione</strong>.</li>
+      </ul>
+      <h3>Chi sei?</h3>
+      <div id="studente"></div>
+      <h3>Test d'ingresso</h3>
+      <p>Cinque domande per capire da dove parti. Non conta per il voto.</p>
+      <div id="entry-test"></div>
+    </section>
+
+    <!-- ========== LEZIONE 1 ========== -->
+    <section class="lesson" id="lezione-1" data-step="l1" data-lesson="1" data-gate data-title="Lezione 1 · Tessuti e struttura" data-min="30">
+      <h2><span class="num">1</span>I tessuti muscolari e la struttura del muscolo<span class="step-time">≈ 30 min</span></h2>
+      <p>Il tessuto muscolare è formato da cellule allungate, le <strong>fibre muscolari</strong>, capaci di <b>contrarsi</b> (accorciarsi) quando ricevono uno stimolo.
+        I muscoli scheletrici rappresentano circa il <b>40% del peso corporeo</b> in un adulto (un po' meno nelle donne) e, contraendosi, producono anche gran parte del
+        <b>calore</b> del corpo. Esistono tre tipi di tessuto muscolare.</p>
+      <div class="grid-3">
+        <div class="card fiber-ill"><h4>Scheletrico</h4>
+          <svg viewBox="0 0 200 80" aria-hidden="true"><g class="mus b"><rect x="5" y="8" width="190" height="28" rx="12"/><rect x="5" y="44" width="190" height="28" rx="12"/></g>
+            <g stroke="#8f3b2a" stroke-width="2"><path d="M20,10v24M32,10v24M44,10v24M56,10v24M68,10v24M80,10v24M92,10v24M104,10v24M116,10v24M128,10v24M140,10v24M152,10v24M164,10v24M176,10v24M20,46v24M32,46v24M44,46v24M56,46v24M68,46v24M80,46v24M92,46v24M104,46v24M116,46v24M128,46v24M140,46v24M152,46v24M164,46v24M176,46v24"/></g>
+            <g fill="#4b2a6b"><ellipse cx="60" cy="12" rx="6" ry="3"/><ellipse cx="150" cy="32" rx="6" ry="3"/><ellipse cx="100" cy="48" rx="6" ry="3"/></g></svg>
+          Fibre lunghe, <b>striate</b>, con molti nuclei alla periferia. Contrazione <b>volontaria</b>, rapida e potente. Muove lo scheletro.</div>
+        <div class="card fiber-ill"><h4>Cardiaco</h4>
+          <svg viewBox="0 0 200 80" aria-hidden="true"><g class="mus b"><path d="M5,10 H90 L110,30 H195 V44 H110 L90,64 H5 V50 H80 L70,40 L80,24 H5Z"/></g>
+            <g stroke="#8f3b2a" stroke-width="2"><path d="M20,12v10M34,12v10M48,12v10M62,12v10M124,32v10M138,32v10M152,32v10M166,32v10M180,32v10M20,52v10M34,52v10M48,52v10"/></g>
+            <path d="M100,24 v26" stroke="#4b2a6b" stroke-width="4"/><g fill="#4b2a6b"><ellipse cx="45" cy="18" rx="5" ry="3"/><ellipse cx="150" cy="37" rx="5" ry="3"/></g></svg>
+          Fibre <b>striate e ramificate</b>, un nucleo centrale, unite da <b>dischi intercalari</b>. Contrazione <b>involontaria</b> e ritmica. Solo nel cuore.</div>
+        <div class="card fiber-ill"><h4>Liscio</h4>
+          <svg viewBox="0 0 200 80" aria-hidden="true"><g class="mus b"><path d="M10,20 Q55,4 100,20 Q55,36 10,20Z"/><path d="M90,40 Q140,24 190,40 Q140,56 90,40Z"/><path d="M20,60 Q70,44 120,60 Q70,76 20,60Z"/></g>
+            <g fill="#4b2a6b"><ellipse cx="55" cy="20" rx="6" ry="3"/><ellipse cx="140" cy="40" rx="6" ry="3"/><ellipse cx="70" cy="60" rx="6" ry="3"/></g></svg>
+          Fibre a <b>fuso</b>, non striate, un nucleo centrale. Contrazione <b>involontaria</b>, lenta e prolungata. Nelle pareti di stomaco, intestino, vasi, vescica, bronchi.</div>
+      </div>
+
+      <h3>Dal muscolo al sarcomero: zoom</h3>
+      <p>Un muscolo scheletrico è come un cavo fatto di tanti fili. Usa i pulsanti per «entrare» nel muscolo.</p>
+      <div class="grid-2">
+        <figure><svg id="zoom-svg" viewBox="0 0 360 200" aria-label="Livelli di organizzazione del muscolo scheletrico"></svg></figure>
+        <div>
+          <div class="box-key" id="zoom-text" aria-live="polite"></div>
+          <div class="btn-row"><button class="btn ghost" type="button" id="zoom-out">◀ Indietro</button><button class="btn" type="button" id="zoom-in">Zoom ▶</button></div>
+        </div>
+      </div>
+      <h3>Tendini, fasce e forma dei muscoli</h3>
+      <p>Il muscolo è avvolto da una membrana di connettivo, la <b>fascia</b> (epimisio); ogni fascicolo dal perimisio e ogni fibra dall'endomisio. Alle estremità questi
+        involucri si uniscono nei <strong>tendini</strong>, cordoni di connettivo fibroso molto resistenti che fissano il muscolo alle ossa: il più robusto è il
+        <b>tendine d'Achille</b>, che collega il polpaccio al calcagno. Il punto fisso di attacco si chiama <b>origine</b>, quello mobile <b>inserzione</b>.
+        Per forma i muscoli possono essere <b>lunghi</b> (arti), <b>larghi</b> (tronco), <b>brevi</b> (intorno alle vertebre) od <b>orbicolari</b>, ad anello
+        (intorno a bocca e occhi).</p>
+      <div class="checkpoint" data-lesson="1"></div>
+    </section>
+
+    <!-- ========== LEZIONE 2 ========== -->
+    <section class="lesson" id="lezione-2" data-step="l2" data-lesson="2" data-gate data-title="Lezione 2 · La contrazione" data-min="35">
+      <h2><span class="num">2</span>Come si contrae un muscolo<span class="step-time">≈ 35 min</span></h2>
+      <p>Ogni fibra muscolare scheletrica riceve l'ordine di contrarsi da un <strong>motoneurone</strong>. Un motoneurone e tutte le fibre che comanda formano
+        un'<strong>unità motoria</strong>: nei muscoli dei movimenti fini (occhi, dita) ogni unità ha poche fibre; nei grandi muscoli delle gambe ne ha centinaia.
+        Più unità motorie si attivano, più forte è la contrazione.</p>
+      <ol>
+        <li>L'impulso nervoso arriva alla <strong>placca neuromuscolare</strong>, il punto di contatto tra nervo e fibra.</li>
+        <li>Il nervo libera <strong>acetilcolina</strong>, che eccita la membrana della fibra.</li>
+        <li>L'eccitazione fa uscire <strong>ioni calcio</strong> dal reticolo sarcoplasmatico, un deposito interno della fibra.</li>
+        <li>Il calcio permette alle «teste» della <strong>miosina</strong> di agganciarsi all'<strong>actina</strong> e di tirarla verso il centro, usando l'energia dell'<strong>ATP</strong>.</li>
+        <li>I filamenti scorrono gli uni sugli altri: ogni <strong>sarcomero</strong> si accorcia, e con lui fibra e muscolo.</li>
+        <li>Quando lo stimolo finisce il calcio torna nel deposito e il muscolo si <b>rilassa</b>.</li>
+      </ol>
+      <h3>Animazione: il sarcomero si accorcia</h3>
+      <p>Muovi il cursore: i filamenti di actina (sottili, blu) scivolano sulla miosina (spessi, arancione). Nota che i filamenti <b>non si accorciano</b>: cambia solo quanto si sovrappongono.</p>
+      <figure>
+        <svg id="sarc-svg" viewBox="0 0 400 170" aria-label="Sarcomero che si contrae"></svg>
+        <div class="range-row"><label for="contr">Contrazione</label><input type="range" id="contr" min="0" max="100" value="0"><output id="contr-out">2,5 µm</output></div>
+        <div class="btn-row"><button class="btn ghost" type="button" id="contr-play">▶ Contrai e rilassa</button></div>
+      </figure>
+      <h3>Tipi di contrazione</h3>
+      <div class="grid-3">
+        <div class="card"><h4>Isotonica concentrica</h4>Il muscolo si <b>accorcia</b> mentre vince una resistenza: il bicipite quando sollevi una borsa.</div>
+        <div class="card"><h4>Isotonica eccentrica</h4>Il muscolo si <b>allunga</b> mentre frena un movimento: il quadricipite quando ti siedi lentamente o scendi le scale.</div>
+        <div class="card"><h4>Isometrica</h4>Il muscolo è in tensione ma <b>non cambia lunghezza</b>: tenere un oggetto fermo, mantenere la postura eretta.</div>
+      </div>
+      <h3>Da dove viene l'energia?</h3>
+      <table class="plan">
+        <tr><th>Sistema</th><th>Come funziona</th><th>Quando si usa</th></tr>
+        <tr><td><b>ATP e creatina fosfato</b></td><td>Riserve pronte nella fibra, senza ossigeno</td><td>Sforzi esplosivi di pochi secondi (scatto, salto)</td></tr>
+        <tr><td><b>Glicolisi anaerobica</b></td><td>Il glucosio è demolito senza ossigeno: produce in fretta poco ATP e <b>acido lattico</b></td><td>Sforzi intensi fino a circa 1-2 minuti (400 m di corsa)</td></tr>
+        <tr><td><b>Sistema aerobico</b></td><td>Glucosio e grassi sono «bruciati» con l'ossigeno nei <b>mitocondri</b>: molta energia, più lentamente</td><td>Sforzi lunghi e moderati (camminare, nuotare, corsa lenta)</td></tr>
+      </table>
+      <p>Le fibre <b>rosse</b> (lente) sono ricche di mitocondri e di <b>mioglobina</b>, che trattiene ossigeno: resistono a lungo alla fatica. Le fibre <b>bianche</b> (rapide)
+        sono potenti ma si stancano presto. L'allenamento aumenta il volume delle fibre (<b>ipertrofia</b>), il numero di mitocondri e di capillari.
+        Anche a riposo i muscoli sono in leggera contrazione: il <b>tono muscolare</b>, che mantiene la postura.</p>
+      <div class="checkpoint" data-lesson="2"></div>
+    </section>
+
+    <!-- ========== LEZIONE 3 ========== -->
+    <section class="lesson" id="lezione-3" data-step="l3" data-lesson="3" data-gate data-title="Lezione 3 · Muscoli principali e leve" data-min="35">
+      <h2><span class="num">3</span>I muscoli principali e le leve<span class="step-time">≈ 35 min</span></h2>
+      <p>Clicca sui muscoli per scoprirne nome e azione. Usa il pulsante per girare la figura.</p>
+      <div class="btn-row"><div class="seg" role="group" aria-label="Vista" id="view-seg"><button type="button" class="on" data-v="ant">Vista anteriore</button><button type="button" data-v="post">Vista posteriore</button></div></div>
+      <div class="grid-2">
+        <figure>
+          <svg id="mus-ant" viewBox="0 0 300 490" role="group" aria-label="Muscoli principali, vista anteriore">
+            <g class="skin"><circle cx="150" cy="40" r="27"/><rect x="136" y="62" width="28" height="26"/><path d="M96,88 H204 L214,250 Q150,272 86,250Z"/>
+              <rect x="62" y="96" width="30" height="190" rx="14"/><rect x="208" y="96" width="30" height="190" rx="14"/>
+              <rect x="98" y="250" width="46" height="210" rx="18"/><rect x="156" y="250" width="46" height="210" rx="18"/></g>
+            <g data-key="sternocleido" class="mus"><path d="M140,62 L134,90 L140,92 L146,64Z"/><path d="M160,62 L166,90 L160,92 L154,64Z"/></g>
+            <g data-key="deltoide" class="mus"><path d="M96,90 Q66,92 64,130 L92,126Z"/><path d="M204,90 Q234,92 236,130 L208,126Z"/></g>
+            <g data-key="pettorale" class="mus"><path d="M100,96 H148 V140 Q120,150 98,128Z"/><path d="M200,96 H152 V140 Q180,150 202,128Z"/></g>
+            <g data-key="bicipite" class="mus b"><ellipse cx="77" cy="162" rx="12" ry="30"/><ellipse cx="223" cy="162" rx="12" ry="30"/></g>
+            <g data-key="retto" class="mus"><rect x="132" y="150" width="36" height="98" rx="8"/><path d="M132,174 H168 M132,198 H168 M132,222 H168 M150,150 V248" stroke="#8f3b2a" stroke-width="2"/></g>
+            <g data-key="obliqui" class="mus b"><path d="M104,150 L128,152 L128,244 L96,236Z"/><path d="M196,150 L172,152 L172,244 L204,236Z"/></g>
+            <g data-key="quadricipite" class="mus"><ellipse cx="121" cy="318" rx="20" ry="52"/><ellipse cx="179" cy="318" rx="20" ry="52"/></g>
+            <g data-key="tibiale" class="mus b"><ellipse cx="116" cy="410" rx="8" ry="36"/><ellipse cx="184" cy="410" rx="8" ry="36"/></g>
+            <text class="lab" x="150" y="484" text-anchor="middle">vista anteriore</text>
+          </svg>
+          <svg id="mus-post" class="hidden" viewBox="0 0 300 490" role="group" aria-label="Muscoli principali, vista posteriore">
+            <g class="skin"><circle cx="150" cy="40" r="27"/><rect x="136" y="62" width="28" height="26"/><path d="M96,88 H204 L214,250 Q150,272 86,250Z"/>
+              <rect x="62" y="96" width="30" height="190" rx="14"/><rect x="208" y="96" width="30" height="190" rx="14"/>
+              <rect x="98" y="250" width="46" height="210" rx="18"/><rect x="156" y="250" width="46" height="210" rx="18"/></g>
+            <path data-key="trapezio" class="mus" d="M150,58 L198,92 L150,170 L102,92Z"/>
+            <g data-key="dorsale" class="mus b"><path d="M104,120 L146,170 L146,232 Q118,226 100,200Z"/><path d="M196,120 L154,170 L154,232 Q182,226 200,200Z"/></g>
+            <g data-key="tricipite" class="mus"><ellipse cx="77" cy="160" rx="12" ry="32"/><ellipse cx="223" cy="160" rx="12" ry="32"/></g>
+            <g data-key="gluteo" class="mus"><ellipse cx="124" cy="262" rx="26" ry="24"/><ellipse cx="176" cy="262" rx="26" ry="24"/></g>
+            <g data-key="ischio" class="mus b"><ellipse cx="121" cy="334" rx="18" ry="44"/><ellipse cx="179" cy="334" rx="18" ry="44"/></g>
+            <g data-key="gastrocnemio" class="mus"><ellipse cx="121" cy="400" rx="17" ry="30"/><ellipse cx="179" cy="400" rx="17" ry="30"/></g>
+            <g data-key="achille" class="tend"><rect x="116" y="428" width="10" height="28" rx="4"/><rect x="174" y="428" width="10" height="28" rx="4"/></g>
+            <text class="lab" x="150" y="484" text-anchor="middle">vista posteriore</text>
+          </svg>
+          <figcaption>Schema semplificato: sono rappresentati solo alcuni muscoli superficiali.</figcaption>
+        </figure>
+        <div>
+          <div class="info-panel" id="mus-info"><p class="hint">👆 Clicca su un muscolo.</p></div>
+          <div class="box-key"><strong>Agonisti e antagonisti.</strong> I muscoli scheletrici possono solo <b>tirare</b>, mai spingere. Per questo lavorano in coppia:
+            quando il bicipite (agonista) flette il gomito, il tricipite (antagonista) si rilassa; per estendere il gomito avviene il contrario.</div>
+        </div>
+      </div>
+      <h3>Ossa e muscoli formano delle leve</h3>
+      <p>Una <strong>leva</strong> è un'asta rigida (l'osso) che ruota intorno a un punto fisso, il <b>fulcro</b> (l'articolazione). Su di essa agiscono la
+        <b>potenza</b> (la forza del muscolo) e la <b>resistenza</b> (il peso da spostare). Scegli il tipo di leva.</p>
+      <div class="btn-row"><div class="seg" role="group" aria-label="Tipo di leva" id="leve-seg"><button type="button" class="on" data-l="1">1° genere</button><button type="button" data-l="2">2° genere</button><button type="button" data-l="3">3° genere</button></div></div>
+      <div class="grid-2">
+        <figure><svg id="leve-svg" viewBox="0 0 400 200" aria-label="Schema della leva"></svg></figure>
+        <div class="box-key" id="leve-text" aria-live="polite"></div>
+      </div>
+      <div class="checkpoint" data-lesson="3"></div>
+    </section>
+
+    <!-- ========== LEZIONE 4 ========== -->
+    <section class="lesson" id="lezione-4" data-step="l4" data-lesson="4" data-gate data-title="Lezione 4 · Salute e mobilizzazione" data-min="35">
+      <h2><span class="num">4</span>Salute dei muscoli, immobilità e mobilizzazione<span class="step-time">≈ 35 min</span></h2>
+      <h3>Muscoli e età: la sarcopenia</h3>
+      <p>Forza e massa muscolare raggiungono il massimo intorno ai 25-35 anni, poi calano lentamente; dopo i 60-65 anni il calo diventa più rapido. Questa perdita
+        legata all'età si chiama <strong>sarcopenia</strong>: rende più difficile alzarsi, camminare, fare le scale e aumenta il rischio di <b>cadute</b> e di perdita
+        dell'autonomia. Attività fisica regolare (anche esercizi di forza) e un'alimentazione con abbastanza <b>proteine</b> la rallentano molto.</p>
+      <figure><div id="chart-sarco"></div><figcaption>Andamento indicativo della forza muscolare: i valori reali variano molto da persona a persona e con l'allenamento.</figcaption></figure>
+
+      <h3>Simulatore: che cosa fa il letto ai muscoli</h3>
+      <p>Durante l'immobilità a letto un muscolo inutilizzato può perdere circa l'<b>1-1,5% di forza al giorno</b> nelle prime settimane (atrofia da disuso),
+        e nell'anziano il recupero è lento. Sposta il cursore dei giorni di allettamento.</p>
+      <div class="grid-2">
+        <div>
+          <div class="range-row"><label for="days">Giorni a letto</label><input type="range" id="days" min="0" max="42" value="0"><output id="days-out">0</output></div>
+          <p>Forza residua stimata delle gambe:</p>
+          <div class="force" id="force">100%</div>
+          <div class="bar-out"><span id="force-bar" style="width:100%"></span></div>
+        </div>
+        <div class="box-key" id="days-text" aria-live="polite"></div>
+      </div>
+      <h3>Gli effetti dell'immobilità</h3>
+      <div class="grid-2">
+        <div class="card"><h4>Su muscoli e articolazioni</h4><ul>
+          <li><b>atrofia</b> e perdita di forza;</li>
+          <li><b>rigidità</b> articolare e <b>retrazioni</b> (accorciamento di muscoli e tendini), ad esempio il <b>piede equino</b> (piede in punta) se il piede non è sostenuto;</li>
+          <li>perdita di equilibrio e rischio di cadute alla ripresa;</li>
+          <li>riduzione della massa ossea (vedi modulo 3).</li></ul></div>
+        <div class="card"><h4>Sul resto del corpo</h4><ul>
+          <li><b>lesioni da pressione</b> (modulo 2);</li>
+          <li>ristagno del sangue nelle gambe e <b>trombosi venosa</b> (modulo 5);</li>
+          <li>respiro più superficiale e rischio di polmonite (modulo 7);</li>
+          <li>stitichezza, perdita dell'appetito, umore depresso, confusione.</li></ul></div>
+      </div>
+      <h3>La mobilizzazione</h3>
+      <table class="plan">
+        <tr><th>Tipo</th><th>Chi fa il movimento</th><th>Esempio</th></tr>
+        <tr><td><b>Passiva</b></td><td>L'operatore muove le articolazioni della persona, che non collabora o non può farlo</td><td>Flettere ed estendere con delicatezza gomito e ginocchio di una persona in coma</td></tr>
+        <tr><td><b>Attiva assistita</b></td><td>La persona fa il movimento con l'aiuto dell'operatore</td><td>Sollevare il braccio con il sostegno dell'operatore</td></tr>
+        <tr><td><b>Attiva</b></td><td>La persona fa il movimento da sola, su indicazione</td><td>Esercizi a letto, alzarsi dalla sedia, camminare con il deambulatore</td></tr>
+      </table>
+      <p>Regole generali: rispettare il piano del fisioterapista e dell'équipe; muovere lentamente, senza forzare oltre il dolore; sostenere l'arto sopra e sotto
+        l'articolazione; osservare il viso della persona e fermarsi se compaiono dolore, affanno o malessere; incoraggiare l'autonomia (<b>non fare al posto della persona
+        ciò che può fare da sola</b>).</p>
+      <h3>Piccoli traumi muscolari e tendinei</h3>
+      <table class="plan">
+        <tr><th>Problema</th><th>Che cos'è</th></tr>
+        <tr><td>Crampo</td><td>Contrazione improvvisa, involontaria e dolorosa, che passa allungando il muscolo; favorito da fatica e disidratazione</td></tr>
+        <tr><td>Contrattura</td><td>Contrazione involontaria e prolungata di un gruppo di fibre, dolore moderato</td></tr>
+        <tr><td>Stiramento e strappo</td><td>Lesione di alcune fibre (stiramento) o di molte fibre (strappo) per uno sforzo eccessivo: dolore acuto, a volte ematoma</td></tr>
+        <tr><td>Tendinite</td><td>Infiammazione di un tendine da sovraccarico o movimenti ripetuti</td></tr>
+      </table>
+      <div class="box-key">Nelle prime ore dopo un trauma muscolare si consiglia di <b>proteggere e mettere a riposo</b> la parte, applicare <b>ghiaccio</b> avvolto in un panno
+        (15-20 minuti), una leggera <b>compressione</b> e tenere l'arto <b>sollevato</b>. Se il dolore è forte o non passa, serve una valutazione medica.</div>
+      <div class="checkpoint" data-lesson="4"></div>
+    </section>
+
+    <!-- ========== LABORATORIO ========== -->
+    <section class="lesson" id="laboratorio" data-step="laboratorio" data-title="Laboratorio" data-min="35">
+      <h2><span class="num">✎</span>Laboratorio: esercitati<span class="step-time">≈ 35 min</span></h2>
+      <p>Svolgi tutte le attività: i punteggi entrano nel riepilogo. Puoi ripeterle (conta il risultato migliore).</p>
+      <div class="activity"><div class="act-title">A. Schema muto: i muscoli (vista anteriore)</div><div id="act-muto"></div></div>
+      <div class="activity"><div class="act-title">B. Scheletrico, cardiaco o liscio?</div><div id="act-tipi"></div></div>
+      <div class="activity"><div class="act-title">C. Metti in ordine le tappe della contrazione</div><div id="act-contr"></div></div>
+      <div class="activity"><div class="act-title">D. Abbina ogni muscolo alla sua azione</div><div id="act-azioni"></div></div>
+      <div class="activity"><div class="act-title">E. Che tipo di leva è?</div><div id="act-leve"></div></div>
+      <div class="activity"><div class="act-title">F. Mobilizzazione passiva, attiva assistita o attiva?</div><div id="act-mobil"></div></div>
+      <div class="activity"><div class="act-title">G. Flashcard del glossario (facoltativo)</div><div id="act-flash"></div></div>
+    </section>
+
+    <!-- ========== CASO ========== -->
+    <section class="lesson" id="caso" data-step="caso" data-title="Caso professionale" data-min="20">
+      <h2><span class="num">★</span>Caso professionale<span class="step-time">≈ 20 min</span></h2>
+      <div class="case-card">
+        <h4>Il ritorno del signor Franco</h4>
+        <p>Il signor Franco, 79 anni, prima del ricovero camminava con un bastone e andava in giardino ogni giorno. Dopo <b>tre settimane in ospedale</b> per una polmonite,
+          quasi sempre a letto, torna nella RSA. Ora è molto debole: per alzarsi dalla sedia deve spingere forte con le braccia e si rimette seduto «di colpo»;
+          le cosce e i polpacci sono visibilmente più sottili; quando sta in piedi ha paura di cadere. Mangia poco e dice: «Tanto ormai non ce la faccio più».</p>
+      </div>
+      <p>Rispondi con frasi complete (almeno 2-3 righe per risposta). Le risposte vengono salvate automaticamente.</p>
+      <div class="open-q" data-id="c1"><span class="oq-text">1. Che cosa è successo ai muscoli del signor Franco durante il ricovero? Usa i termini atrofia e sarcopenia e spiega la differenza.</span></div>
+      <div class="open-q" data-id="c2"><span class="oq-text">2. Quali muscoli servono per alzarsi da una sedia e per sedersi? Che tipo di contrazione fanno nelle due fasi? Perché si risiede «di colpo»?</span></div>
+      <div class="open-q" data-id="c3"><span class="oq-text">3. Che cosa può fare l'équipe (e tu come operatore) per aiutarlo a recuperare forza e autonomia? Pensa a movimento, alimentazione e motivazione.</span></div>
+      <div class="open-q" data-id="c4"><span class="oq-text">4. Quali altri problemi può causare l'immobilità, oltre alla perdita di forza? Indicane almeno tre, spiegando perché.</span></div>
+    </section>
+
+    <section class="lesson" id="verifica" data-step="verifica" data-title="Verifica finale" data-min="20">
+      <h2><span class="num">✓</span>Verifica finale<span class="step-time">≈ 20 min</span></h2>
+      <div id="final-test"></div>
+    </section>
+
+    <section class="lesson" id="consegna" data-step="consegna" data-title="Consegna" data-min="5">
+      <h2><span class="num">✉</span>Consegna all'insegnante<span class="step-time">≈ 5 min</span></h2>
+      <p>Controlla il riepilogo, poi <b>copialo</b> e incollalo nella consegna del compito, oppure salvalo in PDF.</p>
+      <div id="consegna-box"></div>
+    </section>
+
+    <section class="lesson" id="glossario">
+      <h2>Glossario</h2>
+      <dl class="glossary">
+        <dt>Fibra muscolare</dt><dd>Cellula muscolare allungata, capace di contrarsi.</dd>
+        <dt>Sarcomero</dt><dd>Unità contrattile della miofibrilla, compresa tra due linee Z.</dd>
+        <dt>Actina e miosina</dt><dd>Proteine dei filamenti sottili (actina) e spessi (miosina) che scorrono durante la contrazione.</dd>
+        <dt>Tendine</dt><dd>Cordone di connettivo fibroso che fissa il muscolo all'osso.</dd>
+        <dt>Unità motoria</dt><dd>Un motoneurone e tutte le fibre muscolari che comanda.</dd>
+        <dt>Placca neuromuscolare</dt><dd>Punto di contatto tra nervo e fibra muscolare, dove si libera acetilcolina.</dd>
+        <dt>Acido lattico</dt><dd>Prodotto della glicolisi anaerobica durante gli sforzi intensi.</dd>
+        <dt>Tono muscolare</dt><dd>Leggera contrazione costante dei muscoli a riposo, che mantiene la postura.</dd>
+        <dt>Agonista</dt><dd>Muscolo che compie un movimento.</dd>
+        <dt>Antagonista</dt><dd>Muscolo che compie il movimento opposto e si rilassa quando l'agonista lavora.</dd>
+        <dt>Contrazione isometrica</dt><dd>Contrazione in cui il muscolo è in tensione senza cambiare lunghezza.</dd>
+        <dt>Leva</dt><dd>Asta rigida che ruota intorno a un fulcro sotto l'azione di potenza e resistenza.</dd>
+        <dt>Atrofia</dt><dd>Riduzione di volume e forza di un muscolo, ad esempio per inattività.</dd>
+        <dt>Sarcopenia</dt><dd>Perdita di massa e forza muscolare legata all'età.</dd>
+        <dt>Mobilizzazione passiva</dt><dd>Movimento delle articolazioni eseguito dall'operatore senza la collaborazione della persona.</dd>
+        <dt>Piede equino</dt><dd>Piede bloccato in estensione (in punta) per retrazione del polpaccio, tipico dell'immobilità.</dd>
+      </dl>
+      <div class="pager"><a href="03-scheletro.html">◀ Modulo 3</a><a href="05-cuore.html">Modulo 5 ▶</a></div>
+    </section>
+  </main>
+
+  <footer>Corso di Anatomia · classe 3ª · Modulo 4</footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/percorso.js"></script>
+  <script>
+  (function () {
+    const A = Anatomia;
+    const $ = (s) => document.querySelector(s);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- Zoom ---------- */
+    const stripes = (x0, x1, y, h, step, col) => { let s = ""; for (let x = x0; x < x1; x += step) s += `<rect x="${x}" y="${y}" width="${step / 2}" height="${h}" fill="${col}"/>`; return s; };
+    const zoom = [
+      { t: "<b>Muscolo</b>: l'organo intero, avvolto dalla fascia (epimisio) e attaccato alle ossa dai <b>tendini</b>.",
+        d: `<path d="M20,100 C60,100 80,40 180,40 C280,40 300,100 340,100 C300,100 280,160 180,160 C80,160 60,100 20,100Z" class="mus"/><rect x="0" y="94" width="40" height="12" rx="6" class="tend"/><rect x="320" y="94" width="40" height="12" rx="6" class="tend"/><text class="lab" x="180" y="185" text-anchor="middle">muscolo e tendini</text>` },
+      { t: "<b>Fascicoli</b>: in sezione si vede che il muscolo è diviso in fasci di fibre, ognuno avvolto dal perimisio. Tra i fascicoli passano vasi e nervi.",
+        d: `<circle cx="180" cy="96" r="80" fill="#f1ead8" stroke="#b8a98a" stroke-width="3"/>` + [[150, 70], [210, 70], [130, 120], [180, 125], [230, 115], [180, 75]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="26" class="mus"/>`).join("") + `<circle cx="160" cy="98" r="5" fill="#d23c3c"/><circle cx="205" cy="96" r="5" fill="#3f7fd6"/><text class="lab" x="180" y="192" text-anchor="middle">sezione: fascicoli</text>` },
+      { t: "<b>Fibra muscolare</b>: una singola cellula lunga anche diversi centimetri, con <b>molti nuclei</b> sotto la membrana. Al microscopio appare <b>striata</b>.",
+        d: `<rect x="20" y="60" width="320" height="70" rx="30" class="mus b"/>${stripes(40, 330, 62, 66, 12, "#c45c48")}<g fill="#4b2a6b"><ellipse cx="80" cy="64" rx="10" ry="4"/><ellipse cx="200" cy="126" rx="10" ry="4"/><ellipse cx="290" cy="64" rx="10" ry="4"/></g><text class="lab" x="180" y="170" text-anchor="middle">fibra (cellula) striata</text>` },
+      { t: "<b>Miofibrille</b>: la fibra è piena di miofibrille parallele, in cui si alternano bande chiare e scure. Ogni tratto ripetuto è un <b>sarcomero</b>.",
+        d: [50, 85, 120].map((y) => `<rect x="20" y="${y}" width="320" height="26" rx="12" fill="#f6c7b8"/>${stripes(30, 330, y, 26, 40, "#c45c48")}`).join("") + `<path d="M60,40 V150 M140,40 V150" stroke="#1d2433" stroke-width="2" stroke-dasharray="4 3"/><text class="lab" x="100" y="36" text-anchor="middle">1 sarcomero</text>` },
+      { t: "<b>Sarcomero</b>: l'unità che si contrae, delimitata da due <b>linee Z</b>. Contiene filamenti sottili di <b>actina</b> e spessi di <b>miosina</b> (lezione 2).",
+        d: `<path d="M40,40 V160 M320,40 V160" stroke="#1d2433" stroke-width="5"/>` + [60, 90, 120, 150].map((y) => `<path d="M40,${y} H150 M210,${y} H320" stroke="#3f7fd6" stroke-width="3"/>`).join("") + [75, 105, 135].map((y) => `<rect x="110" y="${y - 5}" width="140" height="10" rx="4" fill="#f2a600"/>`).join("") + `<text class="lab" x="40" y="32" text-anchor="middle">Z</text><text class="lab" x="320" y="32" text-anchor="middle">Z</text><text class="lab" x="180" y="185" text-anchor="middle">actina (blu) e miosina (arancione)</text>` },
+    ];
+    let zi = 0;
+    const showZoom = () => {
+      $("#zoom-svg").innerHTML = zoom[zi].d;
+      $("#zoom-text").innerHTML = `<b>Livello ${zi + 1} di ${zoom.length}.</b> ${zoom[zi].t}`;
+      $("#zoom-out").disabled = zi === 0; $("#zoom-in").disabled = zi === zoom.length - 1;
+    };
+    $("#zoom-in").onclick = () => { if (zi < zoom.length - 1) zi++; showZoom(); };
+    $("#zoom-out").onclick = () => { if (zi > 0) zi--; showZoom(); };
+    showZoom();
+
+    /* ---------- Sarcomero ---------- */
+    const contr = $("#contr");
+    function drawSarc() {
+      const c = +contr.value / 100, w = 160 - 50 * c, zl = 200 - w, zr = 200 + w;
+      let s = `<path d="M${zl},20 V150 M${zr},20 V150" stroke="#1d2433" stroke-width="5"/>`;
+      [40, 70, 100, 130].forEach((y) => (s += `<path d="M${zl},${y} h110 M${zr},${y} h-110" stroke="#3f7fd6" stroke-width="3"/>`));
+      [55, 85, 115].forEach((y) => {
+        s += `<rect x="130" y="${y - 5}" width="140" height="10" rx="4" fill="#f2a600"/>`;
+        for (let x = 136; x <= 264; x += 16) if (Math.abs(x - 200) > 12) s += `<path d="M${x},${y - 5} l${x < 200 ? -5 : 5},-7 M${x},${y + 5} l${x < 200 ? -5 : 5},7" stroke="#c47f00" stroke-width="2"/>`;
+      });
+      s += `<text class="lab" x="${zl}" y="14" text-anchor="middle">Z</text><text class="lab" x="${zr}" y="14" text-anchor="middle">Z</text>`;
+      s += `<path d="M${zl},162 H${zr}" stroke="#5a6478" stroke-width="1.5"/><text class="lab" x="200" y="168" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:4px">sarcomero</text>`;
+      $("#sarc-svg").innerHTML = s;
+      $("#contr-out").textContent = (1.8 + (w - 110) / 50 * 0.7).toFixed(1).replace(".", ",") + " µm";
+    }
+    contr.oninput = drawSarc; drawSarc();
+    let anim = null;
+    $("#contr-play").onclick = () => {
+      if (anim) return;
+      if (reduced) { contr.value = contr.value > 50 ? 0 : 100; drawSarc(); return; }
+      let t = 0;
+      anim = setInterval(() => { t += 0.04; contr.value = Math.round(50 - 50 * Math.cos(t * Math.PI)); drawSarc(); if (t >= 2) { clearInterval(anim); anim = null; contr.value = 0; drawSarc(); } }, 40);
+    };
+
+    /* ---------- Muscoli ---------- */
+    const musInfo = {
+      sternocleido: { title: "Sternocleidomastoideo", text: "Dal processo mastoideo (dietro l'orecchio) a sterno e clavicola: <b>ruota e flette la testa</b>." },
+      deltoide: { title: "Deltoide", text: "Copre la spalla come un cappuccio: <b>solleva il braccio lateralmente</b> (abduzione). È una sede delle iniezioni intramuscolari." },
+      pettorale: { title: "Grande pettorale", text: "Muscolo largo del torace: <b>porta il braccio in avanti e verso il corpo</b> (spingere, abbracciare)." },
+      bicipite: { title: "Bicipite brachiale", text: "Nella parte anteriore del braccio: <b>flette il gomito</b> e ruota l'avambraccio. Antagonista del tricipite." },
+      retto: { title: "Retto dell'addome", text: "Lungo muscolo diviso in «quadretti» da strisce tendinee: <b>flette il tronco</b> e comprime l'addome (tosse, defecazione)." },
+      obliqui: { title: "Obliqui dell'addome", text: "Sui fianchi: <b>ruotano e piegano il tronco</b> e contengono i visceri." },
+      quadricipite: { title: "Quadricipite femorale", text: "Il muscolo più grande della coscia, con quattro capi: <b>estende il ginocchio</b>. Fondamentale per alzarsi, camminare, fare le scale." },
+      tibiale: { title: "Tibiale anteriore", text: "Davanti alla gamba: <b>solleva la punta del piede</b> (flessione dorsale). Se è debole il piede «striscia» e si inciampa." },
+      trapezio: { title: "Trapezio", text: "Grande muscolo a rombo della parte alta della schiena: <b>solleva e avvicina le scapole</b>, estende la testa." },
+      dorsale: { title: "Gran dorsale", text: "Il muscolo più largo della schiena: <b>porta il braccio in basso e indietro</b> (tirare, arrampicarsi, spingersi con le stampelle)." },
+      tricipite: { title: "Tricipite brachiale", text: "Nella parte posteriore del braccio: <b>estende il gomito</b>. Serve per spingersi su dalla sedia con le braccia." },
+      gluteo: { title: "Grande gluteo", text: "Il muscolo più voluminoso del corpo: <b>estende l'anca</b> (alzarsi dalla sedia, salire le scale). Il quadrante supero-esterno è sede di iniezioni." },
+      ischio: { title: "Ischiocrurali (flessori della coscia)", text: "Nella parte posteriore della coscia: <b>flettono il ginocchio</b> ed estendono l'anca." },
+      gastrocnemio: { title: "Gastrocnemio (polpaccio)", text: "Con il soleo forma il tricipite della sura: <b>solleva il tallone</b> (punta dei piedi), essenziale per camminare. Fa da «pompa» per il sangue venoso." },
+      achille: { title: "Tendine d'Achille", text: "Il tendine più robusto del corpo: unisce il polpaccio al <b>calcagno</b>." },
+    };
+    A.infoMap("#mus-ant", "#mus-info", musInfo);
+    A.infoMap("#mus-post", "#mus-info", musInfo);
+    document.querySelectorAll("#view-seg button").forEach((b) => (b.onclick = () => {
+      document.querySelectorAll("#view-seg button").forEach((x) => x.classList.toggle("on", x === b));
+      $("#mus-ant").classList.toggle("hidden", b.dataset.v !== "ant");
+      $("#mus-post").classList.toggle("hidden", b.dataset.v !== "post");
+    }));
+
+    /* ---------- Leve ---------- */
+    const leve = {
+      1: { F: 200, P: 330, R: 70, t: "<b>Leva di 1° genere</b>: il <b>fulcro sta in mezzo</b> tra potenza e resistenza, come in un'altalena o nelle forbici. Nel corpo: la <b>testa</b> che si appoggia sulla prima vertebra (atlante); i muscoli del collo la tengono in equilibrio. Può essere vantaggiosa o no, a seconda delle distanze." },
+      2: { F: 50, P: 350, R: 190, t: "<b>Leva di 2° genere</b>: la <b>resistenza sta in mezzo</b>, come in una carriola o uno schiaccianoci. Nel corpo: <b>sollevarsi sulle punte dei piedi</b> (fulcro sulle dita, resistenza il peso del corpo, potenza il polpaccio sul calcagno). È sempre <b>vantaggiosa</b>: serve poca forza." },
+      3: { F: 50, P: 150, R: 350, t: "<b>Leva di 3° genere</b>: la <b>potenza sta in mezzo</b>, come in una pinzetta o una canna da pesca. Nel corpo: il <b>bicipite che flette il gomito</b> (fulcro al gomito, inserzione vicina, peso in mano). È <b>svantaggiosa</b> (serve molta forza) ma permette movimenti ampi e veloci. È la leva più comune nel corpo." },
+    };
+    function showLeva(k) {
+      const L = leve[k];
+      $("#leve-svg").innerHTML = `<rect x="30" y="92" width="340" height="12" rx="6" fill="#efe7da" stroke="#b8a98a" stroke-width="2"/>
+        <path d="M${L.F},104 l-20,36 h40Z" fill="#5a6478"/><text class="lab" x="${L.F}" y="160" text-anchor="middle">F – fulcro</text>
+        <path d="M${L.P},30 V86" stroke="#257de0" stroke-width="5" marker-end="url(#arr-b)"/><text class="lab" x="${L.P}" y="22" text-anchor="middle">P – potenza</text>
+        <rect x="${L.R - 22}" y="104" width="44" height="30" rx="4" fill="#f47230"/><path d="M${L.R},140 V178" stroke="#f47230" stroke-width="5" marker-end="url(#arr-r)"/><text class="lab" x="${L.R}" y="196" text-anchor="middle">R – resistenza</text>
+        <defs><marker id="arr-b" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="8" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16Z" fill="#257de0"/></marker><marker id="unused-b"><path d="M0,0 L8,4 L0,8Z" fill="#257de0"/></marker><marker id="arr-r" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="8" refY="8" orient="auto"><path d="M0,0 L16,8 L0,16Z" fill="#f47230"/></marker><marker id="unused-r"><path d="M0,0 L8,4 L0,8Z" fill="#f47230"/></marker></defs>`;
+      $("#leve-text").innerHTML = L.t;
+      document.querySelectorAll("#leve-seg button").forEach((b) => b.classList.toggle("on", b.dataset.l === String(k)));
+    }
+    document.querySelectorAll("#leve-seg button").forEach((b) => (b.onclick = () => showLeva(b.dataset.l)));
+    showLeva(1);
+
+    /* ---------- Sarcopenia e immobilità ---------- */
+    A.lineChart("#chart-sarco", [
+      { x: 20, y: 95 }, { x: 30, y: 100 }, { x: 40, y: 97 }, { x: 50, y: 91 }, { x: 60, y: 82 }, { x: 70, y: 70 }, { x: 80, y: 57 }, { x: 90, y: 45 },
+    ], { max: 100, xName: "Età (anni)", yName: "Forza muscolare", unit: "(% del massimo)", xLabel: "età (anni)", yLabel: "forza (% del massimo)",
+         annotate: [{ x: 30, text: "massimo" }], bands: [{ from: 65, to: 90, label: "calo più rapido" }], title: "Forza muscolare e età" });
+    const days = $("#days");
+    function bed() {
+      const d = +days.value, f = Math.round(100 * Math.pow(0.987, d));
+      $("#days-out").textContent = d;
+      $("#force").textContent = f + "%";
+      $("#force-bar").style.width = f + "%";
+      $("#days-text").innerHTML = d === 0 ? "Muovi il cursore per vedere che cosa succede a una persona che resta a letto."
+        : d <= 7 ? `Dopo <b>${d} giorni</b> la perdita è già visibile. Per una persona giovane è poca cosa; per un anziano fragile può già fare la differenza tra alzarsi da solo o no.`
+        : d <= 21 ? `Dopo <b>${d} giorni</b> le gambe hanno perso circa un ${100 - f}% della forza. Alzarsi dalla sedia e fare le scale diventa faticoso: aumenta il rischio di <b>cadute</b>.`
+        : `Dopo <b>${d} giorni</b> la forza è scesa di circa il ${100 - f}%. Recuperare richiede settimane o mesi di esercizio: per questo la regola è <b>mobilizzare il prima possibile</b>, appena le condizioni lo permettono.`;
+    }
+    days.oninput = bed; bed();
+
+    /* ---------- Laboratorio ---------- */
+    Percorso.muteDiagram("#act-muto", "#mus-ant", [
+      { name: "Sternocleidomastoideo", x: 142, y: 78, lx: 100, ly: 60 }, { name: "Deltoide", x: 80, y: 108, lx: 30, ly: 100 },
+      { name: "Grande pettorale", x: 120, y: 118, lx: 150, ly: 112 }, { name: "Bicipite brachiale", x: 77, y: 165, lx: 30, ly: 170 },
+      { name: "Retto dell'addome", x: 150, y: 210, lx: 150, ly: 270 }, { name: "Obliqui dell'addome", x: 200, y: 200, lx: 262, ly: 210 },
+      { name: "Quadricipite femorale", x: 179, y: 320, lx: 250, ly: 320 }, { name: "Tibiale anteriore", x: 116, y: 410, lx: 60, ly: 410 },
+    ], "muto-muscoli");
+    A.sort("#act-tipi", [
+      { text: "Bicipite", cat: "Scheletrico" }, { text: "Contrazione volontaria", cat: "Scheletrico" }, { text: "Fibre con molti nuclei periferici", cat: "Scheletrico" },
+      { text: "Dischi intercalari", cat: "Cardiaco" }, { text: "Miocardio", cat: "Cardiaco" }, { text: "Striato ma involontario", cat: "Cardiaco" },
+      { text: "Parete dello stomaco", cat: "Liscio" }, { text: "Fibre a fuso non striate", cat: "Liscio" }, { text: "Parete delle arterie", cat: "Liscio" }, { text: "Muscolo erettore del pelo", cat: "Liscio" },
+    ], ["Scheletrico", "Cardiaco", "Liscio"], "sort-tipi");
+    A.order("#act-contr", [
+      "L'impulso nervoso arriva alla placca neuromuscolare", "Il nervo libera acetilcolina", "La membrana della fibra si eccita",
+      "Il calcio esce dal reticolo sarcoplasmatico", "Le teste di miosina si agganciano all'actina usando ATP", "I filamenti scorrono e il sarcomero si accorcia",
+      "Il calcio torna nel deposito e il muscolo si rilassa",
+    ], "order-contrazione");
+    A.match("#act-azioni", [
+      { term: "Bicipite", def: "Flette il gomito" }, { term: "Tricipite", def: "Estende il gomito" }, { term: "Quadricipite", def: "Estende il ginocchio" },
+      { term: "Gastrocnemio", def: "Solleva il tallone (punta dei piedi)" }, { term: "Deltoide", def: "Solleva il braccio lateralmente" },
+      { term: "Grande gluteo", def: "Estende l'anca quando ci si alza dalla sedia" }, { term: "Diaframma", def: "Si contrae nell'inspirazione" },
+      { term: "Retto dell'addome", def: "Flette il tronco in avanti" },
+    ], "match-azioni");
+    A.sort("#act-leve", [
+      { text: "Altalena", cat: "1° genere" }, { text: "Forbici", cat: "1° genere" }, { text: "Testa in equilibrio sull'atlante", cat: "1° genere" },
+      { text: "Carriola", cat: "2° genere" }, { text: "Schiaccianoci", cat: "2° genere" }, { text: "Sollevarsi in punta di piedi", cat: "2° genere" },
+      { text: "Pinzetta", cat: "3° genere" }, { text: "Bicipite che flette il gomito", cat: "3° genere" }, { text: "Canna da pesca", cat: "3° genere" },
+    ], ["1° genere", "2° genere", "3° genere"], "sort-leve");
+    A.sort("#act-mobil", [
+      { text: "L'operatore flette ed estende il ginocchio di una persona in coma", cat: "Passiva" },
+      { text: "L'operatore muove la caviglia di una persona con paralisi per prevenire il piede equino", cat: "Passiva" },
+      { text: "La persona solleva il braccio, sostenuta dall'operatore", cat: "Attiva assistita" },
+      { text: "La persona si alza dalla sedia aiutata per un braccio", cat: "Attiva assistita" },
+      { text: "La persona cammina da sola con il deambulatore", cat: "Attiva" },
+      { text: "La persona fa da sola esercizi con le gambe a letto", cat: "Attiva" },
+    ], ["Passiva", "Attiva assistita", "Attiva"], "sort-mobil");
+    Percorso.flashcards("#act-flash");
+
+    /* ---------- Percorso ---------- */
+    Percorso.init({
+      id: "muscolare", numero: 4, titolo: "Apparato muscolare",
+      lab: ["muto-muscoli", "sort-tipi", "order-contrazione", "match-azioni", "sort-leve", "sort-mobil"],
+      activities: {
+        "map-mus-ant": "Esplorazione dei muscoli (anteriore)", "map-mus-post": "Esplorazione dei muscoli (posteriore)", "muto-muscoli": "Schema muto dei muscoli",
+        "sort-tipi": "Tipi di tessuto muscolare", "order-contrazione": "Tappe della contrazione", "match-azioni": "Muscoli e azioni", "sort-leve": "Tipi di leva",
+        "sort-mobil": "Tipi di mobilizzazione", "flashcard": "Flashcard (facoltative)",
+      },
+      bank: [
+        { l: 1, q: "Quale tessuto muscolare è striato e volontario?", options: ["Liscio", "Cardiaco", "Scheletrico", "Nessuno"], correct: 2, explain: "Il cardiaco è striato ma involontario." },
+        { l: 1, q: "Il muscolo liscio si trova…", options: ["nel bicipite", "nella parete dell'intestino", "nel cuore", "nella lingua"], correct: 1, explain: "Anche in vasi, bronchi, vescica." },
+        { l: 1, q: "Le fibre del muscolo cardiaco sono unite da…", options: ["tendini", "dischi intercalari", "legamenti", "placche"], correct: 1, explain: "Permettono una contrazione coordinata." },
+        { l: 1, q: "Che cosa collega il muscolo all'osso?", options: ["Il legamento", "Il tendine", "La cartilagine", "Il periostio"], correct: 1, explain: "Il legamento unisce osso a osso." },
+        { l: 1, q: "Qual è l'unità contrattile della miofibrilla?", options: ["Il fascicolo", "Il sarcomero", "La fascia", "Il tendine"], correct: 1, explain: "Compresa tra due linee Z." },
+        { l: 1, q: "Ordine corretto dal più grande al più piccolo:", options: ["fibra → muscolo → fascicolo → sarcomero", "muscolo → fascicolo → fibra → miofibrilla → sarcomero", "sarcomero → fibra → muscolo", "fascicolo → muscolo → fibra"], correct: 1, explain: "Come un cavo fatto di fili sempre più sottili." },
+        { l: 1, q: "Circa quanto pesano i muscoli scheletrici in un adulto?", options: ["5% del peso", "40% del peso", "80% del peso", "15% del peso"], correct: 1, explain: "Un po' meno nelle donne." },
+        { l: 1, q: "Il tendine più robusto del corpo è…", options: ["il tendine rotuleo", "il tendine d'Achille", "il tendine del bicipite", "il tendine del deltoide"], correct: 1, explain: "Collega il polpaccio al calcagno." },
+        { l: 1, q: "Il punto di attacco fisso di un muscolo si chiama…", options: ["inserzione", "origine", "fulcro", "ventre"], correct: 1, explain: "L'inserzione è il punto mobile." },
+        { l: 1, q: "I muscoli orbicolari…", options: ["sono lunghi", "sono ad anello, intorno a bocca e occhi", "si trovano nelle gambe", "sono lisci"], correct: 1, explain: "Chiudono gli orifizi." },
+        { l: 2, q: "Quale sostanza libera il nervo nella placca neuromuscolare?", options: ["Adrenalina", "Acetilcolina", "Insulina", "Emoglobina"], correct: 1, explain: "Eccita la membrana della fibra." },
+        { l: 2, q: "Quale ione permette l'aggancio tra miosina e actina?", options: ["Sodio", "Calcio", "Ferro", "Potassio"], correct: 1, explain: "Esce dal reticolo sarcoplasmatico." },
+        { l: 2, q: "Durante la contrazione i filamenti di actina e miosina…", options: ["si accorciano", "scorrono gli uni sugli altri", "si spezzano", "si allungano"], correct: 1, explain: "La loro lunghezza non cambia." },
+        { l: 2, q: "L'unità motoria è…", options: ["un muscolo e il suo tendine", "un motoneurone e le fibre che comanda", "un sarcomero", "un'articolazione"], correct: 1, explain: "Più unità si attivano, più forza." },
+        { l: 2, q: "Sederti lentamente su una sedia: il quadricipite fa una contrazione…", options: ["concentrica", "eccentrica", "isometrica", "nessuna"], correct: 1, explain: "Si allunga frenando il movimento." },
+        { l: 2, q: "Tenere fermo un pacco a braccia tese è una contrazione…", options: ["isometrica", "concentrica", "eccentrica", "involontaria"], correct: 0, explain: "Tensione senza cambiare lunghezza." },
+        { l: 2, q: "L'acido lattico si produce…", options: ["nel sistema aerobico", "nella glicolisi anaerobica", "a riposo", "nella digestione"], correct: 1, explain: "Durante sforzi intensi senza abbastanza ossigeno." },
+        { l: 2, q: "Per una camminata di un'ora il muscolo usa soprattutto…", options: ["la creatina fosfato", "il sistema aerobico", "la glicolisi anaerobica", "l'acetilcolina"], correct: 1, explain: "Sforzi lunghi e moderati." },
+        { l: 2, q: "Le fibre rosse sono rosse perché ricche di…", options: ["emoglobina", "mioglobina e mitocondri", "calcio", "acido lattico"], correct: 1, explain: "Resistono a lungo alla fatica." },
+        { l: 2, q: "Il tono muscolare è…", options: ["la forza massima", "una leggera contrazione continua a riposo", "un crampo", "la massa del muscolo"], correct: 1, explain: "Mantiene la postura." },
+        { l: 3, q: "Quale muscolo estende il gomito?", options: ["Bicipite", "Tricipite", "Deltoide", "Trapezio"], correct: 1, explain: "Il bicipite lo flette." },
+        { l: 3, q: "Quale muscolo estende il ginocchio?", options: ["Ischiocrurali", "Gastrocnemio", "Quadricipite", "Tibiale anteriore"], correct: 2, explain: "Fondamentale per alzarsi e camminare." },
+        { l: 3, q: "Il deltoide…", options: ["flette il gomito", "solleva il braccio lateralmente", "estende l'anca", "ruota la testa"], correct: 1, explain: "È anche sede di iniezioni intramuscolari." },
+        { l: 3, q: "Il muscolo più voluminoso del corpo è…", options: ["il quadricipite", "il grande gluteo", "il gran dorsale", "il grande pettorale"], correct: 1, explain: "Estende l'anca." },
+        { l: 3, q: "Il gastrocnemio si trova…", options: ["nel braccio", "nel polpaccio", "nella coscia anteriore", "nell'addome"], correct: 1, explain: "Solleva il tallone." },
+        { l: 3, q: "Agonista e antagonista sono…", options: ["due muscoli che fanno movimenti opposti", "due nomi dello stesso muscolo", "un muscolo e un tendine", "due tipi di fibre"], correct: 0, explain: "I muscoli possono solo tirare." },
+        { l: 3, q: "Nella leva di 3° genere, che cosa sta in mezzo?", options: ["Il fulcro", "La resistenza", "La potenza", "Nulla"], correct: 2, explain: "Es. bicipite che flette il gomito." },
+        { l: 3, q: "Sollevarsi in punta di piedi è una leva di…", options: ["1° genere", "2° genere", "3° genere", "nessun genere"], correct: 1, explain: "La resistenza (peso del corpo) sta in mezzo." },
+        { l: 3, q: "La leva di 2° genere è…", options: ["sempre svantaggiosa", "sempre vantaggiosa", "impossibile nel corpo", "uguale alla 1°"], correct: 1, explain: "Serve poca forza." },
+        { l: 3, q: "Il tibiale anteriore debole fa sì che…", options: ["il piede strisci e si inciampi", "il ginocchio non si pieghi", "il braccio cada", "la testa si inclini"], correct: 0, explain: "Non riesce a sollevare la punta del piede." },
+        { l: 4, q: "La sarcopenia è…", options: ["un crampo notturno", "la perdita di massa e forza muscolare legata all'età", "un'infiammazione del tendine", "un tumore del muscolo"], correct: 1, explain: "Aumenta il rischio di cadute." },
+        { l: 4, q: "Che cosa rallenta la sarcopenia?", options: ["Il riposo a letto", "Attività fisica e proteine", "Mangiare meno", "Evitare le scale"], correct: 1, explain: "Anche esercizi di forza." },
+        { l: 4, q: "Durante l'allettamento un muscolo inutilizzato può perdere circa…", options: ["lo 0,01% di forza al giorno", "l'1-1,5% di forza al giorno", "il 20% al giorno", "nulla"], correct: 1, explain: "Atrofia da disuso." },
+        { l: 4, q: "Il piede equino è…", options: ["un piede piatto", "un piede bloccato in punta per retrazione", "un'ustione del piede", "un piede gonfio"], correct: 1, explain: "Si previene sostenendo il piede e mobilizzando la caviglia." },
+        { l: 4, q: "Nella mobilizzazione passiva…", options: ["la persona si muove da sola", "l'operatore muove le articolazioni della persona", "la persona cammina", "non ci si muove"], correct: 1, explain: "Per chi non può collaborare." },
+        { l: 4, q: "Quale regola è CORRETTA durante la mobilizzazione?", options: ["Forzare il movimento oltre il dolore", "Sostenere l'arto sopra e sotto l'articolazione", "Muovere molto velocemente", "Fare tutto al posto della persona"], correct: 1, explain: "E osservare il viso della persona." },
+        { l: 4, q: "Un crampo è…", options: ["una lesione del tendine", "una contrazione improvvisa e dolorosa", "una frattura", "un'infiammazione articolare"], correct: 1, explain: "Passa allungando il muscolo." },
+        { l: 4, q: "Lo strappo muscolare è…", options: ["la rottura di molte fibre", "un'infiammazione del tendine", "una contrazione volontaria", "una lussazione"], correct: 0, explain: "Lo stiramento coinvolge meno fibre." },
+        { l: 4, q: "Subito dopo un trauma muscolare è utile…", options: ["applicare calore intenso", "ghiaccio avvolto in un panno e riposo", "massaggiare con forza", "fare esercizi intensi"], correct: 1, explain: "Anche compressione e arto sollevato." },
+        { l: 4, q: "Quale NON è un effetto dell'immobilità?", options: ["Trombosi venosa", "Lesioni da pressione", "Aumento della forza muscolare", "Rigidità articolare"], correct: 2, explain: "L'immobilità riduce la forza." },
+      ],
+    });
+  })();
+  </script>
+</body>
+</html>

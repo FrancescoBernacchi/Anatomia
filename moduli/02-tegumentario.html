@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modulo 2 – L'apparato tegumentario</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .lab { font-size: 12px; font-weight: 700; fill: #3b4252; pointer-events: none; }
+    #thermo-svg .sweat { fill: #3a86c8; transition: opacity .4s; }
+    #thermo-svg .vessel { transition: ry .5s, rx .5s; }
+    #thermo-svg .hair { transition: transform .5s; transform-box: fill-box; transform-origin: bottom center; }
+    .renew-layer { transition: fill .3s; }
+    #nove-svg .r, #nove-lab .r { fill: #f3d6c6; stroke: #9a6a55; stroke-width: 2; cursor: pointer; transition: fill .2s; }
+    #nove-svg .r:hover, #nove-lab .r:hover { fill: #f7c2a8; }
+    #nove-svg .r.burn, #nove-lab .r.burn { fill: #f47230; }
+    .nove-tot { font-size: 1.8rem; font-weight: 800; color: var(--accent); text-align: center; }
+    #lpp-svg .pp { fill: #e0245e; stroke: #fff; stroke-width: 2; }
+    #lpp-svg .pp { animation: pulse-dot 1.4s infinite; transform-box: fill-box; transform-origin: center; }
+    #lpp-svg .body { fill: #f3d6c6; stroke: #9a6a55; stroke-width: 2; }
+    #lpp-svg .bed { fill: #dfe6ee; }
+    .stage svg { width: 100%; height: 110px; }
+    .braden-row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; align-items: center; padding: .35rem 0; border-bottom: 1px solid var(--line); }
+    .braden-row select { font: inherit; padding: .35rem; border-radius: 8px; border: 1px solid var(--line); }
+    @media (max-width: 700px) { .braden-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="mod-4" data-module="tegumentario">
+  <header class="topbar">
+    <a class="brand" href="../index.html">Anatomia <span>3ª</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#moduli">Tutti i moduli</a>
+      <a href="02-tegumentario.html" aria-current="page">2 · Tegumentario</a>
+      <a href="../docente.html">Docente</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">Modulo 2 · compito di circa 3 ore</div>
+    <h1>L'apparato tegumentario</h1>
+    <p>La pelle è l'organo più esteso del corpo: circa 2 m² che ci proteggono, regolano la temperatura e ci fanno sentire il mondo.
+      Prendersene cura, soprattutto nelle persone anziane o allettate, è una competenza professionale fondamentale.</p>
+  </div>
+
+  <main>
+    <div id="percorso-nav">
+      <h2>Il tuo percorso</h2>
+      <div class="progress"><span></span></div>
+      <div class="pn-steps"></div>
+      <div class="pn-info"></div>
+    </div>
+
+    <section class="lesson" id="avvio" data-step="avvio" data-gate data-title="Avvio" data-min="10">
+      <h2><span class="num">▶</span>Avvio del compito<span class="step-time">≈ 10 min</span></h2>
+      <div class="box-key"><strong>Come lavorare.</strong> Segui le tappe nell'ordine: ogni lezione termina con un breve <b>controllo</b>
+        che sblocca la successiva. Puoi interrompere e riprendere: tutto viene salvato <b>su questo dispositivo e in questo browser</b>.
+        Alla fine troverai il <b>riepilogo da consegnare</b>.</div>
+      <h3>Obiettivi del modulo</h3>
+      <ul>
+        <li>descrivere i tre strati della cute (<strong>epidermide, derma, ipoderma</strong>) e le loro cellule;</li>
+        <li>spiegare le <strong>funzioni</strong> della pelle e il ruolo degli <strong>annessi</strong> (peli, unghie, ghiandole);</li>
+        <li>conoscere gli effetti del <strong>sole</strong>, riconoscere le principali <strong>lesioni</strong> e classificare le <strong>ustioni</strong>;</li>
+        <li>prevenire le <strong>lesioni da pressione</strong> e prendersi cura della pelle della persona assistita.</li>
+      </ul>
+      <h3>Chi sei?</h3>
+      <div id="studente"></div>
+      <h3>Test d'ingresso</h3>
+      <p>Cinque domande per capire da dove parti. Non conta per il voto.</p>
+      <div id="entry-test"></div>
+    </section>
+
+    <!-- ========== LEZIONE 1 ========== -->
+    <section class="lesson" id="lezione-1" data-step="l1" data-lesson="1" data-gate data-title="Lezione 1 · La struttura della cute" data-min="30">
+      <h2><span class="num">1</span>La struttura della cute<span class="step-time">≈ 30 min</span></h2>
+      <p>L'<strong>apparato tegumentario</strong> è formato dalla <strong>cute</strong> (la pelle) e dai suoi <strong>annessi</strong>: peli, unghie, ghiandole
+        sebacee e sudoripare. Nell'adulto la cute ricopre circa <b>2 m²</b> e il suo spessore varia da meno di un millimetro (palpebre) a diversi millimetri
+        (pianta dei piedi, schiena). Si divide in tre strati sovrapposti, molto diversi tra loro.</p>
+      <div class="grid-2">
+        <figure>
+          <svg id="skin-svg" viewBox="0 0 440 360" role="group" aria-label="Sezione della cute: clicca sulle strutture">
+            <rect x="0" y="0" width="440" height="40" fill="#f4f8fc"/>
+            <g data-key="ipoderma">
+              <rect x="0" y="210" width="440" height="150" fill="#fbecc4"/>
+              <g fill="#fde3a0" stroke="#e1bd63" stroke-width="2">
+                <circle cx="150" cy="245" r="17"/><circle cx="186" cy="242" r="16"/><circle cx="260" cy="242" r="17"/><circle cx="380" cy="240" r="17"/><circle cx="415" cy="262" r="16"/>
+                <circle cx="110" cy="285" r="17"/><circle cx="160" cy="300" r="18"/><circle cx="310" cy="300" r="17"/><circle cx="350" cy="320" r="16"/><circle cx="400" cy="305" r="17"/>
+                <circle cx="120" cy="335" r="16"/><circle cx="190" cy="338" r="15"/><circle cx="270" cy="340" r="16"/>
+              </g>
+            </g>
+            <rect data-key="derma" x="0" y="70" width="440" height="142" fill="#f4bcb0"/>
+            <g data-key="epidermide">
+              <path d="M0,40 H440 V82 Q430,70 420,82 T400,82 T380,82 T360,82 T340,82 T320,82 T300,82 T280,82 T260,82 T240,82 T220,82 T200,82 T180,82 T160,82 T140,82 T120,82 T100,82 T80,82 T60,82 T40,82 T20,82 T0,82 Z" fill="#f2d1bb"/>
+              <rect x="0" y="40" width="440" height="7" fill="#e3b796"/>
+              <g fill="#7a4b2a"><circle cx="36" cy="78" r="3"/><circle cx="196" cy="80" r="3"/><circle cx="276" cy="78" r="3"/><circle cx="356" cy="80" r="3"/></g>
+            </g>
+            <g data-key="vasi" fill="none" stroke-width="5" stroke-linecap="round">
+              <path d="M0,192 C80,182 160,200 440,188" stroke="#d23c3c"/>
+              <path d="M0,202 C90,212 170,196 440,200" stroke="#3f7fd6"/>
+              <path d="M230,190 C228,140 248,100 250,88 C252,100 268,140 262,198" stroke="#b5496e" stroke-width="3"/>
+              <path d="M380,189 C378,140 392,100 395,90 C398,100 410,140 404,199" stroke="#b5496e" stroke-width="3"/>
+            </g>
+            <g data-key="pelo">
+              <path d="M104,82 L108,196 Q118,214 128,196 L132,82Z" fill="#e7a593"/>
+              <path d="M118,40 L118,198" stroke="#5a3a22" stroke-width="6"/>
+              <path d="M118,42 Q122,18 142,2" stroke="#5a3a22" stroke-width="6" fill="none"/>
+              <ellipse cx="118" cy="200" rx="12" ry="9" fill="#7a4b2a"/>
+            </g>
+            <g data-key="sebacea">
+              <path d="M130,108 H140" stroke="#c9a933" stroke-width="4"/>
+              <ellipse cx="152" cy="118" rx="14" ry="17" fill="#f7e08a" stroke="#c9a933" stroke-width="2"/>
+              <ellipse cx="160" cy="134" rx="9" ry="10" fill="#f7e08a" stroke="#c9a933" stroke-width="2"/>
+            </g>
+            <path data-key="erettore" d="M126,176 L196,92" stroke="#c0392b" stroke-width="8" stroke-linecap="round"/>
+            <g data-key="sudoripara" fill="none" stroke="#3a86c8" stroke-width="5" stroke-linecap="round">
+              <path d="M320,40 C326,60 314,80 320,100 C326,120 314,140 320,160 C326,180 314,200 320,232"/>
+              <path d="M320,232 C300,232 298,252 312,256 C330,262 340,246 330,240 C318,232 302,262 318,268 C336,274 344,256 336,252"/>
+            </g>
+            <g data-key="pacini">
+              <ellipse cx="230" cy="300" rx="22" ry="14" fill="#f9f1e3" stroke="#a38a5c" stroke-width="2"/>
+              <ellipse cx="230" cy="300" rx="14" ry="8" fill="none" stroke="#a38a5c" stroke-width="2"/>
+              <ellipse cx="230" cy="300" rx="6" ry="3" fill="#a38a5c"/>
+              <path d="M252,300 C280,300 300,320 320,350" stroke="#e6b800" stroke-width="4" fill="none"/>
+            </g>
+            <g data-key="nervo" fill="none" stroke="#e6b800" stroke-width="4" stroke-linecap="round">
+              <path d="M440,340 C410,300 390,250 384,200 C380,160 378,120 376,92"/>
+              <path d="M376,96 L366,76 M376,96 L384,74 M376,96 L376,72"/>
+            </g>
+            <text class="lab" x="8" y="64">Epidermide</text>
+            <text class="lab" x="8" y="140">Derma</text>
+            <text class="lab" x="8" y="236">Ipoderma</text>
+          </svg>
+          <figcaption>Sezione della cute (schema, non in scala). Clicca su strati, annessi, vasi e recettori.</figcaption>
+        </figure>
+        <div>
+          <div class="info-panel" id="skin-info"><p class="hint">👆 Clicca su uno strato o su una struttura.</p></div>
+          <div class="box-key"><strong>Ricorda:</strong> l'epidermide <b>non ha vasi sanguigni</b>: le sue cellule ricevono nutrimento dal derma sottostante.
+            Per questo un graffio superficiale non sanguina, mentre un taglio che raggiunge il derma sì.</div>
+        </div>
+      </div>
+
+      <h3>L'epidermide: uno strato che si rinnova sempre</h3>
+      <p>L'<strong>epidermide</strong> è un <b>epitelio pavimentoso pluristratificato cheratinizzato</b>. Le sue cellule principali, i <strong>cheratinociti</strong>,
+        nascono nello strato più profondo (<b>basale</b>), salgono verso la superficie, si riempiono di <b>cheratina</b> (una proteina dura e impermeabile),
+        muoiono e alla fine si staccano come squame. Il viaggio dura circa <b>4 settimane</b>. Nello strato basale si trovano anche i <strong>melanociti</strong>,
+        che producono il pigmento <b>melanina</b>, e nell'epidermide ci sono cellule di difesa (<b>cellule di Langerhans</b>) e cellule sensitive (<b>di Merkel</b>).</p>
+      <div class="grid-2">
+        <figure>
+          <svg id="renew-svg" viewBox="0 0 360 250" aria-label="Animazione: il viaggio di un cheratinocita attraverso gli strati dell'epidermide">
+            <g id="renew-layers"></g>
+            <circle id="renew-cell" cx="200" cy="225" r="13" fill="#b83b6e" stroke="#fff" stroke-width="2" style="transition: cy .6s, r .6s, fill .6s"/>
+          </svg>
+          <figcaption>Gli strati dell'epidermide, dal più profondo (in basso) al più superficiale (in alto).</figcaption>
+        </figure>
+        <div>
+          <h4>Segui una cellula</h4>
+          <div class="box-key" id="renew-text" aria-live="polite" style="min-height:6rem"></div>
+          <div class="btn-row"><button class="btn ghost" type="button" id="renew-prev">◀</button><button class="btn" type="button" id="renew-next">Avanti ▶</button></div>
+        </div>
+      </div>
+
+      <h3>Il derma e l'ipoderma</h3>
+      <p>Il <strong>derma</strong> è un tessuto connettivo ricco di fibre di <b>collagene</b> (resistenza) ed <b>elastina</b> (elasticità). In superficie forma le
+        <b>papille dermiche</b>, che si incastrano con l'epidermide e disegnano le <b>impronte digitali</b>. Contiene vasi sanguigni e linfatici, nervi,
+        recettori, follicoli piliferi e ghiandole. Con l'età collagene ed elastina diminuiscono: compaiono le rughe e la pelle diventa più sottile e fragile.</p>
+      <p>L'<strong>ipoderma</strong> (o tessuto sottocutaneo) è fatto soprattutto di <b>tessuto adiposo</b>: è una riserva di energia, isola dal freddo,
+        ammortizza i colpi e collega la cute ai muscoli. Nella persona molto magra le ossa sporgenti sono protette da uno strato sottilissimo: un fattore di rischio
+        per le lesioni da pressione (Lezione 4).</p>
+      <div class="checkpoint" data-lesson="1"></div>
+    </section>
+
+    <!-- ========== LEZIONE 2 ========== -->
+    <section class="lesson" id="lezione-2" data-step="l2" data-lesson="2" data-gate data-title="Lezione 2 · Funzioni e annessi" data-min="30">
+      <h2><span class="num">2</span>Funzioni della pelle e annessi cutanei<span class="step-time">≈ 30 min</span></h2>
+      <div class="grid-3">
+        <div class="card"><h4>🛡 Protezione</h4>Barriera contro microbi, urti, sostanze chimiche, raggi UV (melanina) e perdita di acqua. Il <b>film idrolipidico</b> (sebo + sudore) ha un pH acido (circa 5,5) che ostacola i batteri.</div>
+        <div class="card"><h4>🌡 Termoregolazione</h4>Vasi del derma e ghiandole sudoripare aiutano a mantenere la temperatura interna vicina a 37 °C.</div>
+        <div class="card"><h4>✋ Sensibilità</h4>Recettori per tatto, pressione, vibrazione, caldo, freddo e dolore: la pelle è un grande organo di senso.</div>
+        <div class="card"><h4>☀ Vitamina D</h4>Con i raggi UVB la pelle produce vitamina D, indispensabile per assorbire il calcio e mantenere le ossa sane.</div>
+        <div class="card"><h4>💧 Escrezione</h4>Con il sudore si eliminano acqua, sali e piccole quantità di scorie (urea).</div>
+        <div class="card"><h4>🔄 Riserva e comunicazione</h4>L'ipoderma accumula grassi; arrossire, impallidire e sudare comunicano emozioni e stati di salute.</div>
+      </div>
+
+      <h3>Simulatore: la pelle regola la temperatura</h3>
+      <p>Muovi il cursore della temperatura esterna e osserva come cambiano i vasi del derma, il sudore e i peli.</p>
+      <div class="grid-2">
+        <figure>
+          <svg id="thermo-svg" viewBox="0 0 320 200" aria-label="Simulazione della termoregolazione cutanea">
+            <rect x="0" y="0" width="320" height="50" fill="#eef4fb" id="th-air"/>
+            <rect x="0" y="50" width="320" height="24" fill="#f2d1bb"/>
+            <rect x="0" y="74" width="320" height="126" fill="#f4bcb0"/>
+            <ellipse class="vessel" id="th-vessel" cx="160" cy="130" rx="130" ry="10" fill="#d23c3c"/>
+            <g id="th-sweat"><path class="sweat" d="M70,48 q6,-12 12,0 a6,6 0 1 1 -12,0Z"/><path class="sweat" d="M160,48 q6,-12 12,0 a6,6 0 1 1 -12,0Z"/><path class="sweat" d="M250,48 q6,-12 12,0 a6,6 0 1 1 -12,0Z"/></g>
+            <g id="th-hairs" stroke="#5a3a22" stroke-width="4" stroke-linecap="round">
+              <line class="hair" x1="40" y1="50" x2="56" y2="22"/><line class="hair" x1="115" y1="50" x2="131" y2="22"/><line class="hair" x1="205" y1="50" x2="221" y2="22"/><line class="hair" x1="290" y1="50" x2="306" y2="22"/>
+            </g>
+            <text class="lab" x="8" y="190">vaso del derma</text>
+          </svg>
+          <div class="range-row"><label for="tamb">Temperatura esterna</label><input type="range" id="tamb" min="0" max="40" value="22"><output id="tamb-out">22 °C</output></div>
+        </figure>
+        <div class="box-key" id="thermo-text" aria-live="polite"></div>
+      </div>
+      <figure>
+        <div id="chart-sweat"></div>
+        <figcaption>Valori indicativi per un adulto: variano molto con l'allenamento, l'umidità e l'abbigliamento.</figcaption>
+      </figure>
+      <div class="box-key box-curious"><strong>Perché gli anziani rischiano di più con il caldo?</strong> Con l'età le ghiandole sudoripare lavorano meno e il senso
+        della sete si riduce: il corpo disperde peggio il calore e si disidrata più facilmente.</div>
+
+      <h3>Gli annessi cutanei</h3>
+      <table class="plan">
+        <tr><th>Annesso</th><th>Struttura</th><th>Funzione e curiosità</th></tr>
+        <tr><td><b>Peli e capelli</b></td><td>Fusto di cheratina che nasce dal <b>bulbo</b>, in fondo al follicolo nel derma. Al follicolo sono collegati una ghiandola sebacea e il <b>muscolo erettore</b>.</td><td>Proteggono (ciglia, sopracciglia, peli del naso) e isolano. Con il freddo o la paura il muscolo erettore li solleva: «pelle d'oca».</td></tr>
+        <tr><td><b>Unghie</b></td><td>Lamine di cheratina dura prodotte dalla <b>matrice</b>; la <b>lunula</b> è la parte bianca a mezzaluna.</td><td>Proteggono le punte delle dita e aiutano a prendere piccoli oggetti. Crescono circa 3 mm al mese (più lente quelle dei piedi). Il loro colore dà informazioni sulla circolazione.</td></tr>
+        <tr><td><b>Ghiandole sebacee</b></td><td>Sboccano nel follicolo pilifero; assenti su palmi e piante.</td><td>Producono <b>sebo</b>, che lubrifica pelle e capelli. Se il follicolo si ostruisce e si infiamma si forma l'<b>acne</b>.</td></tr>
+        <tr><td><b>Ghiandole sudoripare eccrine</b></td><td>Tubulo avvolto a gomitolo nel derma profondo, con un dotto che si apre in un poro. Diffuse ovunque (molte su palmi, piante e fronte).</td><td>Sudore acquoso: <b>termoregolazione</b>.</td></tr>
+        <tr><td><b>Ghiandole sudoripare apocrine</b></td><td>Sboccano nei follicoli di ascelle, inguine e areole; si attivano dalla pubertà.</td><td>Sudore più denso, inodore: l'odore nasce quando i batteri lo decompongono.</td></tr>
+      </table>
+      <h3>I recettori della pelle</h3>
+      <p>Le <b>terminazioni nervose libere</b> raggiungono l'epidermide e percepiscono <b>dolore</b>, <b>caldo</b> e <b>freddo</b>. I <b>corpuscoli di Meissner</b>
+        (nelle papille, numerosi su polpastrelli e labbra) percepiscono il tatto fine; i <b>corpuscoli di Pacini</b> (nell'ipoderma) la pressione e le vibrazioni.
+        Una sensibilità ridotta (ad esempio nel diabete o dopo un ictus) espone a ferite e ustioni che la persona non avverte.</p>
+      <div class="checkpoint" data-lesson="2"></div>
+    </section>
+
+    <!-- ========== LEZIONE 3 ========== -->
+    <section class="lesson" id="lezione-3" data-step="l3" data-lesson="3" data-gate data-title="Lezione 3 · Sole, lesioni e ustioni" data-min="35">
+      <h2><span class="num">3</span>Pelle e sole, lesioni e ustioni<span class="step-time">≈ 35 min</span></h2>
+      <h3>Melanina e fototipi</h3>
+      <p>Il colore della pelle dipende soprattutto dalla quantità e dal tipo di <strong>melanina</strong> prodotta dai melanociti (il numero di melanociti è simile in tutte le persone).
+        La melanina assorbe i raggi ultravioletti e protegge il DNA delle cellule. L'<b>abbronzatura</b> è una difesa: la pelle esposta ai raggi UV produce più melanina.</p>
+      <table class="plan">
+        <tr><th>Fototipo</th><th>Caratteristiche</th><th>Reazione al sole</th></tr>
+        <tr><td>I</td><td>Pelle molto chiara, spesso lentiggini, capelli rossi o biondi</td><td>Si scotta sempre, non si abbronza</td></tr>
+        <tr><td>II</td><td>Pelle chiara, capelli biondi o castano chiari</td><td>Si scotta facilmente, si abbronza poco</td></tr>
+        <tr><td>III</td><td>Pelle chiara-media, capelli castani</td><td>A volte si scotta, si abbronza gradualmente</td></tr>
+        <tr><td>IV</td><td>Pelle olivastra, capelli castano scuri</td><td>Raramente si scotta, si abbronza bene</td></tr>
+        <tr><td>V</td><td>Pelle scura</td><td>Molto raramente si scotta</td></tr>
+        <tr><td>VI</td><td>Pelle molto scura</td><td>Non si scotta (ma anche qui serve protezione per occhi e salute)</td></tr>
+      </table>
+      <p>I raggi <b>UVB</b> causano le <b>scottature</b> (eritema solare); i raggi <b>UVA</b> penetrano più in profondità e causano <b>invecchiamento cutaneo</b>
+        (rughe, macchie). Entrambi aumentano il rischio di <b>tumori della pelle</b>. Prevenzione: evitare il sole nelle ore centrali, usare indumenti, cappello,
+        occhiali e creme solari ad ampio spettro (da rinnovare spesso), non usare lampade abbronzanti, proteggere soprattutto i bambini.</p>
+      <div class="box-key"><strong>La regola ABCDE per controllare i nei.</strong> Bisogna farli vedere al medico se presentano:
+        <b>A</b>symmetry (asimmetria), <b>B</b>orders (bordi irregolari), <b>C</b>olour (colore non uniforme), <b>D</b>imension (diametro sopra i 6 mm),
+        <b>E</b>volution (cambiamenti nel tempo). Il <b>melanoma</b>, il tumore che nasce dai melanociti, se scoperto presto si cura molto meglio.</div>
+
+      <h3>Le lesioni elementari della cute</h3>
+      <table class="plan">
+        <tr><th>Lesione</th><th>Che cos'è</th><th>Esempio</th></tr>
+        <tr><td>Macchia (macula)</td><td>Cambiamento di colore, piatta, non rilevata</td><td>lentiggine, eritema</td></tr>
+        <tr><td>Papula</td><td>Piccolo rilievo solido (meno di 1 cm)</td><td>puntura d'insetto</td></tr>
+        <tr><td>Vescicola / bolla</td><td>Rilievo pieno di liquido limpido (bolla se più grande di 1 cm)</td><td>varicella, ustione di 2° grado</td></tr>
+        <tr><td>Pustola</td><td>Rilievo pieno di pus</td><td>acne, follicolite</td></tr>
+        <tr><td>Crosta</td><td>Siero, sangue o pus seccati in superficie</td><td>ferita in guarigione</td></tr>
+        <tr><td>Ulcera</td><td>Perdita di sostanza che raggiunge il derma o più in profondità, guarisce lentamente con cicatrice</td><td>lesione da pressione, ulcera venosa</td></tr>
+      </table>
+
+      <h3>Le ustioni</h3>
+      <p>Un'<strong>ustione</strong> è una lesione causata da calore, sostanze chimiche, elettricità o radiazioni. La gravità dipende dalla <b>profondità</b> (grado)
+        e dall'<b>estensione</b> (percentuale della superficie corporea).</p>
+      <div class="grid-3">
+        <div class="card stage"><h4>1° grado</h4>
+          <svg viewBox="0 0 160 100" aria-hidden="true"><rect y="0" width="160" height="22" fill="#f2d1bb"/><rect y="22" width="160" height="40" fill="#f4bcb0"/><rect y="62" width="160" height="38" fill="#fbecc4"/><rect x="40" y="0" width="80" height="12" fill="#f47230" opacity=".8"/></svg>
+          Solo <b>epidermide</b>: pelle arrossata, calda, dolorosa, senza bolle (come una scottatura solare). Guarisce in pochi giorni senza cicatrici.</div>
+        <div class="card stage"><h4>2° grado</h4>
+          <svg viewBox="0 0 160 100" aria-hidden="true"><rect y="0" width="160" height="22" fill="#f2d1bb"/><rect y="22" width="160" height="40" fill="#f4bcb0"/><rect y="62" width="160" height="38" fill="#fbecc4"/><path d="M40,0 Q80,-24 120,0 V40 H40Z" fill="#f47230" opacity=".8"/><path d="M52,0 Q80,-18 108,0" fill="#fdf2c4" stroke="#c9a933"/></svg>
+          <b>Epidermide e parte del derma</b>: <b>bolle (flittene)</b>, dolore intenso. Guarisce in 2-3 settimane; se profonda può lasciare cicatrici.</div>
+        <div class="card stage"><h4>3° grado</h4>
+          <svg viewBox="0 0 160 100" aria-hidden="true"><rect y="0" width="160" height="22" fill="#f2d1bb"/><rect y="22" width="160" height="40" fill="#f4bcb0"/><rect y="62" width="160" height="38" fill="#fbecc4"/><rect x="40" y="0" width="80" height="80" fill="#5b4636" opacity=".85"/></svg>
+          <b>Tutto lo spessore della cute</b>, a volte anche i tessuti sotto: pelle bianca, cerea o scura, <b>poco dolorosa</b> perché i nervi sono distrutti. Serve spesso un innesto.</div>
+      </div>
+
+      <h3>Quanto è estesa? La regola del 9</h3>
+      <p>Negli adulti la superficie del corpo si divide in zone che valgono il <b>9%</b> o multipli di 9. Clicca sulle zone del corpo per «ustionarle» e leggere la percentuale totale.
+        Un'ustione di 2° grado che supera circa il 10-15% nell'adulto (meno nei bambini e negli anziani) è un'emergenza: c'è rischio di grave perdita di liquidi.</p>
+      <div class="grid-2">
+        <figure>
+          <svg id="nove-svg" viewBox="0 0 420 362" role="group" aria-label="Regola del 9: clicca sulle zone del corpo"></svg>
+          <figcaption>Vista anteriore (sinistra) e posteriore (destra). Ogni metà di testa e di arto superiore vale 4,5%.</figcaption>
+        </figure>
+        <div>
+          <p>Superficie ustionata:</p>
+          <div class="nove-tot" id="nove-tot">0%</div>
+          <div class="btn-row"><button class="btn ghost" type="button" id="nove-reset">Azzera</button></div>
+          <div id="chart-nove"></div>
+        </div>
+      </div>
+      <div class="box-key"><strong>Primo soccorso in un'ustione lieve:</strong> raffreddare con acqua corrente fresca (non ghiacciata) per 10-20 minuti; togliere anelli e
+        bracciali prima che la parte si gonfi; non bucare le bolle; non applicare ghiaccio, olio, burro o dentifricio; coprire con una garza sterile.
+        Per ustioni estese, profonde, al viso, alle mani, ai genitali o da elettricità: chiamare il <b>112</b>.</div>
+      <div class="checkpoint" data-lesson="3"></div>
+    </section>
+
+    <!-- ========== LEZIONE 4 ========== -->
+    <section class="lesson" id="lezione-4" data-step="l4" data-lesson="4" data-gate data-title="Lezione 4 · Lesioni da pressione" data-min="35">
+      <h2><span class="num">4</span>Lesioni da pressione e cura della pelle<span class="step-time">≈ 35 min</span></h2>
+      <p>Una <strong>lesione da pressione</strong> (un tempo detta «piaga da decubito») è un danno della cute e dei tessuti sottostanti, di solito sopra una
+        <b>prominenza ossea</b>, causato da una <b>pressione prolungata</b>, spesso insieme a forze di stiramento. Quando la pelle resta schiacciata tra l'osso e il
+        materasso (o la sedia), i capillari si chiudono, i tessuti non ricevono ossigeno e iniziano a morire: possono bastare <b>poche ore</b>.</p>
+      <div class="grid-2">
+        <div class="card"><h4>Cause</h4><ul>
+          <li><b>Pressione</b> prolungata sullo stesso punto;</li>
+          <li><b>Forze di taglio</b>: la pelle resta ferma mentre lo scheletro scivola (persona che scivola in basso nel letto con lo schienale alzato);</li>
+          <li><b>Frizione</b>: sfregamento, ad esempio trascinando la persona invece di sollevarla;</li>
+          <li><b>Umidità</b>: sudore, urina e feci macerano la pelle e la rendono fragile.</li></ul></div>
+        <div class="card"><h4>Chi è più a rischio</h4><ul>
+          <li>persone allettate o in carrozzina, che non riescono a cambiare posizione;</li>
+          <li>persone con sensibilità ridotta (ictus, diabete, lesioni del midollo) o confuse;</li>
+          <li>anziani, persone malnutrite, disidratate o molto magre;</li>
+          <li>persone con incontinenza o con cattiva circolazione.</li></ul></div>
+      </div>
+
+      <h3>Dove si formano?</h3>
+      <p>Scegli la posizione e osserva i punti di appoggio più a rischio.</p>
+      <div class="btn-row"><div class="seg" role="group" aria-label="Posizione" id="lpp-seg">
+        <button type="button" class="on" data-p="supina">Supina</button><button type="button" data-p="laterale">Laterale</button><button type="button" data-p="seduta">Seduta</button>
+      </div></div>
+      <div class="grid-2">
+        <figure><svg id="lpp-svg" viewBox="0 0 420 220" aria-label="Punti a rischio di lesione da pressione"></svg></figure>
+        <div class="box-key" id="lpp-text" aria-live="polite"></div>
+      </div>
+
+      <h3>Gli stadi</h3>
+      <div class="grid-4" id="stadi"></div>
+
+      <h3>Prevenzione: che cosa fa l'operatore</h3>
+      <div class="grid-2">
+        <div class="card"><h4>Valutare e muovere</h4><ul>
+          <li>valutare il rischio con una scala (la più usata è la <b>scala di Braden</b>, che proverai nel laboratorio);</li>
+          <li>ispezionare la pelle ogni giorno, soprattutto sopra le prominenze ossee;</li>
+          <li><b>cambiare posizione</b> regolarmente (di solito almeno ogni 2 ore, secondo il piano assistenziale), alternando supina e laterale a 30°;</li>
+          <li>usare <b>superfici antidecubito</b> (materassi, cuscini) e talloni «in scarico»;</li>
+          <li><b>sollevare</b> la persona, non trascinarla; tenere lo schienale non oltre 30° quando possibile.</li></ul></div>
+        <div class="card"><h4>Curare la pelle</h4><ul>
+          <li>igiene con detergenti delicati e acqua tiepida; <b>asciugare tamponando</b>, senza strofinare, anche tra le pieghe;</li>
+          <li>cambiare subito ausili e lenzuola bagnati; proteggere la pelle dall'umidità con prodotti barriera;</li>
+          <li>idratare la pelle secca; <b>non massaggiare</b> le zone arrossate sopra le ossa;</li>
+          <li>lenzuola ben tese e senza briciole; controllare tubi, cateteri e presidi che premono;</li>
+          <li>favorire una buona <b>alimentazione</b> (proteine) e un'adeguata <b>idratazione</b>.</li></ul></div>
+      </div>
+      <div class="box-key box-curious"><strong>Il test della digitopressione.</strong> Se premendo con un dito su un'area arrossata il rossore scompare e poi ritorna,
+        la circolazione funziona. Se il rossore <b>non scompare</b>, è già una lesione di stadio 1: va segnalata subito.</div>
+      <div class="checkpoint" data-lesson="4"></div>
+    </section>
+
+    <!-- ========== LABORATORIO ========== -->
+    <section class="lesson" id="laboratorio" data-step="laboratorio" data-title="Laboratorio" data-min="35">
+      <h2><span class="num">✎</span>Laboratorio: esercitati<span class="step-time">≈ 35 min</span></h2>
+      <p>Svolgi tutte le attività: i punteggi entrano nel riepilogo. Puoi ripeterle (conta il risultato migliore).</p>
+      <div class="activity"><div class="act-title">A. Schema muto: la cute</div><div id="act-muto"></div></div>
+      <div class="activity"><div class="act-title">B. Gli strati dell'epidermide, dal più profondo al più superficiale</div><div id="act-strati"></div></div>
+      <div class="activity"><div class="act-title">C. Abbina: annessi e cellule della pelle</div><div id="act-match"></div></div>
+      <div class="activity"><div class="act-title">D. Classifica le ustioni</div><div id="act-ustioni"></div></div>
+      <div class="activity"><div class="act-title">E. Calcola l'estensione con la regola del 9</div>
+        <p>Per ogni situazione seleziona le zone colpite sulla figura e premi «Verifica».</p>
+        <div class="box-key" id="nl-task"></div>
+        <div class="grid-2"><svg id="nove-lab" viewBox="0 0 420 362" role="group" aria-label="Regola del 9: esercizio"></svg>
+          <div><div class="nove-tot" id="nl-tot">0%</div><div class="btn-row"><button class="btn" type="button" id="nl-check">Verifica</button><button class="btn ghost" type="button" id="nl-reset">Azzera</button></div><div class="feedback" id="nl-res" role="status"></div></div></div>
+      </div>
+      <div class="activity"><div class="act-title">F. La scala di Braden per la signora Anna</div>
+        <p>Leggi la descrizione e scegli il punteggio di ogni voce (punteggio basso = più rischio). Poi premi «Calcola».</p>
+        <div class="case-card"><p>La signora Anna, 88 anni, dopo un ictus è <b>allettata</b> e non si gira da sola: riesce solo a fare piccoli movimenti con il braccio sinistro.
+          È sveglia e risponde, ma non sempre riesce a comunicare il dolore. È <b>incontinente</b>: le lenzuola vanno cambiate più volte al giorno.
+          Mangia circa <b>metà</b> dei pasti. Quando la si sistema nel letto tende a <b>scivolare in basso</b> e va riposizionata più volte con l'aiuto di due operatori.</p></div>
+        <div id="braden"></div>
+        <div class="btn-row"><button class="btn" type="button" id="br-go">Calcola</button></div>
+        <div class="feedback" id="br-res" role="status"></div>
+      </div>
+      <div class="activity"><div class="act-title">G. Flashcard del glossario (facoltativo)</div><div id="act-flash"></div></div>
+    </section>
+
+    <!-- ========== CASO ========== -->
+    <section class="lesson" id="caso" data-step="caso" data-title="Caso professionale" data-min="20">
+      <h2><span class="num">★</span>Caso professionale<span class="step-time">≈ 20 min</span></h2>
+      <div class="case-card">
+        <h4>La pelle della signora Anna</h4>
+        <p>Sei in tirocinio nella RSA dove vive la signora Anna (la stessa del laboratorio): 88 anni, allettata dopo un ictus, incontinente, mangia poco e beve poco.
+          Durante l'igiene del mattino noti sulla zona del <b>sacro</b> un'area di pelle <b>arrossata</b>, di circa 3 cm, calda al tatto. Premi delicatamente con un dito:
+          il rossore <b>non scompare</b>. Anche i <b>talloni</b> sono arrossati. La pelle delle gambe è sottile, secca e si arrossa facilmente.</p>
+      </div>
+      <p>Rispondi con frasi complete (almeno 2-3 righe per risposta). Le risposte vengono salvate automaticamente.</p>
+      <div class="open-q" data-id="c1"><span class="oq-text">1. Che cosa hai osservato sul sacro? Di che stadio si tratta e perché? Come mai si è formata proprio in quella zona?</span></div>
+      <div class="open-q" data-id="c2"><span class="oq-text">2. Quali fattori di rischio presenta la signora Anna? Collegali alle voci della scala di Braden.</span></div>
+      <div class="open-q" data-id="c3"><span class="oq-text">3. Quali interventi metteresti in atto (o proporresti all'équipe) per evitare che la lesione peggiori e che se ne formino altre? Indica anche che cosa NON fare.</span></div>
+      <div class="open-q" data-id="c4"><span class="oq-text">4. Perché la pelle di una persona anziana è più fragile? Fai riferimento agli strati della cute e agli annessi.</span></div>
+    </section>
+
+    <section class="lesson" id="verifica" data-step="verifica" data-title="Verifica finale" data-min="20">
+      <h2><span class="num">✓</span>Verifica finale<span class="step-time">≈ 20 min</span></h2>
+      <div id="final-test"></div>
+    </section>
+
+    <section class="lesson" id="consegna" data-step="consegna" data-title="Consegna" data-min="5">
+      <h2><span class="num">✉</span>Consegna all'insegnante<span class="step-time">≈ 5 min</span></h2>
+      <p>Controlla il riepilogo, poi <b>copialo</b> e incollalo nella consegna del compito, oppure salvalo in PDF.</p>
+      <div id="consegna-box"></div>
+    </section>
+
+    <section class="lesson" id="glossario">
+      <h2>Glossario</h2>
+      <dl class="glossary">
+        <dt>Epidermide</dt><dd>Strato più superficiale della cute, epitelio pluristratificato senza vasi.</dd>
+        <dt>Derma</dt><dd>Strato connettivo della cute, con collagene, elastina, vasi, nervi e annessi.</dd>
+        <dt>Ipoderma</dt><dd>Strato profondo della cute, formato soprattutto da tessuto adiposo.</dd>
+        <dt>Cheratina</dt><dd>Proteina dura e impermeabile presente in epidermide, peli e unghie.</dd>
+        <dt>Cheratinocita</dt><dd>Cellula principale dell'epidermide, che produce cheratina.</dd>
+        <dt>Melanina</dt><dd>Pigmento prodotto dai melanociti che dà colore alla pelle e protegge dai raggi UV.</dd>
+        <dt>Annessi cutanei</dt><dd>Peli, unghie, ghiandole sebacee e sudoripare.</dd>
+        <dt>Sebo</dt><dd>Sostanza grassa prodotta dalle ghiandole sebacee, lubrifica pelle e peli.</dd>
+        <dt>Fototipo</dt><dd>Classificazione della pelle in base alla reazione al sole (da I a VI).</dd>
+        <dt>Melanoma</dt><dd>Tumore maligno che nasce dai melanociti.</dd>
+        <dt>Flittene</dt><dd>Bolla piena di liquido, tipica dell'ustione di 2° grado.</dd>
+        <dt>Regola del 9</dt><dd>Metodo per stimare la percentuale di superficie corporea ustionata.</dd>
+        <dt>Lesione da pressione</dt><dd>Danno di cute e tessuti causato da pressione prolungata, di solito su una prominenza ossea.</dd>
+        <dt>Prominenza ossea</dt><dd>Punto in cui l'osso è vicino alla pelle (sacro, talloni, trocanteri, gomiti…).</dd>
+        <dt>Scala di Braden</dt><dd>Scala che valuta il rischio di lesioni da pressione (da 6 a 23: più basso il punteggio, più alto il rischio).</dd>
+        <dt>Forze di taglio</dt><dd>Forze che stirano i tessuti quando la pelle resta ferma e lo scheletro scivola.</dd>
+      </dl>
+      <div class="pager"><a href="01-organizzazione.html">◀ Modulo 1</a><a href="03-scheletro.html">Modulo 3 ▶</a></div>
+    </section>
+  </main>
+
+  <footer>Corso di Anatomia · classe 3ª · Modulo 2</footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/percorso.js"></script>
+  <script>
+  (function () {
+    const A = Anatomia;
+    const NS = "http://www.w3.org/2000/svg";
+    const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+    const $ = (s) => document.querySelector(s);
+
+    /* ---------- Sezione della cute ---------- */
+    A.infoMap("#skin-svg", "#skin-info", {
+      epidermide: { title: "Epidermide", text: "Strato più superficiale (in media 0,1 mm). Epitelio pluristratificato <b>senza vasi</b>: cheratinociti, melanociti (i puntini scuri), cellule di Langerhans e di Merkel. In alto lo <b>strato corneo</b> di cellule morte piene di cheratina." },
+      derma: { title: "Derma", text: "Tessuto connettivo con fibre di <b>collagene</b> ed <b>elastina</b>. Contiene vasi, nervi, recettori, follicoli e ghiandole. Le papille dermiche formano le impronte digitali." },
+      ipoderma: { title: "Ipoderma", text: "Tessuto <b>adiposo</b>: riserva di energia, isolante termico, cuscinetto contro gli urti. Collega la cute ai muscoli." },
+      pelo: { title: "Pelo e follicolo pilifero", text: "Il pelo è un fusto di cheratina che nasce dal <b>bulbo</b>, in fondo al follicolo che affonda nel derma." },
+      sebacea: { title: "Ghiandola sebacea", text: "Produce il <b>sebo</b> e lo versa nel follicolo: lubrifica pelle e peli e forma il film idrolipidico." },
+      erettore: { title: "Muscolo erettore del pelo", text: "Piccolo muscolo liscio: con il freddo o la paura si contrae e solleva il pelo (pelle d'oca)." },
+      sudoripara: { title: "Ghiandola sudoripara eccrina", text: "Gomitolo nel derma profondo con un dotto che si apre in un <b>poro</b>. Il sudore evapora e raffredda la pelle." },
+      vasi: { title: "Vasi sanguigni", text: "Arteriole (rosso), venule (blu) e anse capillari nelle papille: nutrono la cute e regolano la dispersione di calore." },
+      pacini: { title: "Corpuscolo di Pacini", text: "Recettore a «cipolla» dell'ipoderma: percepisce <b>pressione</b> profonda e <b>vibrazioni</b>." },
+      nervo: { title: "Terminazioni nervose libere", text: "Fibre nervose che arrivano fino all'epidermide: percepiscono <b>dolore</b>, <b>caldo</b> e <b>freddo</b>." },
+    });
+
+    /* ---------- Rinnovamento dell'epidermide ---------- */
+    const strati = [
+      { n: "Strato basale", c: "#c98f74", t: "Qui le cellule staminali si dividono di continuo (mitosi). Una delle due cellule figlie inizia a salire. Qui ci sono anche i <b>melanociti</b>. <b>Giorno 0.</b>" },
+      { n: "Strato spinoso", c: "#d9a487", t: "Le cellule sono unite da robuste giunzioni a «spina» che rendono l'epidermide resistente. Iniziano a produrre cheratina. <b>Circa giorno 7.</b>" },
+      { n: "Strato granuloso", c: "#e3b796", t: "Le cellule si appiattiscono e si riempiono di granuli; rilasciano lipidi che rendono la pelle <b>impermeabile</b>. Il nucleo si disgrega: la cellula muore. <b>Circa giorno 14.</b>" },
+      { n: "Strato lucido", c: "#ecc8aa", t: "Sottile strato trasparente presente solo dove la pelle è molto spessa: <b>palmi delle mani e piante dei piedi</b>. <b>Circa giorno 18.</b>" },
+      { n: "Strato corneo", c: "#f3dcc6", t: "Lamelle di cellule morte piene di <b>cheratina</b>: proteggono e trattengono l'acqua. Alla fine si staccano (desquamazione). <b>Circa giorno 28.</b>" },
+    ];
+    const lay = $("#renew-layers"), cell = $("#renew-cell");
+    strati.forEach((s, i) => {
+      const y = 200 - i * 45;
+      lay.append(mk("rect", { x: 0, y, width: 360, height: 45, fill: s.c, class: "renew-layer", stroke: "#fff", "stroke-width": 1 }));
+      const t = mk("text", { x: 10, y: y + 27, class: "lab" }); t.textContent = s.n; lay.append(t);
+    });
+    let rs = 0;
+    const renew = () => {
+      cell.setAttribute("cy", 222 - rs * 45);
+      cell.setAttribute("r", rs >= 2 ? 11 - rs : 13);
+      cell.setAttribute("fill", rs >= 2 ? "#a38a5c" : "#b83b6e");
+      $("#renew-text").innerHTML = `<b>${strati[rs].n}</b><br>${strati[rs].t}`;
+      $("#renew-prev").disabled = rs === 0;
+      $("#renew-next").textContent = rs === strati.length - 1 ? "Ricomincia ↺" : "Avanti ▶";
+    };
+    $("#renew-next").onclick = () => { rs = rs === strati.length - 1 ? 0 : rs + 1; renew(); };
+    $("#renew-prev").onclick = () => { if (rs > 0) rs--; renew(); };
+    renew();
+
+    /* ---------- Termoregolazione ---------- */
+    const tamb = $("#tamb"), vessel = $("#th-vessel");
+    function thermo() {
+      const t = +tamb.value;
+      $("#tamb-out").textContent = t + " °C";
+      const hot = t >= 28, cold = t <= 12;
+      vessel.setAttribute("ry", hot ? 18 : cold ? 4 : 10);
+      vessel.setAttribute("fill", hot ? "#e04848" : cold ? "#b0414a" : "#d23c3c");
+      $("#th-sweat").querySelectorAll(".sweat").forEach((d, i) => (d.style.opacity = t >= 30 ? 1 : t >= 27 && i === 1 ? 1 : 0));
+      $("#th-hairs").querySelectorAll(".hair").forEach((h) => (h.style.transform = cold ? "rotate(-28deg)" : "rotate(0)"));
+      $("#th-air").setAttribute("fill", hot ? "#fdeee2" : cold ? "#dfeaf8" : "#eef4fb");
+      $("#thermo-text").innerHTML = hot
+        ? "<strong>Fa caldo.</strong> I vasi del derma si <b>dilatano</b> (vasodilatazione): più sangue arriva vicino alla superficie e cede calore all'ambiente; la pelle diventa rossa e calda. Le ghiandole sudoripare producono <b>sudore</b>, che evaporando raffredda la pelle. Bisogna <b>bere</b> per reintegrare l'acqua persa."
+        : cold
+        ? "<strong>Fa freddo.</strong> I vasi del derma si <b>restringono</b> (vasocostrizione): il sangue resta in profondità e si disperde meno calore; la pelle diventa pallida e fredda. I muscoli erettori sollevano i peli (<b>pelle d'oca</b>) e, se il freddo continua, arrivano i <b>brividi</b> che producono calore."
+        : "<strong>Temperatura confortevole.</strong> I vasi hanno un calibro intermedio e la sudorazione è minima: il corpo non deve lavorare per mantenere i 37 °C interni.";
+    }
+    tamb.oninput = thermo; thermo();
+    A.barChart("#chart-sweat", [
+      { label: "Riposo", sub: "20 °C", value: 0.03 }, { label: "Riposo", sub: "35 °C", value: 0.3 },
+      { label: "Camminata", sub: "al caldo", value: 0.8 }, { label: "Sport intenso", sub: "al caldo", value: 1.5 },
+    ], { max: 2, unit: "L/h", yLabel: "litri di sudore all'ora", xName: "Situazione", title: "Quanta acqua si perde con il sudore?", height: 260 });
+
+    /* ---------- Regola del 9 ---------- */
+    const parts = [
+      { k: "testa", n: "testa e collo", v: 4.5, s: ["circle", { cx: 100, cy: 36, r: 26 }] },
+      { k: "tronco", n: "tronco", v: 18, s: ["rect", { x: 68, y: 66, width: 64, height: 112, rx: 12 }] },
+      { k: "bdx", n: "arto superiore destro", v: 4.5, s: ["rect", { x: 40, y: 68, width: 24, height: 124, rx: 10 }] },
+      { k: "bsx", n: "arto superiore sinistro", v: 4.5, s: ["rect", { x: 136, y: 68, width: 24, height: 124, rx: 10 }] },
+      { k: "gdx", n: "arto inferiore destro", v: 9, s: ["rect", { x: 70, y: 182, width: 28, height: 150, rx: 10 }] },
+      { k: "gsx", n: "arto inferiore sinistro", v: 9, s: ["rect", { x: 102, y: 182, width: 28, height: 150, rx: 10 }] },
+    ];
+    function buildNove(svg, onChange) {
+      [["Davanti", 0], ["Dietro", 220]].forEach(([lab, dx]) => {
+        const t = mk("text", { x: 100 + dx, y: 356, "text-anchor": "middle", class: "lab" }); t.textContent = lab;
+        parts.forEach((p) => {
+          const a = { ...p.s[1] };
+          if (dx) {
+            // nella vista posteriore il lato destro della persona appare a destra di chi guarda
+            if ("cx" in a) a.cx += dx; else a.x = (p.k.endsWith("dx") ? 200 - a.x - a.width : p.k.endsWith("sx") ? 200 - a.x - a.width : a.x) + dx;
+          }
+          const sh = mk(p.s[0], { ...a, class: "r", tabindex: 0, role: "button", "data-v": p.v });
+          sh.setAttribute("aria-label", `${p.n}, ${lab.toLowerCase()}: ${String(p.v).replace(".", ",")}%`);
+          const ti = mk("title", {}); ti.textContent = `${p.n} (${lab.toLowerCase()}) – ${String(p.v).replace(".", ",")}%`; sh.append(ti);
+          const tog = () => { sh.classList.toggle("burn"); onChange(); };
+          sh.addEventListener("click", tog); sh.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } });
+          svg.append(sh);
+        });
+        if (!dx) svg.append(Object.assign(mk("rect", { x: 92, y: 172, width: 16, height: 14, rx: 3, class: "r", "data-v": 1, tabindex: 0, role: "button", "aria-label": "genitali: 1%" }), {}));
+        svg.append(t);
+      });
+      const g = svg.querySelector('[aria-label="genitali: 1%"]');
+      const gt = mk("title", {}); gt.textContent = "genitali – 1%"; g.append(gt);
+      g.addEventListener("click", () => { g.classList.toggle("burn"); onChange(); });
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.classList.toggle("burn"); onChange(); } });
+      return () => [...svg.querySelectorAll(".r.burn")].reduce((s, n) => s + +n.dataset.v, 0);
+    }
+    const fmtP = (v) => String(Math.round(v * 10) / 10).replace(".", ",") + "%";
+    const noveSvg = $("#nove-svg");
+    const noveTot = buildNove(noveSvg, () => ($("#nove-tot").textContent = fmtP(noveTot())));
+    $("#nove-reset").onclick = () => { noveSvg.querySelectorAll(".burn").forEach((n) => n.classList.remove("burn")); $("#nove-tot").textContent = "0%"; };
+    A.stackChart("#chart-nove", [
+      { label: "Testa e collo", value: 9, color: "--series-1" }, { label: "Arti superiori", value: 18, color: "--series-2" },
+      { label: "Tronco (davanti e dietro)", value: 36, color: "--series-3" }, { label: "Arti inferiori", value: 36, color: "--series-4" },
+      { label: "Genitali", value: 1, color: "--series-5" },
+    ], { title: "Ripartizione della superficie corporea secondo la regola del 9" });
+
+    /* ---------- Lesioni da pressione: posizioni ---------- */
+    const lpp = {
+      supina: { draw: `<rect class="bed" x="10" y="150" width="400" height="22" rx="6"/>
+          <circle class="body" cx="52" cy="126" r="22"/><rect class="body" x="76" y="110" width="140" height="40" rx="16"/>
+          <rect class="body" x="96" y="138" width="100" height="12" rx="6"/><rect class="body" x="214" y="118" width="160" height="30" rx="12"/>
+          <path class="body" d="M370,118 l14,-26 l10,4 l-6,40Z"/>`,
+        pts: [[34, 146, "Occipite (nuca)"], [104, 150, "Scapole"], [150, 150, "Gomiti"], [210, 150, "Sacro e coccige"], [376, 146, "Talloni"]] },
+      laterale: { draw: `<rect class="bed" x="10" y="150" width="400" height="22" rx="6"/>
+          <circle class="body" cx="52" cy="120" r="22"/><rect class="body" x="76" y="98" width="140" height="52" rx="18"/>
+          <path class="body" d="M214,108 h80 l30,10 l50,0 v30 h-60 l-30,-10 h-70Z"/><path class="body" d="M370,118 l18,-10 l6,10 l-8,30Z"/>`,
+        pts: [[50, 144, "Orecchio"], [92, 150, "Spalla"], [214, 150, "Trocantere (anca)"], [300, 148, "Ginocchio (lato esterno)"], [380, 150, "Malleolo"]] },
+      seduta: { draw: `<rect class="bed" x="130" y="150" width="140" height="16" rx="4"/><rect class="bed" x="250" y="40" width="16" height="126" rx="4"/>
+          <rect class="bed" x="136" y="166" width="10" height="44"/><rect class="bed" x="254" y="166" width="10" height="44"/>
+          <circle class="body" cx="222" cy="40" r="22"/><rect class="body" x="200" y="64" width="46" height="88" rx="16"/>
+          <rect class="body" x="140" y="124" width="100" height="28" rx="12"/><rect class="body" x="136" y="124" width="24" height="80" rx="10"/>
+          <path class="body" d="M128,204 h36 v10 h-36Z"/>`,
+        pts: [[246, 86, "Scapole"], [244, 150, "Sacro e coccige"], [206, 152, "Tuberosità ischiatiche"], [130, 210, "Talloni e piante dei piedi"]] },
+    };
+    const lppTxt = {
+      supina: "In posizione <b>supina</b> (a pancia in su) il peso si scarica su occipite, scapole, gomiti, <b>sacro</b> e <b>talloni</b>. Sacro e talloni sono le sedi più frequenti di lesione.",
+      laterale: "In posizione <b>laterale</b> si caricano orecchio, spalla, <b>trocantere</b> (la sporgenza dell'anca), il lato del ginocchio e il malleolo. Per questo si usa la posizione laterale a 30°, con cuscini tra le ginocchia.",
+      seduta: "In posizione <b>seduta</b> (letto o carrozzina) il peso è su <b>tuberosità ischiatiche</b>, sacro e coccige, scapole e piedi. Chi sta in carrozzina va aiutato a spostare il peso spesso.",
+    };
+    function showLpp(k) {
+      const svg = $("#lpp-svg");
+      svg.innerHTML = lpp[k].draw + lpp[k].pts.map(([x, y, n]) => `<circle class="pp" cx="${x}" cy="${y}" r="8"><title>${n}</title></circle>`).join("");
+      $("#lpp-text").innerHTML = lppTxt[k] + "<ul>" + lpp[k].pts.map((p) => `<li>${p[2]}</li>`).join("") + "</ul>";
+      document.querySelectorAll("#lpp-seg button").forEach((b) => b.classList.toggle("on", b.dataset.p === k));
+    }
+    document.querySelectorAll("#lpp-seg button").forEach((b) => (b.onclick = () => showLpp(b.dataset.p)));
+    showLpp("supina");
+
+    /* ---------- Stadi ---------- */
+    const stageSvg = (d) => `<svg viewBox="0 0 160 110" aria-hidden="true"><rect y="0" width="160" height="14" fill="#f2d1bb"/><rect y="14" width="160" height="30" fill="#f4bcb0"/><rect y="44" width="160" height="26" fill="#fbecc4"/><rect y="70" width="160" height="24" fill="#d98c7a"/><rect y="94" width="160" height="16" fill="#efe7da"/>${d}</svg>`;
+    const stadi = [
+      ["Stadio 1", stageSvg('<rect x="40" y="0" width="80" height="10" fill="#c0392b" opacity=".7"/>'), "Pelle integra con <b>arrossamento che non scompare</b> alla pressione del dito. Può essere calda, dura o dolente."],
+      ["Stadio 2", stageSvg('<path d="M45,0 Q80,30 115,0Z" fill="#e88"/>'), "Perdita di parte del derma: <b>abrasione o bolla</b> superficiale, fondo rosa, senza tessuto morto."],
+      ["Stadio 3", stageSvg('<path d="M40,0 Q80,90 120,0Z" fill="#c75b5b"/>'), "Perdita di tutto lo spessore della cute: si vede il <b>grasso sottocutaneo</b>. Lesione profonda a cratere."],
+      ["Stadio 4", stageSvg('<path d="M36,0 Q80,150 124,0Z" fill="#8e2f2f"/>'), "Perdita di tessuto fino a <b>muscoli, tendini od ossa</b>. Alto rischio di infezione."],
+    ];
+    $("#stadi").innerHTML = stadi.map(([t, s, d]) => `<div class="card stage"><h4>${t}</h4>${s}${d}</div>`).join("");
+
+    /* ---------- Laboratorio ---------- */
+    Percorso.muteDiagram("#act-muto", "#skin-svg", [
+      { name: "Epidermide", x: 236, y: 60, lx: 236, ly: 18 }, { name: "Derma", x: 60, y: 150, lx: 24, ly: 150 },
+      { name: "Ipoderma", x: 60, y: 290, lx: 24, ly: 290 }, { name: "Pelo", x: 134, y: 14, lx: 176, ly: 16 },
+      { name: "Ghiandola sebacea", x: 154, y: 120, lx: 205, ly: 150 }, { name: "Muscolo erettore del pelo", x: 170, y: 124, lx: 270, ly: 116 },
+      { name: "Ghiandola sudoripara", x: 330, y: 252, lx: 392, ly: 240 }, { name: "Vasi sanguigni", x: 300, y: 194, lx: 350, ly: 160 },
+      { name: "Corpuscolo di Pacini", x: 230, y: 300, lx: 280, ly: 336 }, { name: "Terminazione nervosa", x: 378, y: 120, lx: 418, ly: 104 },
+    ], "muto-cute");
+    A.order("#act-strati", ["Strato basale", "Strato spinoso", "Strato granuloso", "Strato lucido", "Strato corneo"], "order-strati");
+    A.match("#act-match", [
+      { term: "Melanocita", def: "Produce il pigmento che protegge dai raggi UV" },
+      { term: "Cheratinocita", def: "Cellula principale dell'epidermide, produce cheratina" },
+      { term: "Ghiandola sebacea", def: "Lubrifica pelle e peli, sbocca nel follicolo" },
+      { term: "Ghiandola eccrina", def: "Produce sudore acquoso per la termoregolazione" },
+      { term: "Muscolo erettore", def: "Solleva il pelo con il freddo" },
+      { term: "Lunula", def: "Parte bianca a mezzaluna alla base dell'unghia" },
+      { term: "Corpuscolo di Pacini", def: "Percepisce pressione e vibrazioni" },
+    ], "match-annessi");
+    A.sort("#act-ustioni", [
+      { text: "Pelle rossa e dolorosa, senza bolle", cat: "1° grado" }, { text: "Scottatura solare lieve", cat: "1° grado" }, { text: "Guarisce in pochi giorni senza cicatrici", cat: "1° grado" },
+      { text: "Bolle (flittene)", cat: "2° grado" }, { text: "Coinvolge epidermide e parte del derma", cat: "2° grado" }, { text: "Dolore molto intenso", cat: "2° grado" },
+      { text: "Pelle bianca, cerea o carbonizzata", cat: "3° grado" }, { text: "Poco dolorosa: i nervi sono distrutti", cat: "3° grado" }, { text: "Spesso serve un innesto di pelle", cat: "3° grado" },
+    ], ["1° grado", "2° grado", "3° grado"], "sort-ustioni");
+
+    const tasks = [
+      { t: "Un uomo si rovescia una pentola d'acqua bollente su <b>tutto l'arto superiore destro</b> (davanti e dietro) e sulla <b>parte anteriore del tronco</b>.", v: 27 },
+      { t: "Una donna ha un'ustione su <b>tutta la parte posteriore del tronco</b> e sulla <b>parte posteriore di entrambi gli arti inferiori</b>.", v: 36 },
+      { t: "Un adulto è ustionato sulla <b>parte anteriore della testa, del tronco e di entrambi gli arti superiori</b>.", v: 31.5 },
+    ];
+    let ti = 0, tScore = 0;
+    const nlSvg = $("#nove-lab");
+    const nlTot = buildNove(nlSvg, () => ($("#nl-tot").textContent = fmtP(nlTot())));
+    const showTask = () => { $("#nl-task").innerHTML = `<b>Situazione ${ti + 1} di ${tasks.length}.</b> ${tasks[ti].t}`; nlSvg.querySelectorAll(".burn").forEach((n) => n.classList.remove("burn")); $("#nl-tot").textContent = "0%"; };
+    $("#nl-reset").onclick = () => { ti = 0; tScore = 0; $("#nl-res").textContent = ""; $("#nl-res").className = "feedback"; $("#nl-check").disabled = false; showTask(); };
+    $("#nl-check").onclick = () => {
+      const ok = Math.abs(nlTot() - tasks[ti].v) < 0.01;
+      if (ok) tScore++;
+      const res = $("#nl-res");
+      res.className = "feedback " + (ok ? "ok" : "ko");
+      res.innerHTML = (ok ? "✔ Esatto: " : `✘ Hai selezionato ${fmtP(nlTot())}; la risposta corretta è `) + fmtP(tasks[ti].v) + ".";
+      ti++;
+      if (ti < tasks.length) setTimeout(showTask, 1200);
+      else { res.innerHTML += ` <b>Esercizio finito: ${tScore}/${tasks.length}.</b> Premi «Azzera» per ripetere.`; $("#nl-check").disabled = true; A.Progress.save("tegumentario", "regola9", tScore, tasks.length); }
+    };
+    showTask();
+
+    const braden = [
+      ["Percezione sensoriale", ["1 – completamente limitata", "2 – molto limitata", "3 – leggermente limitata", "4 – nessuna limitazione"], 3],
+      ["Umidità", ["1 – costantemente bagnata", "2 – spesso bagnata", "3 – occasionalmente bagnata", "4 – raramente bagnata"], 2],
+      ["Attività", ["1 – allettata", "2 – in poltrona", "3 – cammina occasionalmente", "4 – cammina spesso"], 1],
+      ["Mobilità", ["1 – completamente immobile", "2 – molto limitata", "3 – parzialmente limitata", "4 – nessuna limitazione"], 2],
+      ["Nutrizione", ["1 – molto povera", "2 – probabilmente inadeguata", "3 – adeguata", "4 – eccellente"], 2],
+      ["Frizione e scivolamento", ["1 – problema", "2 – problema potenziale", "3 – nessun problema apparente"], 1],
+    ];
+    $("#braden").innerHTML = braden.map(([n, opts], i) => `<div class="braden-row"><label for="br${i}"><b>${n}</b></label><select id="br${i}"><option value="">scegli…</option>${opts.map((o, j) => `<option value="${j + 1}">${o}</option>`).join("")}</select></div>`).join("");
+    const rischio = (s) => s <= 9 ? "rischio altissimo" : s <= 12 ? "rischio alto" : s <= 14 ? "rischio moderato" : s <= 18 ? "rischio lieve" : "nessun rischio particolare";
+    $("#br-go").onclick = () => {
+      const vals = braden.map((_, i) => +$("#br" + i).value);
+      const res = $("#br-res");
+      if (vals.some((v) => !v)) { res.className = "feedback ko"; res.textContent = "Scegli un punteggio per tutte e sei le voci."; return; }
+      const tot = vals.reduce((a, b) => a + b, 0), right = vals.filter((v, i) => v === braden[i][2]).length;
+      const exp = braden.reduce((a, b) => a + b[2], 0);
+      res.className = "feedback " + (right >= 5 ? "ok" : "ko");
+      res.innerHTML = `Il tuo punteggio: <b>${tot}</b> (${rischio(tot)}). Voci corrette: ${right}/6. ` +
+        `Il punteggio atteso è <b>${exp}</b> (${rischio(exp)}): percezione 3 (risponde ma non sempre comunica il dolore), umidità 2 (incontinente, cambi più volte al giorno), attività 1 (allettata), mobilità 2 (solo piccoli movimenti), nutrizione 2 (mangia metà dei pasti), frizione 1 (scivola e va riposizionata con due operatori).`;
+      A.Progress.save("tegumentario", "braden", right, 6);
+    };
+    Percorso.flashcards("#act-flash");
+
+    /* ---------- Percorso ---------- */
+    Percorso.init({
+      id: "tegumentario", numero: 2, titolo: "Apparato tegumentario",
+      lab: ["muto-cute", "order-strati", "match-annessi", "sort-ustioni", "regola9", "braden"],
+      activities: {
+        "map-skin-svg": "Esplorazione della sezione della cute", "muto-cute": "Schema muto della cute", "order-strati": "Strati dell'epidermide",
+        "match-annessi": "Annessi e cellule", "sort-ustioni": "Classificazione delle ustioni", "regola9": "Regola del 9", "braden": "Scala di Braden",
+        "flashcard": "Flashcard (facoltative)",
+      },
+      bank: [
+        { l: 1, q: "Quali sono i tre strati della cute, dall'esterno all'interno?", options: ["Derma, epidermide, ipoderma", "Epidermide, derma, ipoderma", "Ipoderma, derma, epidermide", "Epidermide, ipoderma, derma"], correct: 1, explain: "Epidermide in superficie, poi derma, poi ipoderma." },
+        { l: 1, q: "Quale strato della cute NON contiene vasi sanguigni?", options: ["Epidermide", "Derma", "Ipoderma", "Nessuno: tutti hanno vasi"], correct: 0, explain: "L'epidermide è nutrita dai vasi del derma." },
+        { l: 1, q: "Le cellule principali dell'epidermide sono…", options: ["i melanociti", "i cheratinociti", "gli adipociti", "i fibroblasti"], correct: 1, explain: "Producono cheratina." },
+        { l: 1, q: "In quale strato dell'epidermide si dividono le cellule?", options: ["Corneo", "Lucido", "Granuloso", "Basale"], correct: 3, explain: "Lo strato basale è lo strato germinativo." },
+        { l: 1, q: "Lo strato corneo è formato da…", options: ["cellule vive che si dividono", "cellule morte piene di cheratina", "tessuto adiposo", "fibre di collagene"], correct: 1, explain: "Protegge e poi si stacca." },
+        { l: 1, q: "In quanto tempo, circa, l'epidermide si rinnova?", options: ["24 ore", "4 settimane", "1 anno", "10 anni"], correct: 1, explain: "Una cellula impiega circa 28 giorni a salire in superficie." },
+        { l: 1, q: "Le fibre di collagene ed elastina si trovano soprattutto…", options: ["nell'epidermide", "nel derma", "nello strato corneo", "nelle unghie"], correct: 1, explain: "Il derma è un tessuto connettivo." },
+        { l: 1, q: "L'ipoderma è formato soprattutto da…", options: ["tessuto muscolare", "tessuto osseo", "tessuto adiposo", "tessuto nervoso"], correct: 2, explain: "Riserva, isolamento termico, ammortizzatore." },
+        { l: 1, q: "Le impronte digitali sono dovute…", options: ["alle unghie", "alle papille dermiche", "alle ghiandole sebacee", "ai peli"], correct: 1, explain: "Le papille del derma sollevano l'epidermide in creste." },
+        { l: 1, q: "Che cosa producono i melanociti?", options: ["Cheratina", "Sebo", "Melanina", "Sudore"], correct: 2, explain: "Il pigmento che protegge dai raggi UV." },
+        { l: 2, q: "Quale NON è una funzione della pelle?", options: ["Sintesi della vitamina D", "Termoregolazione", "Produzione di globuli rossi", "Protezione"], correct: 2, explain: "I globuli rossi si formano nel midollo osseo rosso." },
+        { l: 2, q: "Con il caldo i vasi del derma…", options: ["si restringono", "si dilatano", "si chiudono del tutto", "non cambiano"], correct: 1, explain: "La vasodilatazione disperde calore." },
+        { l: 2, q: "Con il freddo la pelle diventa pallida perché…", options: ["i vasi si restringono", "si produce più melanina", "il sudore aumenta", "l'epidermide si assottiglia"], correct: 0, explain: "La vasocostrizione trattiene il calore all'interno." },
+        { l: 2, q: "Come raffredda il corpo il sudore?", options: ["Assorbendo la luce", "Evaporando dalla pelle", "Chiudendo i pori", "Aumentando il sebo"], correct: 1, explain: "L'evaporazione sottrae calore." },
+        { l: 2, q: "La «pelle d'oca» è dovuta…", options: ["alle ghiandole sudoripare", "ai muscoli erettori dei peli", "ai melanociti", "alle unghie"], correct: 1, explain: "Il muscolo erettore solleva il pelo." },
+        { l: 2, q: "Le ghiandole sebacee sboccano…", options: ["direttamente nel sangue", "nel follicolo pilifero", "nello strato basale", "nell'ipoderma"], correct: 1, explain: "Il sebo esce lungo il pelo." },
+        { l: 2, q: "Le ghiandole sudoripare apocrine si trovano soprattutto…", options: ["su tutta la pelle", "su ascelle e inguine", "sul cuoio capelluto", "sotto le unghie"], correct: 1, explain: "Si attivano dalla pubertà." },
+        { l: 2, q: "Il film idrolipidico della pelle ha un pH…", options: ["fortemente basico", "leggermente acido", "neutro esatto", "variabile da 1 a 14"], correct: 1, explain: "Circa 5,5: ostacola i batteri. Per questo si usano detergenti delicati." },
+        { l: 2, q: "Quale recettore percepisce il dolore?", options: ["Corpuscolo di Pacini", "Terminazioni nervose libere", "Corpuscolo di Meissner", "Melanocita"], correct: 1, explain: "Percepiscono dolore e temperatura." },
+        { l: 2, q: "Perché gli anziani rischiano di più con il caldo?", options: ["Sudano di più", "Sudano meno e hanno meno sete", "Hanno più tessuto adiposo", "Hanno l'epidermide più spessa"], correct: 1, explain: "Disperdono meno calore e si disidratano facilmente." },
+        { l: 3, q: "L'abbronzatura è…", options: ["una malattia della pelle", "una difesa: più melanina contro i raggi UV", "un segno di buona salute da cercare", "dovuta al sebo"], correct: 1, explain: "La pelle si difende dai danni degli UV." },
+        { l: 3, q: "Quali raggi causano soprattutto le scottature?", options: ["UVA", "UVB", "Infrarossi", "Raggi X"], correct: 1, explain: "Gli UVA causano soprattutto invecchiamento cutaneo." },
+        { l: 3, q: "Una persona con pelle molto chiara e capelli rossi che si scotta sempre ha fototipo…", options: ["I", "III", "V", "VI"], correct: 0, explain: "Fototipo I: massima protezione." },
+        { l: 3, q: "Nella regola ABCDE la «D» indica…", options: ["dolore", "diametro sopra i 6 mm", "data di comparsa", "densità"], correct: 1, explain: "Asimmetria, Bordi, Colore, Dimensione, Evoluzione." },
+        { l: 3, q: "Un rilievo della pelle pieno di pus si chiama…", options: ["papula", "macchia", "pustola", "crosta"], correct: 2, explain: "Tipica dell'acne." },
+        { l: 3, q: "Un'ustione con bolle (flittene) è di…", options: ["1° grado", "2° grado", "3° grado", "4° grado"], correct: 1, explain: "Coinvolge epidermide e parte del derma." },
+        { l: 3, q: "Perché un'ustione di 3° grado può essere poco dolorosa?", options: ["Perché è piccola", "Perché i nervi sono distrutti", "Perché si raffredda subito", "Perché interessa solo l'epidermide"], correct: 1, explain: "È la più grave pur facendo meno male." },
+        { l: 3, q: "Secondo la regola del 9, un arto inferiore intero vale…", options: ["9%", "18%", "4,5%", "36%"], correct: 1, explain: "9% davanti + 9% dietro." },
+        { l: 3, q: "Primo soccorso in un'ustione lieve:", options: ["applicare ghiaccio", "acqua corrente fresca per 10-20 minuti", "spalmare burro o olio", "bucare le bolle"], correct: 1, explain: "Raffreddare, poi coprire con garza sterile." },
+        { l: 3, q: "Il melanoma nasce…", options: ["dai cheratinociti", "dai melanociti", "dalle ghiandole sebacee", "dagli adipociti"], correct: 1, explain: "È il tumore della pelle più pericoloso." },
+        { l: 4, q: "La causa principale di una lesione da pressione è…", options: ["un'infezione", "una pressione prolungata su una prominenza ossea", "il sole", "un'allergia"], correct: 1, explain: "I capillari schiacciati non portano ossigeno ai tessuti." },
+        { l: 4, q: "In posizione supina, le sedi più frequenti di lesione sono…", options: ["sacro e talloni", "orecchie e ginocchia", "mani e polsi", "addome e torace"], correct: 0, explain: "Anche occipite, scapole e gomiti." },
+        { l: 4, q: "In posizione laterale è a rischio soprattutto…", options: ["il sacro", "il trocantere", "l'occipite", "la scapola"], correct: 1, explain: "La sporgenza laterale dell'anca." },
+        { l: 4, q: "Un arrossamento che NON scompare alla pressione del dito indica…", options: ["pelle sana", "una lesione da pressione di stadio 1", "un'ustione di 3° grado", "un'allergia"], correct: 1, explain: "Va segnalato subito." },
+        { l: 4, q: "In una lesione di stadio 3 si vede…", options: ["solo arrossamento", "il grasso sottocutaneo", "l'osso", "una bolla intatta"], correct: 1, explain: "Perdita di tutto lo spessore della cute." },
+        { l: 4, q: "Le forze di taglio si creano quando…", options: ["la persona scivola in basso nel letto con lo schienale alzato", "la pelle è troppo asciutta", "si usa un materasso antidecubito", "si cambia spesso posizione"], correct: 0, explain: "La pelle resta ferma, lo scheletro scivola: i tessuti si stirano." },
+        { l: 4, q: "Nella scala di Braden, un punteggio basso significa…", options: ["rischio basso", "rischio alto", "nessun rischio", "che la scala è sbagliata"], correct: 1, explain: "Va da 6 a 23: sotto 18 la persona è a rischio." },
+        { l: 4, q: "Quale comportamento è SBAGLIATO?", options: ["Asciugare tamponando", "Massaggiare con energia le zone arrossate", "Cambiare posizione regolarmente", "Tenere le lenzuola tese"], correct: 1, explain: "Il massaggio danneggia ancora di più i tessuti." },
+        { l: 4, q: "Per spostare in alto nel letto una persona bisogna…", options: ["trascinarla per le braccia", "sollevarla, anche con ausili e due operatori", "farla scivolare da sola", "tirare il lenzuolo verso i piedi"], correct: 1, explain: "Trascinare causa frizione e forze di taglio." },
+        { l: 4, q: "Perché l'alimentazione è importante nella prevenzione?", options: ["Non è importante", "Proteine e liquidi mantengono i tessuti sani e favoriscono la guarigione", "Serve solo a ingrassare", "Rende la pelle più scura"], correct: 1, explain: "Malnutrizione e disidratazione aumentano il rischio." },
+      ],
+    });
+  })();
+  </script>
+</body>
+</html>

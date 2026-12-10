@@ -18,12 +18,12 @@
   /* Elenco completo dei moduli del corso (usato da home e pagina docente) */
   const MODULI = [
     { id: "organizzazione", n: 1, titolo: "Organizzazione del corpo umano", file: "moduli/01-organizzazione.html", pronto: true },
-    { id: "tegumentario", n: 2, titolo: "Apparato tegumentario", file: "", pronto: false },
+    { id: "tegumentario", n: 2, titolo: "Apparato tegumentario", file: "moduli/02-tegumentario.html", pronto: true },
     { id: "scheletro", n: 3, titolo: "Apparato scheletrico", file: "moduli/03-scheletro.html", pronto: true },
-    { id: "muscolare", n: 4, titolo: "Apparato muscolare", file: "", pronto: false },
+    { id: "muscolare", n: 4, titolo: "Apparato muscolare", file: "moduli/04-muscolare.html", pronto: true },
     { id: "cuore", n: 5, titolo: "Cuore e circolazione", file: "moduli/05-cuore.html", pronto: true },
-    { id: "sangue", n: 6, titolo: "Sangue, sistema linfatico e immunitario", file: "", pronto: false },
-    { id: "respiratorio", n: 7, titolo: "Apparato respiratorio", file: "", pronto: false },
+    { id: "sangue", n: 6, titolo: "Sangue, sistema linfatico e immunitario", file: "moduli/06-sangue.html", pronto: true },
+    { id: "respiratorio", n: 7, titolo: "Apparato respiratorio", file: "moduli/07-respiratorio.html", pronto: true },
     { id: "digerente", n: 8, titolo: "Apparato digerente", file: "", pronto: false },
     { id: "urinario", n: 9, titolo: "Apparato urinario", file: "", pronto: false },
     { id: "nervoso", n: 10, titolo: "Sistema nervoso", file: "", pronto: false },

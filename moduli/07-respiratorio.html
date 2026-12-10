@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modulo 7 – L'apparato respiratorio</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .lab { font-size: 12px; font-weight: 700; fill: #3b4252; pointer-events: none; }
+    #resp-svg { width: 100%; max-height: 500px; }
+    #degl-svg, #mecc-svg, #gas-svg { width: 100%; }
+    #degl-svg { max-height: 300px; }
+    #mecc-svg { max-height: 340px; }
+    #chart-spiro { max-width: 680px; margin: 0 auto; }
+    .phase-lab { display: inline-block; padding: .25rem .8rem; border-radius: 999px; font-weight: 700; }
+    .phase-lab.in { background: #e0ecfc; color: #1b64be; }
+    .phase-lab.out { background: #fdf0e3; color: #a85a00; }
+    .timer { font-size: 2.6rem; font-weight: 800; color: var(--accent); text-align: center; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="mod-7" data-module="respiratorio">
+  <header class="topbar">
+    <a class="brand" href="../index.html">Anatomia <span>3ª</span></a>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="../index.html#moduli">Tutti i moduli</a>
+      <a href="07-respiratorio.html" aria-current="page">7 · Respiratorio</a>
+      <a href="../docente.html">Docente</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">Modulo 7 · compito di circa 3 ore</div>
+    <h1>L'apparato respiratorio</h1>
+    <p>Respiriamo circa 20.000 volte al giorno senza pensarci. Segui il viaggio dell'aria fino agli alveoli, scopri come entra l'ossigeno nel sangue
+      e impara a osservare il respiro di una persona assistita.</p>
+  </div>
+
+  <main>
+    <div id="percorso-nav">
+      <h2>Il tuo percorso</h2>
+      <div class="progress"><span></span></div>
+      <div class="pn-steps"></div>
+      <div class="pn-info"></div>
+    </div>
+
+    <section class="lesson" id="avvio" data-step="avvio" data-gate data-title="Avvio" data-min="10">
+      <h2><span class="num">▶</span>Avvio del compito<span class="step-time">≈ 10 min</span></h2>
+      <div class="box-key"><strong>Come lavorare.</strong> Segui le tappe nell'ordine: ogni lezione termina con un breve <b>controllo</b>
+        che sblocca la successiva. Puoi interrompere e riprendere: tutto viene salvato <b>su questo dispositivo e in questo browser</b>.
+        Alla fine troverai il <b>riepilogo da consegnare</b>.</div>
+      <h3>Obiettivi del modulo</h3>
+      <ul>
+        <li>descrivere le <strong>vie aeree</strong> superiori e inferiori e il ruolo dell'<strong>epiglottide</strong> nella deglutizione;</li>
+        <li>spiegare la struttura dei <strong>polmoni</strong> e come avvengono gli <strong>scambi gassosi</strong> negli alveoli;</li>
+        <li>descrivere la <strong>meccanica respiratoria</strong> e i principali <strong>volumi polmonari</strong>;</li>
+        <li>rilevare e interpretare <strong>frequenza respiratoria</strong> e <strong>saturazione</strong>, conoscere le principali malattie e gli interventi di assistenza.</li>
+      </ul>
+      <h3>Chi sei?</h3>
+      <div id="studente"></div>
+      <h3>Test d'ingresso</h3>
+      <p>Cinque domande per capire da dove parti. Non conta per il voto.</p>
+      <div id="entry-test"></div>
+    </section>
+
+    <!-- ========== LEZIONE 1 ========== -->
+    <section class="lesson" id="lezione-1" data-step="l1" data-lesson="1" data-gate data-title="Lezione 1 · Le vie aeree" data-min="30">
+      <h2><span class="num">1</span>Le vie aeree<span class="step-time">≈ 30 min</span></h2>
+      <p>La <strong>respirazione</strong> fornisce alle cellule l'<b>ossigeno</b> (O₂) che serve ai mitocondri per produrre energia ed elimina l'<b>anidride carbonica</b> (CO₂)
+        che si forma come scarto. L'apparato respiratorio è formato dalle <strong>vie aeree</strong>, che conducono l'aria, e dai <strong>polmoni</strong>, dove avvengono gli scambi.
+        Si distinguono vie aeree <b>superiori</b> (naso, faringe, laringe) e <b>inferiori</b> (trachea, bronchi, bronchioli).</p>
+      <div class="grid-2">
+        <figure>
+          <svg id="resp-svg" viewBox="0 0 360 430" role="group" aria-label="Apparato respiratorio: clicca sulle strutture">
+            <path data-key="pdx" d="M168,150 Q120,128 80,160 Q36,210 34,300 Q32,370 60,388 Q110,400 168,372Z" fill="#f6c3c8" stroke="#c46a76" stroke-width="2.5"/>
+            <path data-key="psx" d="M192,150 Q240,128 280,160 Q324,210 326,300 Q328,370 300,388 Q250,400 210,380 Q228,330 196,300Z" fill="#f6c3c8" stroke="#c46a76" stroke-width="2.5"/>
+            <path d="M44,250 Q100,240 166,260 M70,320 Q110,300 166,300" stroke="#c46a76" stroke-width="2" fill="none"/>
+            <path d="M318,240 Q260,260 214,300" stroke="#c46a76" stroke-width="2" fill="none"/>
+            <g data-key="bronchioli" fill="none" stroke="#d58a7a" stroke-width="2.5" stroke-linecap="round">
+              <path d="M140,240 L110,220 L90,200 M110,220 L96,240 M140,240 L120,280 L96,300 M120,280 L130,320 M150,252 L150,300 L132,350 M150,300 L160,345"/>
+              <path d="M220,240 L250,220 L270,200 M250,220 L266,244 M220,240 L244,280 L270,300 M244,280 L236,322 M212,252 L216,300 L240,350"/>
+            </g>
+            <g data-key="bronchi" fill="none" stroke="#b9c2cf" stroke-width="11" stroke-linecap="round"><path d="M180,206 Q160,222 140,242"/><path d="M180,206 Q204,222 222,240"/></g>
+            <g data-key="trachea"><rect x="172" y="124" width="16" height="84" rx="5" fill="#dfe5ee" stroke="#8792a6" stroke-width="2"/>
+              <path d="M172,136 h16 M172,148 h16 M172,160 h16 M172,172 h16 M172,184 h16 M172,196 h16" stroke="#8792a6" stroke-width="2"/></g>
+            <g data-key="laringe"><path d="M166,96 H194 L190,124 H170Z" fill="#c8d2e2" stroke="#6b778c" stroke-width="2"/><path d="M174,108 l6,8 l6,-8" stroke="#6b778c" stroke-width="2" fill="none"/></g>
+            <rect data-key="faringe" x="170" y="52" width="20" height="44" rx="6" fill="#f3b7a6" stroke="#c46a5a" stroke-width="2"/>
+            <path data-key="naso" d="M130,52 Q130,14 180,12 Q232,14 232,52 Q206,40 180,46 Q154,40 130,52Z" fill="#f3b7a6" stroke="#c46a5a" stroke-width="2"/>
+            <path data-key="diaframma" d="M24,404 Q100,360 180,388 Q260,360 336,404" fill="none" stroke="#c25a0c" stroke-width="8" stroke-linecap="round"/>
+            <g data-key="alveoli">
+              <path d="M270,202 L292,126" stroke="#5a6478" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="300" cy="90" r="42" fill="#fff" stroke="#5a6478" stroke-width="2"/>
+              <path d="M300,128 V100" stroke="#d58a7a" stroke-width="4"/>
+              <g fill="#f9d6da" stroke="#c46a76" stroke-width="1.5"><circle cx="300" cy="74" r="11"/><circle cx="284" cy="84" r="11"/><circle cx="316" cy="84" r="11"/><circle cx="290" cy="64" r="10"/><circle cx="310" cy="64" r="10"/><circle cx="300" cy="96" r="9"/></g>
+              <path d="M266,90 Q284,108 300,104 Q318,100 334,84" stroke="#d23c3c" stroke-width="2" fill="none"/>
+            </g>
+            <text class="lab" x="30" y="146">polmone dx</text><text class="lab" x="286" y="150">polmone sx</text>
+            <text class="lab" x="300" y="30" text-anchor="middle">alveoli</text>
+            <text class="lab" x="180" y="424" text-anchor="middle">diaframma</text>
+          </svg>
+          <figcaption>Vista frontale schematica: il polmone destro della persona appare a sinistra di chi guarda. Nel cerchio, l'ingrandimento di un grappolo di alveoli.</figcaption>
+        </figure>
+        <div>
+          <div class="info-panel" id="resp-info"><p class="hint">👆 Clicca su una struttura.</p></div>
+          <div class="box-key box-curious"><strong>Perché è meglio respirare con il naso?</strong> Peli e muco del naso <b>filtrano</b> la polvere, i vasi dei turbinati
+            <b>riscaldano</b> l'aria e le mucose la <b>umidificano</b>. Respirando con la bocca l'aria arriva fredda, secca e meno pulita.</div>
+        </div>
+      </div>
+
+      <h3>Il «bivio» della gola: l'epiglottide</h3>
+      <p>Nella <b>faringe</b> si incrociano la strada dell'aria (che va avanti, verso laringe e trachea) e quella del cibo (che va indietro, verso l'esofago).
+        Quando deglutiamo, la laringe sale e l'<strong>epiglottide</strong>, una linguetta di cartilagine, si abbassa e chiude l'ingresso della laringe: il boccone scivola nell'esofago.
+        Prova i due pulsanti.</p>
+      <div class="grid-2">
+        <figure>
+          <svg id="degl-svg" viewBox="0 0 300 260" aria-label="Animazione della deglutizione: l'epiglottide chiude la laringe">
+            <path d="M110,10 H200 V110 H110Z" fill="#f6d2c6"/>
+            <path d="M100,118 H142 V250 H100Z" fill="#e3e9f2" stroke="#8792a6" stroke-width="2"/>
+            <path d="M160,118 H202 V250 H160Z" fill="#f3d9b7" stroke="#b88a50" stroke-width="2"/>
+            <path d="M110,10 V110 M200,10 V118" stroke="#c46a5a" stroke-width="2"/>
+            <line id="epi" x1="100" y1="118" x2="138" y2="80" stroke="#7a4fb0" stroke-width="7" stroke-linecap="round" style="transition: all .35s"/>
+            <circle id="bolo" cx="155" cy="-20" r="13" fill="#a0522d"/>
+            <g id="air-arrows" fill="#257de0"><path d="M121,30 l-8,-12 h16Z" transform="rotate(180 121 24)"/><path d="M121,150 l-8,-12 h16Z" transform="rotate(180 121 144)"/><path d="M121,200 l-8,-12 h16Z" transform="rotate(180 121 194)"/></g>
+            <text class="lab" x="121" y="258" text-anchor="middle">trachea</text><text class="lab" x="181" y="258" text-anchor="middle">esofago</text>
+            <text class="lab" x="216" y="40">faringe</text><text class="lab" x="216" y="96" id="epi-lab">epiglottide</text>
+          </svg>
+          <figcaption>Schema laterale: trachea davanti (a sinistra), esofago dietro (a destra).</figcaption>
+        </figure>
+        <div>
+          <div class="btn-row"><button class="btn" type="button" id="degl-air">💨 Respira</button><button class="btn" type="button" id="degl-eat">🍞 Deglutisci</button></div>
+          <div class="box-key" id="degl-text" aria-live="polite">Respirando, l'epiglottide è sollevata e l'aria passa nella laringe e nella trachea.</div>
+          <div class="box-key"><strong>Disfagia e polmonite «ab ingestis».</strong> Negli anziani, dopo un ictus o in alcune malattie neurologiche la deglutizione può non funzionare bene
+            (<b>disfagia</b>): cibo, liquidi o saliva finiscono nelle vie aeree. Segni: tosse durante i pasti, voce «gorgogliante», febbre. Può causare una polmonite da inalazione.</div>
+        </div>
+      </div>
+      <h3>Laringe, trachea e bronchi</h3>
+      <p>La <strong>laringe</strong> contiene le <b>corde vocali</b>: l'aria espirata le fa vibrare e produce la voce. La <strong>trachea</strong> (circa 12 cm) è tenuta aperta da
+        anelli di cartilagine a forma di C, aperti dietro, dove si appoggia l'esofago. Si divide in due <strong>bronchi principali</strong>: il destro è più corto, largo e verticale,
+        per questo i corpi estranei inalati finiscono più spesso a destra. I bronchi si ramificano in bronchi sempre più piccoli e poi in <strong>bronchioli</strong>, privi di
+        cartilagine ma circondati da muscolo liscio (nell'<b>asma</b> questo muscolo si contrae e i bronchioli si restringono).</p>
+      <p>Le vie aeree sono rivestite da una mucosa con cellule che producono <b>muco</b> e cellule con <b>ciglia</b> vibratili: il muco intrappola polvere e microbi,
+        le ciglia lo spingono verso la gola, dove viene deglutito o espulso con la tosse. Il <b>fumo</b> paralizza e distrugge le ciglia: per questo i fumatori tossiscono al mattino.</p>
+      <div class="checkpoint" data-lesson="1"></div>
+    </section>
+
+    <!-- ========== LEZIONE 2 ========== -->
+    <section class="lesson" id="lezione-2" data-step="l2" data-lesson="2" data-gate data-title="Lezione 2 · Polmoni e scambi" data-min="35">
+      <h2><span class="num">2</span>I polmoni e gli scambi gassosi<span class="step-time">≈ 35 min</span></h2>
+      <p>I <strong>polmoni</strong> sono due organi spugnosi ed elastici nella cavità toracica, appoggiati sul diaframma. Il <b>destro</b> ha <b>3 lobi</b>, il <b>sinistro</b>
+        ne ha <b>2</b> ed è un po' più piccolo per lasciare spazio al cuore. Ogni polmone è avvolto dalla <strong>pleura</strong>, una membrana a due foglietti (viscerale, aderente al polmone,
+        e parietale, aderente alla parete del torace) con un velo di liquido in mezzo: i foglietti scivolano senza attrito e il polmone «segue» i movimenti del torace.</p>
+      <p>I bronchioli terminano in minuscoli sacchetti, gli <strong>alveoli</strong>: sono circa <b>300-500 milioni</b>, e insieme hanno una superficie di <b>70-100 m²</b>,
+        come un campo da tennis ripiegato. La loro parete è sottilissima (un solo strato di cellule) ed è avvolta da una rete di capillari. Uno strato di <b>surfattante</b>
+        impedisce agli alveoli di afflosciarsi.</p>
+      <h3>Animazione: lo scambio tra alveolo e capillare</h3>
+      <p>I gas passano per <strong>diffusione</strong>: si spostano da dove sono più concentrati a dove lo sono meno. L'O₂ (rosso) passa dall'alveolo al sangue, la CO₂ (grigio) dal sangue all'alveolo.</p>
+      <div class="grid-2">
+        <figure><svg id="gas-svg" viewBox="0 0 360 240" aria-label="Diffusione di ossigeno e anidride carbonica tra alveolo e capillare"></svg>
+          <div class="btn-row"><button class="btn ghost" type="button" id="gas-play">⏸ Pausa</button></div></figure>
+        <div>
+          <ul>
+            <li>Nel sangue l'O₂ si lega quasi tutto all'<b>emoglobina</b> dei globuli rossi (circa il 98%); solo una piccola parte è sciolta nel plasma.</li>
+            <li>La <b>saturazione</b> (SpO₂) indica la percentuale di emoglobina legata all'ossigeno: nella persona sana è <b>95-100%</b>.</li>
+            <li>La CO₂ viaggia soprattutto sciolta nel plasma sotto forma di <b>bicarbonato</b>.</li>
+            <li>Negli organi avviene lo scambio inverso (<b>respirazione interna</b>): l'O₂ passa nei tessuti, la CO₂ nel sangue.</li>
+          </ul>
+          <div id="chart-aria"></div>
+        </div>
+      </div>
+      <table class="plan">
+        <tr><th>Gas</th><th>Aria inspirata</th><th>Aria espirata</th></tr>
+        <tr><td>Azoto (N₂)</td><td>circa 78%</td><td>circa 78%</td></tr>
+        <tr><td>Ossigeno (O₂)</td><td>circa 21%</td><td>circa 16%</td></tr>
+        <tr><td>Anidride carbonica (CO₂)</td><td>circa 0,04%</td><td>circa 4%</td></tr>
+        <tr><td>Vapore acqueo</td><td>variabile</td><td>saturo (l'aria espirata è umida)</td></tr>
+      </table>
+      <div class="box-key box-curious"><strong>Perché la respirazione bocca a bocca funziona?</strong> L'aria espirata contiene ancora circa il 16% di ossigeno: abbastanza per ossigenare il sangue di chi non respira.</div>
+      <div class="checkpoint" data-lesson="2"></div>
+    </section>
+
+    <!-- ========== LEZIONE 3 ========== -->
+    <section class="lesson" id="lezione-3" data-step="l3" data-lesson="3" data-gate data-title="Lezione 3 · Meccanica respiratoria" data-min="35">
+      <h2><span class="num">3</span>La meccanica respiratoria e i volumi polmonari<span class="step-time">≈ 35 min</span></h2>
+      <p>I polmoni non hanno muscoli: si gonfiano e si sgonfiano perché cambia il volume della gabbia toracica.</p>
+      <ul>
+        <li><strong>Inspirazione</strong> (attiva): il <b>diaframma</b> si contrae e si abbassa, i muscoli <b>intercostali esterni</b> sollevano le coste. Il volume del torace aumenta,
+          la pressione nei polmoni scende sotto quella dell'atmosfera e l'aria <b>entra</b>.</li>
+        <li><strong>Espirazione</strong> (a riposo passiva): i muscoli si rilassano, il diaframma risale, i polmoni si ritraggono per la loro elasticità; il volume diminuisce,
+          la pressione sale e l'aria <b>esce</b>. Nell'espirazione forzata (tosse, soffiare) lavorano anche i muscoli addominali.</li>
+      </ul>
+      <div class="grid-2">
+        <figure>
+          <svg id="mecc-svg" viewBox="0 0 320 300" aria-label="Animazione di inspirazione ed espirazione"></svg>
+          <div class="range-row"><label for="fr">Frequenza</label><input type="range" id="fr" min="8" max="36" value="14"><output id="fr-out">14 atti/min</output></div>
+          <div class="btn-row"><button class="btn ghost" type="button" id="mecc-play">⏸ Pausa</button></div>
+        </figure>
+        <div>
+          <p><span class="phase-lab in" id="phase">Inspirazione</span></p>
+          <div class="box-key" id="mecc-text" aria-live="polite"></div>
+          <div class="box-key">Quando la persona fa fatica a respirare (<b>dispnea</b>) usa anche i <b>muscoli accessori</b> del collo e delle spalle: si vedono le spalle sollevarsi
+            e le fossette sopra le clavicole infossarsi a ogni respiro. È un segno da segnalare.</div>
+        </div>
+      </div>
+      <h3>Chi comanda il respiro?</h3>
+      <p>Il ritmo del respiro è generato dai <b>centri respiratori</b> nel tronco encefalico (bulbo e ponte): funziona da solo, anche nel sonno, ma possiamo modificarlo volontariamente
+        (parlare, trattenere il fiato). Lo stimolo più potente è l'aumento di <b>CO₂</b> nel sangue: per questo, dopo un'apnea, il bisogno di respirare diventa irresistibile.</p>
+      <h3>I volumi polmonari: lo spirogramma</h3>
+      <p>Con lo <b>spirometro</b> si misura quanta aria entra ed esce. Nel grafico: alcuni respiri tranquilli, poi una inspirazione massima e una espirazione massima.</p>
+      <figure><div id="chart-spiro"></div><figcaption>Valori tipici di un giovane adulto; variano con età, sesso, altezza e allenamento.</figcaption></figure>
+      <table class="plan">
+        <tr><th>Volume</th><th>Che cos'è</th><th>Valore tipico</th></tr>
+        <tr><td><b>Volume corrente</b></td><td>Aria che entra ed esce a ogni respiro tranquillo</td><td>circa 500 ml</td></tr>
+        <tr><td><b>Volume di riserva inspiratoria</b></td><td>Aria in più che si può inspirare con uno sforzo</td><td>circa 3.000 ml</td></tr>
+        <tr><td><b>Volume di riserva espiratoria</b></td><td>Aria in più che si può espellere con uno sforzo</td><td>circa 1.100 ml</td></tr>
+        <tr><td><b>Volume residuo</b></td><td>Aria che resta sempre nei polmoni, anche dopo l'espirazione massima</td><td>circa 1.200 ml</td></tr>
+        <tr><td><b>Capacità vitale</b></td><td>Massima quantità di aria che si può espirare dopo un'inspirazione massima</td><td>circa 4.600 ml</td></tr>
+      </table>
+      <p>Moltiplicando il volume corrente per la frequenza respiratoria si ottiene la <b>ventilazione al minuto</b>: 500 ml × 14 = 7 litri al minuto a riposo.</p>
+      <div class="checkpoint" data-lesson="3"></div>
+    </section>
+
+    <!-- ========== LEZIONE 4 ========== -->
+    <section class="lesson" id="lezione-4" data-step="l4" data-lesson="4" data-gate data-title="Lezione 4 · Salute e assistenza" data-min="35">
+      <h2><span class="num">4</span>Il respiro: osservazione, malattie e assistenza<span class="step-time">≈ 35 min</span></h2>
+      <h3>Osservare il respiro</h3>
+      <p>Si osservano: <b>frequenza</b> (atti al minuto), <b>ritmo</b> (regolare o no), <b>profondità</b>, <b>rumori</b> (fischi, gorgoglii), <b>colore</b> della pelle e delle labbra
+        (la <b>cianosi</b> è il colore bluastro dovuto a poco ossigeno), presenza di <b>tosse</b> ed <b>escreato</b> (catarro: quantità, colore). Il respiro si conta senza dirlo alla persona
+        (altrimenti lo modifica), ad esempio fingendo di sentire il polso, osservando il torace che si alza.</p>
+      <div class="grid-2">
+        <figure><div id="chart-fr"></div><figcaption>Intervalli indicativi di frequenza respiratoria a riposo.</figcaption></figure>
+        <div class="card">
+          <h4>✎ Conta i tuoi respiri</h4>
+          <p>Siediti tranquillo. Premi «Via» e conta quante volte il tuo torace si alza in 30 secondi.</p>
+          <div class="timer" id="r-timer">30,0</div>
+          <div class="btn-row" style="justify-content:center"><button class="btn" type="button" id="r-go">▶ Via</button></div>
+          <label>Respiri in 30 s: <input type="number" id="r-n" min="1" max="40" style="width:5rem"></label>
+          <button class="btn ghost" type="button" id="r-calc">Calcola</button>
+          <div class="feedback" id="r-res" role="status"></div>
+        </div>
+      </div>
+      <table class="plan">
+        <tr><th>Termine</th><th>Significato</th></tr>
+        <tr><td><b>Eupnea</b></td><td>Respiro normale: nell'adulto 12-20 atti/min, regolare, silenzioso</td></tr>
+        <tr><td><b>Tachipnea</b> / <b>bradipnea</b></td><td>Frequenza aumentata (sopra 20) / diminuita (sotto 12)</td></tr>
+        <tr><td><b>Dispnea</b></td><td>Respiro difficoltoso, «fame d'aria»</td></tr>
+        <tr><td><b>Ortopnea</b></td><td>Dispnea che compare da sdraiati e migliora stando seduti</td></tr>
+        <tr><td><b>Apnea</b></td><td>Assenza di respiro</td></tr>
+      </table>
+      <p>La <strong>saturazione</strong> si misura con il <b>pulsossimetro</b> (saturimetro) applicato al dito: mani fredde, smalto scuro o movimento possono falsare la misura.
+        Valori sotto il 94-95% vanno segnalati; nelle persone con malattie respiratorie croniche il medico può indicare un valore obiettivo diverso.</p>
+
+      <h3>Le malattie più comuni</h3>
+      <div class="grid-2">
+        <div class="card"><h4>BPCO</h4>Broncopneumopatia cronica ostruttiva: infiammazione cronica dei bronchi ed enfisema (distruzione degli alveoli). Causata soprattutto dal <b>fumo</b>.
+          Tosse con catarro, dispnea che peggiora negli anni.</div>
+        <div class="card"><h4>Asma</h4>I bronchioli si restringono per contrazione del muscolo liscio e infiammazione (spesso allergica): crisi di dispnea con fischi, tosse, senso di costrizione.</div>
+        <div class="card"><h4>Polmonite</h4>Infezione degli alveoli, che si riempiono di liquido e cellule infiammatorie: febbre, tosse, dispnea, dolore toracico. Negli anziani può dare solo confusione e calo delle condizioni generali.</div>
+        <div class="card"><h4>Fumo di tabacco</h4>Danneggia ciglia e alveoli, causa BPCO e la maggior parte dei <b>tumori del polmone</b>, oltre a malattie del cuore. Smettere conviene a qualsiasi età.</div>
+      </div>
+      <h3>Che cosa fa l'operatore</h3>
+      <ul>
+        <li>in caso di dispnea, aiutare la persona a stare <b>seduta</b> o in <b>posizione di Fowler/semi-Fowler</b> (schienale alzato), arieggiare la stanza, slacciare gli indumenti stretti;</li>
+        <li>durante i pasti in caso di disfagia: persona <b>seduta a 90°</b>, testa leggermente flessa in avanti, piccoli bocconi, consistenze e addensanti come indicato dal piano, niente fretta,
+          non far parlare mentre mangia, controllare che la bocca sia vuota; restare seduti almeno 30 minuti dopo il pasto;</li>
+        <li>curare l'<b>igiene orale</b>: riduce i batteri che potrebbero essere inalati;</li>
+        <li>l'<b>ossigenoterapia</b> è un farmaco: si somministra solo su prescrizione; vicino all'ossigeno non si fuma e non si usano fiamme.</li>
+      </ul>
+      <div class="box-key"><strong>Soffocamento da corpo estraneo (adulto cosciente).</strong> Se la persona tossisce con forza, incoraggiala a tossire. Se non riesce a tossire, parlare o respirare:
+        dai fino a <b>5 colpi</b> vigorosi tra le scapole, poi fino a <b>5 compressioni addominali</b> (manovra di Heimlich), e alterna. Se perde coscienza, chiama il <b>112</b> e inizia la rianimazione.
+        Queste manovre si imparano in un corso pratico.</div>
+      <div class="checkpoint" data-lesson="4"></div>
+    </section>
+
+    <!-- ========== LABORATORIO ========== -->
+    <section class="lesson" id="laboratorio" data-step="laboratorio" data-title="Laboratorio" data-min="35">
+      <h2><span class="num">✎</span>Laboratorio: esercitati<span class="step-time">≈ 35 min</span></h2>
+      <p>Svolgi tutte le attività: i punteggi entrano nel riepilogo. Puoi ripeterle (conta il risultato migliore).</p>
+      <div class="activity"><div class="act-title">A. Schema muto: l'apparato respiratorio</div><div id="act-muto"></div></div>
+      <div class="activity"><div class="act-title">B. Il viaggio dell'aria: metti in ordine</div><div id="act-aria"></div></div>
+      <div class="activity"><div class="act-title">C. Inspirazione o espirazione?</div><div id="act-fasi"></div></div>
+      <div class="activity"><div class="act-title">D. Abbina numeri e definizioni</div><div id="act-volumi"></div></div>
+      <div class="activity"><div class="act-title">E. Osservazione: che cosa fai?</div><div id="act-param"></div></div>
+      <div class="activity"><div class="act-title">F. Soffocamento: metti in ordine le azioni</div><div id="act-soff"></div></div>
+      <div class="activity"><div class="act-title">G. Flashcard del glossario (facoltativo)</div><div id="act-flash"></div></div>
+    </section>
+
+    <!-- ========== CASO ========== -->
+    <section class="lesson" id="caso" data-step="caso" data-title="Caso professionale" data-min="20">
+      <h2><span class="num">★</span>Caso professionale<span class="step-time">≈ 20 min</span></h2>
+      <div class="case-card">
+        <h4>Il pranzo del signor Pietro</h4>
+        <p>Il signor Pietro, 81 anni, ex fumatore (ha fumato per 50 anni), ha la <b>BPCO</b> e qualche mese fa ha avuto un piccolo ictus. Vive in RSA. A pranzo mangia di fretta,
+          parla molto e spesso <b>tossisce dopo aver bevuto</b>; la voce, dopo i pasti, è «gorgogliante». Tre giorni dopo ha febbre a 38,6 °C, è più confuso del solito,
+          respira con fatica usando le spalle, la frequenza respiratoria è <b>26 atti al minuto</b> e la saturazione <b>89%</b>.</p>
+      </div>
+      <p>Rispondi con frasi complete (almeno 2-3 righe per risposta). Le risposte vengono salvate automaticamente.</p>
+      <div class="open-q" data-id="c1"><span class="oq-text">1. Come valuti la frequenza respiratoria e la saturazione del signor Pietro? Quali altri segni di difficoltà respiratoria descrive il caso? Che cosa fai?</span></div>
+      <div class="open-q" data-id="c2"><span class="oq-text">2. Spiega il ruolo dell'epiglottide e che cosa può essere successo durante i pasti. Che legame c'è con la febbre e la polmonite?</span></div>
+      <div class="open-q" data-id="c3"><span class="oq-text">3. Quali accorgimenti adotteresti durante i pasti e nella giornata per proteggere le sue vie aeree?</span></div>
+      <div class="open-q" data-id="c4"><span class="oq-text">4. Che cos'è la BPCO e quali danni ha causato il fumo al suo apparato respiratorio (ciglia, bronchi, alveoli)?</span></div>
+    </section>
+
+    <section class="lesson" id="verifica" data-step="verifica" data-title="Verifica finale" data-min="20">
+      <h2><span class="num">✓</span>Verifica finale<span class="step-time">≈ 20 min</span></h2>
+      <div id="final-test"></div>
+    </section>
+
+    <section class="lesson" id="consegna" data-step="consegna" data-title="Consegna" data-min="5">
+      <h2><span class="num">✉</span>Consegna all'insegnante<span class="step-time">≈ 5 min</span></h2>
+      <p>Controlla il riepilogo, poi <b>copialo</b> e incollalo nella consegna del compito, oppure salvalo in PDF.</p>
+      <div id="consegna-box"></div>
+    </section>
+
+    <section class="lesson" id="glossario">
+      <h2>Glossario</h2>
+      <dl class="glossary">
+        <dt>Faringe</dt><dd>Canale comune alle vie dell'aria e del cibo, dietro naso e bocca.</dd>
+        <dt>Laringe</dt><dd>Organo della voce, con le corde vocali, tra faringe e trachea.</dd>
+        <dt>Epiglottide</dt><dd>Linguetta di cartilagine che chiude la laringe durante la deglutizione.</dd>
+        <dt>Bronchiolo</dt><dd>Piccola ramificazione dei bronchi, senza cartilagine, che termina negli alveoli.</dd>
+        <dt>Alveolo</dt><dd>Sacchetto polmonare dove avvengono gli scambi di O₂ e CO₂ con il sangue.</dd>
+        <dt>Pleura</dt><dd>Membrana a due foglietti che avvolge il polmone.</dd>
+        <dt>Diaframma</dt><dd>Muscolo a cupola tra torace e addome, principale muscolo dell'inspirazione.</dd>
+        <dt>Diffusione</dt><dd>Passaggio di una sostanza da dove è più concentrata a dove lo è meno.</dd>
+        <dt>Saturazione (SpO₂)</dt><dd>Percentuale di emoglobina legata all'ossigeno, misurata con il pulsossimetro.</dd>
+        <dt>Volume corrente</dt><dd>Aria che entra ed esce a ogni respiro tranquillo (circa 500 ml).</dd>
+        <dt>Capacità vitale</dt><dd>Massimo volume d'aria espirabile dopo un'inspirazione massima.</dd>
+        <dt>Dispnea</dt><dd>Respiro difficoltoso, sensazione di fame d'aria.</dd>
+        <dt>Cianosi</dt><dd>Colorito bluastro di pelle e labbra dovuto a poco ossigeno nel sangue.</dd>
+        <dt>Disfagia</dt><dd>Difficoltà a deglutire.</dd>
+        <dt>BPCO</dt><dd>Broncopneumopatia cronica ostruttiva, malattia cronica causata soprattutto dal fumo.</dd>
+        <dt>Posizione di Fowler</dt><dd>Posizione semiseduta nel letto, con lo schienale alzato, che facilita il respiro.</dd>
+      </dl>
+      <div class="pager"><a href="06-sangue.html">◀ Modulo 6</a><a href="../index.html">Torna alla Home ▶</a></div>
+    </section>
+  </main>
+
+  <footer>Corso di Anatomia · classe 3ª · Modulo 7</footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/percorso.js"></script>
+  <script>
+  (function () {
+    const A = Anatomia;
+    const NS = "http://www.w3.org/2000/svg";
+    const mk = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
+    const $ = (s) => document.querySelector(s);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- Vie aeree ---------- */
+    A.infoMap("#resp-svg", "#resp-info", {
+      naso: { title: "Naso e cavità nasali", text: "Ingresso dell'aria: la <b>filtra</b> (peli e muco), la <b>riscalda</b> e la <b>umidifica</b>. In alto si trovano i recettori dell'<b>olfatto</b>." },
+      faringe: { title: "Faringe", text: "Canale muscolare dietro naso e bocca, in comune tra aria e cibo. Contiene le tonsille." },
+      laringe: { title: "Laringe", text: "Organo della <b>voce</b>, con le corde vocali. Il suo ingresso è chiuso dall'<b>epiglottide</b> durante la deglutizione. La sporgenza della cartilagine tiroidea è il «pomo d'Adamo»." },
+      trachea: { title: "Trachea", text: "Tubo di circa 12 cm sostenuto da anelli di <b>cartilagine a C</b>; dietro di lei corre l'esofago. Rivestita da mucosa con muco e ciglia." },
+      bronchi: { title: "Bronchi principali", text: "La trachea si divide in due bronchi. Il <b>destro</b> è più corto, largo e verticale: i corpi estranei inalati vanno più spesso a destra." },
+      bronchioli: { title: "Bronchioli", text: "Ramificazioni sempre più sottili, senza cartilagine, con <b>muscolo liscio</b> che ne regola il calibro (si restringe nell'asma)." },
+      alveoli: { title: "Alveoli", text: "Sacchetti microscopici a grappolo, con parete sottilissima avvolta dai <b>capillari</b>: qui avvengono gli <b>scambi gassosi</b>. Sono 300-500 milioni." },
+      pdx: { title: "Polmone destro", text: "Diviso in <b>3 lobi</b> (superiore, medio, inferiore). Avvolto dalla pleura." },
+      psx: { title: "Polmone sinistro", text: "Diviso in <b>2 lobi</b>; ha un'incavatura (incisura cardiaca) che lascia spazio al cuore." },
+      diaframma: { title: "Diaframma", text: "Muscolo a cupola che separa torace e addome: è il <b>principale muscolo dell'inspirazione</b>. Contraendosi si abbassa e fa entrare l'aria." },
+    });
+
+    /* ---------- Deglutizione ---------- */
+    const epi = $("#epi"), bolo = $("#bolo"), arrows = $("#air-arrows");
+    let dAnim = null;
+    const setEpi = (closed) => { epi.setAttribute("x2", closed ? 144 : 138); epi.setAttribute("y2", closed ? 116 : 80); };
+    $("#degl-air").onclick = () => {
+      cancelAnimationFrame(dAnim); setEpi(false); bolo.setAttribute("cy", -20); arrows.style.opacity = 1;
+      $("#degl-text").innerHTML = "<b>Respirazione.</b> L'epiglottide è sollevata: l'aria scende dalla faringe nella laringe e nella trachea.";
+    };
+    $("#degl-eat").onclick = () => {
+      cancelAnimationFrame(dAnim); arrows.style.opacity = 0; setEpi(true);
+      $("#degl-text").innerHTML = "<b>Deglutizione.</b> La laringe sale, l'epiglottide si abbassa e <b>chiude la laringe</b>; per un istante il respiro si ferma. Il boccone scivola dietro, nell'<b>esofago</b>.";
+      let t = 0; const start = performance.now();
+      const step = (now) => {
+        t = reduced ? 1 : Math.min(1, (now - start) / 1800);
+        const y = -20 + t * 260, x = y < 110 ? 155 : 155 + Math.min(26, (y - 110) * 0.5);
+        bolo.setAttribute("cy", y); bolo.setAttribute("cx", x);
+        if (t < 1) dAnim = requestAnimationFrame(step); else { setEpi(false); arrows.style.opacity = 1; bolo.setAttribute("cy", -20); }
+      };
+      dAnim = requestAnimationFrame(step);
+    };
+
+    /* ---------- Scambi gassosi ---------- */
+    const gas = $("#gas-svg");
+    gas.innerHTML = `<rect x="0" y="0" width="360" height="110" fill="#eaf3fd"/><text class="lab" x="10" y="20">ALVEOLO (aria)</text>
+      <rect x="0" y="110" width="360" height="8" fill="#f2b8bf"/><rect x="0" y="126" width="360" height="8" fill="#f2b8bf"/>
+      <rect x="0" y="134" width="360" height="106" fill="#fdecec"/><text class="lab" x="10" y="232">CAPILLARE (sangue) →</text>
+      <g id="rbcs"></g><g id="mol"></g>`;
+    const rbcG = $("#rbcs"), molG = $("#mol");
+    const rbcs = [0, 1, 2, 3].map((i) => { const e = mk("ellipse", { cx: i * 100, cy: 185, rx: 22, ry: 12, fill: "#d23c3c", opacity: .8 }); rbcG.append(e); return { e, x: i * 100 }; });
+    const mols = [];
+    for (let i = 0; i < 14; i++) {
+      const o2 = i % 2 === 0;
+      const c = mk("circle", { r: 5, fill: o2 ? "#e4572e" : "#7d8597" }); molG.append(c);
+      mols.push({ c, o2, x: 20 + Math.random() * 320, t: Math.random() });
+    }
+    let gasRun = !reduced, last = 0;
+    function gasFrame(now) {
+      const dt = Math.min(50, now - (last || now)) / 1000; last = now;
+      if (gasRun) {
+        rbcs.forEach((r) => { r.x = (r.x + dt * 30) % 400; r.e.setAttribute("cx", r.x - 20); });
+        mols.forEach((m) => {
+          m.t += dt * 0.25; if (m.t > 1) { m.t = 0; m.x = 20 + Math.random() * 320; }
+          const y = m.o2 ? 40 + m.t * 145 : 185 - m.t * 145;
+          m.c.setAttribute("cx", m.x + (m.t > 0.55 && m.o2 ? (m.t - 0.55) * 60 : 0)); m.c.setAttribute("cy", y);
+        });
+      }
+      requestAnimationFrame(gasFrame);
+    }
+    mols.forEach((m) => { m.c.setAttribute("cx", m.x); m.c.setAttribute("cy", m.o2 ? 40 + m.t * 145 : 185 - m.t * 145); });
+    requestAnimationFrame(gasFrame);
+    $("#gas-play").textContent = gasRun ? "⏸ Pausa" : "▶ Avvia";
+    $("#gas-play").onclick = () => { gasRun = !gasRun; $("#gas-play").textContent = gasRun ? "⏸ Pausa" : "▶ Avvia"; };
+    A.barChart("#chart-aria", [
+      { label: "O₂", sub: "inspirata", value: 21 }, { label: "O₂", sub: "espirata", value: 16 }, { label: "CO₂", sub: "inspirata", value: 0.04 }, { label: "CO₂", sub: "espirata", value: 4 },
+    ], { max: 25, unit: "%", yLabel: "% nell'aria", xName: "Gas", title: "Ossigeno e anidride carbonica nell'aria", height: 230 });
+
+    /* ---------- Meccanica ---------- */
+    const mecc = $("#mecc-svg");
+    mecc.innerHTML = `<path d="M60,40 Q160,10 260,40 L280,250 Q160,270 40,250Z" fill="#f6e0d2" stroke="#b99482" stroke-width="2"/>
+      <rect x="152" y="10" width="16" height="70" rx="5" fill="#dfe5ee" stroke="#8792a6" stroke-width="2"/>
+      <g id="m-ribs" stroke="#c9b89a" stroke-width="5" fill="none" stroke-linecap="round"></g>
+      <g id="m-lungs"><path d="M154,80 Q110,70 86,100 Q64,150 70,220 Q110,236 154,222Z" fill="#f6c3c8" stroke="#c46a76" stroke-width="2"/>
+        <path d="M166,80 Q210,70 234,100 Q256,150 250,220 Q210,236 166,222Z" fill="#f6c3c8" stroke="#c46a76" stroke-width="2"/></g>
+      <path id="m-dia" fill="none" stroke="#c25a0c" stroke-width="7" stroke-linecap="round"/>
+      <g id="m-arrow"><path d="M160,0 V30" stroke="#257de0" stroke-width="5"/><path id="m-head" fill="#257de0"/></g>
+      <text class="lab" x="160" y="292" text-anchor="middle">diaframma</text>`;
+    const ribs = $("#m-ribs");
+    [80, 110, 140, 170].forEach((y) => { ribs.append(mk("path", { d: `M68,${y} Q160,${y - 20} 252,${y}`, "data-y": y })); });
+    const fr = $("#fr");
+    let mRun = !reduced, ph = 0, lastM = 0, lastPhase = "";
+    fr.oninput = () => ($("#fr-out").textContent = fr.value + " atti/min");
+    function meccFrame(now) {
+      const dt = Math.min(60, now - (lastM || now)) / 1000; lastM = now;
+      if (mRun) ph = (ph + dt * (+fr.value / 60)) % 1;
+      const insp = ph < 0.4, v = insp ? Math.sin((ph / 0.4) * Math.PI / 2) : Math.cos(((ph - 0.4) / 0.6) * Math.PI / 2);
+      const s = 1 + 0.12 * v;
+      $("#m-lungs").setAttribute("transform", `translate(160 150) scale(${s} ${1 + 0.18 * v}) translate(-160 -150)`);
+      const base = 232 + 26 * v, top = 178 + 50 * v;
+      $("#m-dia").setAttribute("d", `M48,${base} Q160,${top - 40} 272,${base}`);
+      ribs.querySelectorAll("path").forEach((p) => { const y = +p.dataset.y - 8 * v; p.setAttribute("d", `M${68 - 6 * v},${y + 6 * v} Q160,${y - 20} ${252 + 6 * v},${y + 6 * v}`); });
+      $("#m-head").setAttribute("d", insp ? "M150,30 h20 l-10,14Z" : "M150,0 h20 l-10,-14Z");
+      const phase = insp ? "in" : "out";
+      if (phase !== lastPhase) {
+        lastPhase = phase;
+        $("#phase").className = "phase-lab " + phase; $("#phase").textContent = insp ? "Inspirazione" : "Espirazione";
+        $("#mecc-text").innerHTML = insp
+          ? "Il <b>diaframma si contrae e si abbassa</b> (la cupola si appiattisce), le coste si sollevano: il torace si allarga, la pressione nei polmoni scende e l'aria <b>entra</b>."
+          : "Il diaframma <b>si rilassa e risale</b>, le coste si abbassano, i polmoni si ritraggono elasticamente: la pressione sale e l'aria <b>esce</b>. A riposo non serve sforzo.";
+      }
+      requestAnimationFrame(meccFrame);
+    }
+    requestAnimationFrame(meccFrame);
+    $("#mecc-play").textContent = mRun ? "⏸ Pausa" : "▶ Avvia";
+    $("#mecc-play").onclick = () => { mRun = !mRun; $("#mecc-play").textContent = mRun ? "⏸ Pausa" : "▶ Avvia"; };
+
+    A.lineChart("#chart-spiro", [
+      { x: 0, y: 2300 }, { x: 2.5, y: 2800 }, { x: 5, y: 2300 }, { x: 7.5, y: 2800 }, { x: 10, y: 2300 }, { x: 13, y: 5800 }, { x: 16, y: 2300 },
+      { x: 19, y: 1200 }, { x: 22, y: 2300 }, { x: 24.5, y: 2800 }, { x: 27, y: 2300 }, { x: 30, y: 2800 },
+    ], { max: 7000, xName: "Tempo (s)", yName: "Volume nei polmoni", unit: "ml", xLabel: "tempo (secondi)", yLabel: "volume nei polmoni (ml)",
+         annotate: [{ x: 2.5, text: "volume corrente" }, { x: 13, text: "inspirazione massima" }, { x: 19, text: "espirazione massima" }], title: "Spirogramma" });
+
+    /* ---------- Frequenza respiratoria ---------- */
+    A.barChart("#chart-fr", [
+      { label: "Neonato", low: 30, high: 60 }, { label: "1-2", sub: "anni", low: 24, high: 40 }, { label: "3-5", sub: "anni", low: 22, high: 34 },
+      { label: "6-12", sub: "anni", low: 18, high: 30 }, { label: "13-17", sub: "anni", low: 12, high: 20 }, { label: "Adulto", low: 12, high: 20 },
+    ], { max: 60, unit: "atti/min", yLabel: "atti al minuto", xName: "Età", title: "Frequenza respiratoria a riposo per età", height: 250 });
+    let rt = null;
+    $("#r-go").onclick = () => {
+      if (rt) return;
+      const end = performance.now() + 30000; $("#r-go").disabled = true;
+      rt = setInterval(() => {
+        const left = Math.max(0, end - performance.now()) / 1000;
+        $("#r-timer").textContent = left.toFixed(1).replace(".", ",");
+        if (left <= 0) { clearInterval(rt); rt = null; $("#r-go").disabled = false; $("#r-timer").textContent = "STOP!"; $("#r-n").focus(); }
+      }, 100);
+    };
+    $("#r-calc").onclick = () => {
+      const n = +$("#r-n").value, res = $("#r-res");
+      if (!n) { res.className = "feedback ko"; res.textContent = "Inserisci il numero di respiri contati."; return; }
+      const f = n * 2; res.className = "feedback ok";
+      res.textContent = `La tua frequenza respiratoria è circa ${f} atti/min (${n} × 2). ` + (f < 12 ? "Un po' bassa: forse hai respirato più lentamente perché ci stavi pensando." : f <= 20 ? "Valore nella norma." : "Un po' alta: sei a riposo? Contare il proprio respiro spesso lo modifica.");
+      A.Progress.save("respiratorio", "respiro", 1, 1);
+    };
+
+    /* ---------- Laboratorio ---------- */
+    Percorso.muteDiagram("#act-muto", "#resp-svg", [
+      { name: "Cavità nasale", x: 180, y: 30, lx: 110, ly: 20 }, { name: "Faringe", x: 180, y: 72, lx: 120, ly: 74 },
+      { name: "Laringe", x: 180, y: 108, lx: 120, ly: 112 }, { name: "Trachea", x: 180, y: 170, lx: 225, ly: 172 },
+      { name: "Bronco principale", x: 150, y: 232, lx: 104, ly: 196 }, { name: "Bronchioli", x: 244, y: 280, lx: 290, ly: 230 },
+      { name: "Alveoli", x: 300, y: 74, lx: 352, ly: 120 }, { name: "Polmone destro", x: 70, y: 340, lx: 16, ly: 340 },
+      { name: "Diaframma", x: 300, y: 390, lx: 344, ly: 360 },
+    ], "muto-resp");
+    A.order("#act-aria", ["Naso", "Faringe", "Laringe", "Trachea", "Bronchi", "Bronchioli", "Alveoli", "Capillari (sangue)"], "order-aria");
+    A.sort("#act-fasi", [
+      { text: "Il diaframma si contrae e si abbassa", cat: "Inspirazione" }, { text: "Gli intercostali esterni sollevano le coste", cat: "Inspirazione" },
+      { text: "Il volume del torace aumenta", cat: "Inspirazione" }, { text: "La pressione nei polmoni scende", cat: "Inspirazione" }, { text: "L'aria entra", cat: "Inspirazione" },
+      { text: "Il diaframma si rilassa e risale", cat: "Espirazione" }, { text: "Il volume del torace diminuisce", cat: "Espirazione" },
+      { text: "La pressione nei polmoni sale", cat: "Espirazione" }, { text: "A riposo è passiva", cat: "Espirazione" }, { text: "L'aria esce", cat: "Espirazione" },
+    ], ["Inspirazione", "Espirazione"], "sort-fasi");
+    A.match("#act-volumi", [
+      { term: "500 ml", def: "Volume corrente di un adulto a riposo" }, { term: "≈ 4.600 ml", def: "Capacità vitale di un giovane adulto" },
+      { term: "≈ 1.200 ml", def: "Aria che resta sempre nei polmoni (volume residuo)" }, { term: "12-20", def: "Atti respiratori al minuto in un adulto a riposo" },
+      { term: "95-100%", def: "Saturazione normale di una persona sana" }, { term: "70-100 m²", def: "Superficie totale degli alveoli" },
+      { term: "21%", def: "Ossigeno nell'aria inspirata" },
+    ], "match-volumi");
+    A.sort("#act-param", [
+      { text: "Adulto a riposo: FR 14, SpO₂ 98%, respiro regolare", cat: "Nella norma" },
+      { text: "Adulto a riposo: FR 18, SpO₂ 97%", cat: "Nella norma" },
+      { text: "FR 24 a riposo, tosse con catarro giallo, SpO₂ 94%", cat: "Segnalo all'infermiere" },
+      { text: "Febbre a 38 °C e tosse da due giorni, respiro tranquillo", cat: "Segnalo all'infermiere" },
+      { text: "Tossisce sempre dopo aver bevuto, voce gorgogliante", cat: "Segnalo all'infermiere" },
+      { text: "FR 34, SpO₂ 85%, labbra cianotiche", cat: "Chiedo aiuto subito" },
+      { text: "Durante il pasto non riesce a parlare né a tossire e si porta le mani alla gola", cat: "Chiedo aiuto subito" },
+      { text: "Non risponde e non respira normalmente", cat: "Chiedo aiuto subito" },
+    ], ["Nella norma", "Segnalo all'infermiere", "Chiedo aiuto subito"], "sort-parametri");
+    A.order("#act-soff", [
+      "Chiedi: «Stai soffocando?»", "Se tossisce con forza, incoraggialo a continuare a tossire",
+      "Se non riesce a tossire, parlare o respirare: dai fino a 5 colpi tra le scapole", "Se non si libera: fino a 5 compressioni addominali (manovra di Heimlich)",
+      "Continua alternando 5 colpi e 5 compressioni", "Se perde coscienza: chiama il 112 e inizia la rianimazione",
+    ], "order-soffocamento");
+    Percorso.flashcards("#act-flash");
+
+    /* ---------- Percorso ---------- */
+    Percorso.init({
+      id: "respiratorio", numero: 7, titolo: "Apparato respiratorio",
+      lab: ["muto-resp", "order-aria", "sort-fasi", "match-volumi", "sort-parametri", "order-soffocamento"],
+      activities: {
+        "map-resp-svg": "Esplorazione dell'apparato respiratorio", "respiro": "Conteggio del proprio respiro", "muto-resp": "Schema muto dell'apparato respiratorio",
+        "order-aria": "Il viaggio dell'aria", "sort-fasi": "Inspirazione ed espirazione", "match-volumi": "Numeri del respiro", "sort-parametri": "Osservazione del respiro",
+        "order-soffocamento": "Soffocamento: sequenza", "flashcard": "Flashcard (facoltative)",
+      },
+      bank: [
+        { l: 1, q: "Quale NON è una funzione del naso?", options: ["Filtrare l'aria", "Riscaldare l'aria", "Umidificare l'aria", "Scambiare ossigeno con il sangue"], correct: 3, explain: "Gli scambi avvengono negli alveoli." },
+        { l: 1, q: "La faringe è…", options: ["la sede della voce", "un canale comune ad aria e cibo", "un ramo dei bronchi", "un muscolo"], correct: 1, explain: "Per questo serve l'epiglottide." },
+        { l: 1, q: "Dove si trovano le corde vocali?", options: ["Nella trachea", "Nella laringe", "Nella faringe", "Nei bronchi"], correct: 1, explain: "La laringe è l'organo della voce." },
+        { l: 1, q: "Che cosa fa l'epiglottide?", options: ["Produce la voce", "Chiude la laringe durante la deglutizione", "Filtra l'aria", "Separa i polmoni"], correct: 1, explain: "Il cibo va così nell'esofago." },
+        { l: 1, q: "La trachea è tenuta aperta da…", options: ["anelli di cartilagine a C", "muscoli scheletrici", "ossa", "il diaframma"], correct: 0, explain: "Aperti dietro, dove c'è l'esofago." },
+        { l: 1, q: "Perché i corpi estranei inalati vanno più spesso nel bronco destro?", options: ["È più stretto", "È più corto, largo e verticale", "È più lungo", "Il sinistro è chiuso"], correct: 1, explain: "Segue quasi la direzione della trachea." },
+        { l: 1, q: "Che cosa fanno le ciglia delle vie aeree?", options: ["Producono muco", "Spingono il muco verso la gola", "Scambiano gas", "Producono la voce"], correct: 1, explain: "Il fumo le danneggia." },
+        { l: 1, q: "Nell'asma i bronchioli…", options: ["si dilatano", "si restringono", "si riempiono di sangue", "scompaiono"], correct: 1, explain: "Il muscolo liscio si contrae." },
+        { l: 1, q: "Ordine corretto del percorso dell'aria:", options: ["naso → laringe → faringe → trachea", "naso → faringe → laringe → trachea → bronchi", "bocca → esofago → trachea", "trachea → laringe → bronchi"], correct: 1, explain: "Poi bronchioli e alveoli." },
+        { l: 1, q: "Un segno di disfagia è…", options: ["tosse durante i pasti", "fame eccessiva", "prurito", "dolore al ginocchio"], correct: 0, explain: "Anche voce gorgogliante dopo aver mangiato o bevuto." },
+        { l: 2, q: "Quanti lobi ha il polmone destro?", options: ["2", "3", "4", "1"], correct: 1, explain: "Il sinistro ne ha 2." },
+        { l: 2, q: "Perché il polmone sinistro è più piccolo?", options: ["Lascia spazio al cuore", "È malato", "Respira meno", "Contiene lo stomaco"], correct: 0, explain: "Ha l'incisura cardiaca." },
+        { l: 2, q: "La pleura è…", options: ["un muscolo", "una membrana a due foglietti che avvolge il polmone", "un bronco", "una cartilagine"], correct: 1, explain: "Con un velo di liquido tra i foglietti." },
+        { l: 2, q: "Dove avvengono gli scambi gassosi?", options: ["Nella trachea", "Negli alveoli", "Nei bronchi", "Nella laringe"], correct: 1, explain: "Tra alveoli e capillari." },
+        { l: 2, q: "Con quale meccanismo passano i gas tra alveolo e sangue?", options: ["Pompa attiva", "Diffusione", "Filtrazione", "Digestione"], correct: 1, explain: "Da dove sono più concentrati a dove lo sono meno." },
+        { l: 2, q: "Negli alveoli l'ossigeno passa…", options: ["dal sangue all'aria", "dall'aria al sangue", "dalla pleura ai bronchi", "non si muove"], correct: 1, explain: "La CO₂ fa il percorso inverso." },
+        { l: 2, q: "Nel sangue l'ossigeno viaggia soprattutto…", options: ["sciolto nel plasma", "legato all'emoglobina", "nelle piastrine", "nei linfociti"], correct: 1, explain: "Circa il 98%." },
+        { l: 2, q: "Una saturazione normale in una persona sana è…", options: ["70-80%", "85-90%", "95-100%", "50%"], correct: 2, explain: "Si misura con il pulsossimetro." },
+        { l: 2, q: "Quanta CO₂ contiene circa l'aria espirata?", options: ["0,04%", "4%", "21%", "78%"], correct: 1, explain: "L'aria inspirata ne contiene solo lo 0,04%." },
+        { l: 2, q: "La superficie totale degli alveoli è di circa…", options: ["1 m²", "70-100 m²", "1.000 m²", "10 cm²"], correct: 1, explain: "Come un campo da tennis." },
+        { l: 3, q: "Il principale muscolo dell'inspirazione è…", options: ["il diaframma", "il retto dell'addome", "il trapezio", "il cuore"], correct: 0, explain: "Contraendosi si abbassa." },
+        { l: 3, q: "Durante l'inspirazione la pressione nei polmoni…", options: ["sale", "scende sotto quella atmosferica", "resta uguale", "diventa zero"], correct: 1, explain: "Per questo l'aria entra." },
+        { l: 3, q: "A riposo l'espirazione è…", options: ["attiva e faticosa", "passiva", "impossibile", "comandata dall'epiglottide"], correct: 1, explain: "I polmoni si ritraggono elasticamente." },
+        { l: 3, q: "Durante l'inspirazione il diaframma…", options: ["si rilassa e sale", "si contrae e si abbassa", "non si muove", "si contrae e sale"], correct: 1, explain: "La cupola si appiattisce." },
+        { l: 3, q: "Il volume corrente è circa…", options: ["50 ml", "500 ml", "5.000 ml", "1 litro"], correct: 1, explain: "Aria di un respiro tranquillo." },
+        { l: 3, q: "Il volume residuo è…", options: ["l'aria di un respiro", "l'aria che resta nei polmoni dopo un'espirazione massima", "l'aria inspirata con uno sforzo", "la capacità vitale"], correct: 1, explain: "Circa 1.200 ml." },
+        { l: 3, q: "Dove si trovano i centri del respiro?", options: ["Nel cervelletto", "Nel tronco encefalico (bulbo)", "Nel cuore", "Nei polmoni"], correct: 1, explain: "Funzionano anche nel sonno." },
+        { l: 3, q: "Lo stimolo più forte a respirare è…", options: ["l'aumento di CO₂ nel sangue", "la fame", "la luce", "il freddo"], correct: 0, explain: "Per questo dopo un'apnea il bisogno di respirare è irresistibile." },
+        { l: 3, q: "I muscoli accessori del collo si usano…", options: ["sempre a riposo", "quando c'è difficoltà respiratoria", "solo per parlare", "durante la deglutizione"], correct: 1, explain: "Le spalle si sollevano a ogni respiro." },
+        { l: 3, q: "La capacità vitale si misura con…", options: ["il termometro", "lo spirometro", "lo sfigmomanometro", "il pulsossimetro"], correct: 1, explain: "Lo spirometro misura i volumi d'aria." },
+        { l: 4, q: "Frequenza respiratoria normale di un adulto a riposo:", options: ["4-8 atti/min", "12-20 atti/min", "30-40 atti/min", "60-100 atti/min"], correct: 1, explain: "Sopra 20 tachipnea, sotto 12 bradipnea." },
+        { l: 4, q: "Conti 9 respiri in 30 secondi. La frequenza è…", options: ["9 atti/min", "18 atti/min", "27 atti/min", "36 atti/min"], correct: 1, explain: "9 × 2 = 18." },
+        { l: 4, q: "Perché il respiro si conta senza dirlo alla persona?", options: ["Per non disturbarla", "Perché altrimenti lo modifica", "Perché è vietato", "Non serve contarlo"], correct: 1, explain: "Si finge di sentire il polso." },
+        { l: 4, q: "L'ortopnea è…", options: ["respiro normale", "dispnea che compare da sdraiati e migliora da seduti", "assenza di respiro", "tosse secca"], correct: 1, explain: "Tipica dello scompenso cardiaco." },
+        { l: 4, q: "La cianosi è…", options: ["un colorito bluastro di pelle e labbra", "un arrossamento", "un tipo di tosse", "una febbre"], correct: 0, explain: "Indica poco ossigeno nel sangue." },
+        { l: 4, q: "La causa principale della BPCO è…", options: ["il fumo", "lo sport", "l'acqua fredda", "il sole"], correct: 0, explain: "Infiammazione cronica dei bronchi ed enfisema." },
+        { l: 4, q: "Una persona con dispnea va aiutata a stare…", options: ["sdraiata in piano", "seduta o in posizione di Fowler", "a testa in giù", "in piedi da sola"], correct: 1, explain: "Il diaframma lavora meglio." },
+        { l: 4, q: "Durante il pasto una persona con disfagia deve stare…", options: ["sdraiata", "seduta a 90° con la testa leggermente flessa", "in piedi", "con la testa all'indietro"], correct: 1, explain: "Riduce il rischio che il cibo vada nelle vie aeree." },
+        { l: 4, q: "L'ossigenoterapia…", options: ["si dà a chiunque si senta stanco", "è un farmaco e richiede prescrizione", "si può usare fumando", "serve solo ai bambini"], correct: 1, explain: "Vicino all'ossigeno niente fiamme." },
+        { l: 4, q: "Un adulto cosciente sta soffocando e non riesce a tossire: prima di tutto…", options: ["gli dai da bere", "dai fino a 5 colpi tra le scapole", "aspetti", "lo fai sdraiare"], correct: 1, explain: "Poi 5 compressioni addominali, alternando." },
+      ],
+    });
+  })();
+  </script>
+</body>
+</html>
